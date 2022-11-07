@@ -13,6 +13,7 @@ config_version=5
 config/name="GodotSharpSome.Examples"
 run/main_scene="res://ExampleList.tscn"
 config/features=PackedStringArray("4.8", "C#")
+run/main_scene="res://Node2D_2.tscn"
 config/icon="res://icon.png"
 
 [display]
