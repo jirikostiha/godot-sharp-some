@@ -307,6 +307,49 @@ public static class CanvasItemExtension
         return canvas;
     }
 
+    public static void DrawTiledRectangle(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color lineColor, StackedBondOptions tilingOptions,
+        float lineWidth = 1, bool antialiased = false)
+    {
+        canvas.DrawRectangleOutline(vertex1, vertex2, height, lineColor, lineWidth, antialiased: antialiased);
+
+        var subHeight = height / tilingOptions.XCount;
+        var dir = vertex1.DirectionTo(vertex2);
+        var normal = new Vector2(dir.Y, -dir.X);
+
+        for (int i = 0; i < tilingOptions.XCount; i++)
+        {
+            for (int j = 0; j < tilingOptions.YCount; j++)
+            {
+                var v1 = vertex1 + dir * i;
+                var v2 = vertex2 + normal * j;
+                if ((i + j) % 2 == 0)
+                {
+                    if (tilingOptions.OddColor is null)
+                        canvas.DrawRectangleOutline(v1, v2, subHeight, lineColor, lineWidth, antialiased: antialiased);
+                    else
+                        canvas.DrawRectangle(v1, v2, subHeight, lineColor, tilingOptions.OddColor.Value, lineWidth, antialiased: antialiased);
+                }
+                else
+                {
+                    if (tilingOptions.EvenColor is null)
+                        canvas.DrawRectangleOutline(v1, v2, subHeight, lineColor, lineWidth, antialiased: antialiased);
+                    else
+                        canvas.DrawRectangle(v1, v2, subHeight, lineColor, tilingOptions.EvenColor.Value, lineWidth, antialiased: antialiased);
+                }
+            }
+
+        }
+    }
+
+    public record StackedBondOptions
+    {
+        public int XCount { get; set; } = 4;
+        public int YCount { get; set; } = 1;
+
+        public Color? OddColor { get; set; }
+        public Color? EvenColor { get; set; }
+    }
+
     /// <summary>Draw a perimeter of a regular convex polygon.</summary>
     public static CanvasItem DrawRegularConvexPolygonOutline(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
