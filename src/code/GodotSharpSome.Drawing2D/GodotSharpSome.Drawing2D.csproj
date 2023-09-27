@@ -19,6 +19,9 @@
     <Description>Set of drawing extensions for Godot engine.</Description>
     <PackageTags> godot; drawing; csharp; 2D; game-dev</PackageTags>
     <PackageProjectUrl>https://jirikostiha.github.io/godot-sharp-some/</PackageProjectUrl>
+    <PackageTags>godot; drawing; csharp; 2D; game-dev</PackageTags>
+    <PackageProjectUrl>https://github.com/jirikostiha/godot-sharp-some</PackageProjectUrl>
+    <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageIcon>icon.png</PackageIcon>
     <PackageReadmeFile>readme.md</PackageReadmeFile>
