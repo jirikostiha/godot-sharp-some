@@ -7,4 +7,11 @@
   <ItemGroup>
     <ProjectReference Include="..\code\GodotSharpSome.Tables\GodotSharpSome.Tables.csproj" />
   </ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\code\GodotSharpSome.Charts2D\GodotSharpSome.Charts2D.csproj" />
+		<ProjectReference Include="..\code\GodotSharpSome.Drawing2D\GodotSharpSome.Drawing2D.csproj" />
+		<ProjectReference Include="..\code\GodotSharpSome.Grids2D\GodotSharpSome.Grids2D.csproj" />
+	</ItemGroup>
+
 </Project>
