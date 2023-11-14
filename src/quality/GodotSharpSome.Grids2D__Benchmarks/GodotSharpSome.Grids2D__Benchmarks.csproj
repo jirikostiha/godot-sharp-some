@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\code\GodotSharpSome.Grids2D\GodotSharpSome.Grids2D.csproj" />
+  </ItemGroup>
+
+</Project>
