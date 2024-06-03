@@ -452,3 +452,11 @@ script = ExtResource("10")
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Polygons/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/Polygons/Content" method="_on_Invert_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Connections/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/Connections/Content" method="_on_Animate_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Connections/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/Connections/Content" method="_on_Invert_pressed"]
+GED23044 - Ukraine  max 39h
+8   +4+1  +8+8   +4
+
+GEM24008 - FR-ADP-Parafe II-S&M  max 39h  with comment Olimpic Games release”
+0   +7+8  +8+4+8  +4
+	
+GED23015 Phase B max 36h  (Phase A uz neni)
+0   +0    +4      +8+6+8
