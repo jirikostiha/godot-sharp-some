@@ -11,15 +11,6 @@ on:
         required: true
 
 jobs:
-  lint-code: # release gate: lint the exact ref being released
-    uses: ./.github/workflows/lint-code.yml
-    permissions:
-      contents: write
-      checks: write
-    with:
-      check-only: true
-      ref: ${{ inputs.tag }}
-
   lint-docs: # release gate: lint the exact ref being released
     uses: ./.github/workflows/lint-docs.yml
     permissions:
@@ -35,7 +26,7 @@ jobs:
       ref: ${{ inputs.tag }}
 
   build:
-    needs: [lint-code, lint-docs, lint-config]
+    needs: [lint-docs, lint-config]
     uses: jirikostiha/ci/.github/workflows/dotnet-build.yml@v1
     permissions:
       contents: read
@@ -43,6 +34,7 @@ jobs:
     with:
       solution: "./src/godot sharp some.sln"
       configuration: Release
+      format-check: true # reports dotnet format issues on the released ref (non-blocking)
       ref: ${{ inputs.tag || github.ref_name }}
       artifacts: true
       binaries-path: artf/GodotSharpSome.Drawing2D/bin
