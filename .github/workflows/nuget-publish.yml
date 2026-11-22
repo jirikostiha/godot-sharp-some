@@ -31,7 +31,6 @@ jobs:
       configuration: Release
       ref: ${{ inputs.tag || github.ref }}
       artifacts: true
-      binaries-path: artf/GodotSharpSome.Drawing2D/bin
       dotnet-version: "8.0.x"
 
   publish:
