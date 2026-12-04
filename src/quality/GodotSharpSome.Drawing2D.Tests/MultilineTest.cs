@@ -155,4 +155,18 @@ public class MultilineTest
     [Fact]
     public void AppendLineByOnePoint_NoLine_Throws() =>
         Assert.Throws<InvalidOperationException>(() => new Multiline().AppendLine(Vector2.One));
+
+    [Fact]
+    public void AppendLineByOnePoint_ListEditedByCaller_StartsAtItsLastPoint()
+    {
+        var list = new List<Vector2>();
+        var ml = new Multiline(list).AppendLine(Vector2.Zero, Vector2.Right);
+
+        list.Add(new Vector2(5, 5));
+        list.Add(new Vector2(7, 7));
+        var points = ml.AppendLine(Vector2.One).Points();
+
+        Assert.Equal(7d, points[4].X, 5);
+        Assert.Equal(7d, points[4].Y, 5);
+    }
 }
