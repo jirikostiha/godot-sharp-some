@@ -1,5 +1,7 @@
 ﻿namespace GodotSharpSome.Drawing2D;
 
+using System;
+
 using static Godot.Mathf;
 
 internal static class SegmentedLineHelper
@@ -35,7 +37,8 @@ internal static class SegmentedLineHelper
     {
         float segmentLength = adaptingInterval + fixedInterval;
         float segmentCount = (totalLength - adaptingInterval) / segmentLength;
-        var repetitionCount = RoundToInt(segmentCount);
+        // a line shorter than one dash is one dash, not a negative count of them
+        var repetitionCount = Math.Max(0, RoundToInt(segmentCount));
         float adaptedSegmentLength = (totalLength + fixedInterval) / (repetitionCount + 1);
         adaptingInterval = adaptedSegmentLength - fixedInterval;
 

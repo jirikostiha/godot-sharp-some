@@ -36,17 +36,17 @@ public sealed class DashedLine : IStraightLineAppender
         var count = SegmentedLineHelper.AdaptSubinterval2((b - a).Length(), spaceLength, ref dashLength);
         var dir = a.DirectionTo(b);
 
-        Vector2 segmentStart = a;
         for (int i = 0; i < count; i++)
         {
-            segmentStart = a + dir * i * (dashLength + spaceLength);
+            var segmentStart = a + dir * i * (dashLength + spaceLength);
             points.Add(segmentStart);
             points.Add(segmentStart + dir * dashLength);
         }
 
-        // add tail
-        points.Add(segmentStart + dir * (dashLength + spaceLength));
-        points.Add(segmentStart + dir * (dashLength + spaceLength) + dir * dashLength);
+        // add tail, which starts where the next dash would, at the start of the line when there is none before it
+        var tailStart = a + dir * count * (dashLength + spaceLength);
+        points.Add(tailStart);
+        points.Add(tailStart + dir * dashLength);
 
         return count;
     }

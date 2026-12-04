@@ -36,4 +36,29 @@ public class DashedLineTest
         Assert.Equal(4, points.ElementAt(1).Y);
         Assert.Equal(6, points.ElementAt(2).Y);
     }
+
+    [Fact]
+    public void AppendLine_ShorterThanDash_StaysOnLine()
+    {
+        var points = new List<Vector2>();
+
+        new DashedLine(8, 12).AppendLine(points, Vector2.Zero, Vector2.Right * 5);
+
+        Assert.Equal(2, points.Count);
+        Assert.Equal(0, points[0].X, 6);
+        Assert.Equal(5, points[1].X, 6);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1.5f)]
+    public void AppendLine_ZeroOrTinyLength_HasFinitePoints(float length)
+    {
+        var points = new List<Vector2>();
+
+        new DashedLine(8, 12).AppendLine(points, Vector2.Zero, Vector2.Right * length);
+        new DashDottedLine(8, 12).AppendLine(points, Vector2.Zero, Vector2.Right * length);
+
+        Assert.All(points, point => Assert.True(float.IsFinite(point.X) && float.IsFinite(point.Y)));
+    }
 }

@@ -51,6 +51,9 @@ public class Multiline
 
     private string? _penKey;
 
+    /// <summary> The last line given to the pen, whose end the next line continues from; the points of a dotted pen end in no such point. </summary>
+    private (Vector2 Start, Vector2 End)? _lastLine;
+
     public Multiline()
         : this(new List<Vector2>())
     { }
@@ -107,6 +110,18 @@ public class Multiline
         _penKey = palette[0].Key;
     }
 
+    private void AddLine(Vector2 start, Vector2 end)
+    {
+        Pen.AppendLine(_points, start, end);
+        _lastLine = (start, end);
+    }
+
+    /// <summary> The last line appended, or the last two points when the lines were not appended here. </summary>
+    private (Vector2 Start, Vector2 End) LastLine() =>
+        _lastLine ?? (_points.Count >= 2
+            ? (_points[_points.Count - 2], _points[_points.Count - 1])
+            : throw new InvalidOperationException("There is no line to continue from."));
+
     protected IList<(string Key, IStraightLineAppender Pen)> PenPalette =>
         _penPalette ??= new List<(string Key, IStraightLineAppender Pen)>(4);
 
@@ -157,8 +172,12 @@ public class Multiline
     {
         Debug.Assert(other._points.Count % 2 == 0, "Multiline has odd number of points. It must have even.");
 
-        for (int i = 0; i < other._points.Count; i++)
+        // appending to itself must not walk the points it adds
+        var count = other._points.Count;
+        for (int i = 0; i < count; i++)
             _points.Add(other._points[i]);
+
+        _lastLine = null;
 
         return this;
     }
@@ -166,7 +185,7 @@ public class Multiline
     /// <summary>Append single dot to position vector.</summary>
     public Multiline AppendDot(Vector2 position)
     {
-        Pen.AppendLine(_points, position, position + DotVector);
+        AddLine(position, position + DotVector);
 
         return this;
     }
@@ -183,7 +202,7 @@ public class Multiline
     /// <summary>Append straight line between two points.</summary>
     public Multiline AppendLine(Vector2 start, Vector2 end)
     {
-        Pen.AppendLine(_points, start, end);
+        AddLine(start, end);
 
         return this;
     }
@@ -191,8 +210,7 @@ public class Multiline
     /// <summary> Append a straight line from the last point. </summary>
     public Multiline AppendLine(Vector2 end)
     {
-        var last = _points[_points.Count - 1];
-        Pen.AppendLine(_points, last, end);
+        AddLine(LastLine().End, end);
 
         return this;
     }
@@ -201,7 +219,7 @@ public class Multiline
     public void AppendLine(Vector2 start, float startOffset, Vector2 end, float endOffset)
     {
         var dir = start.DirectionTo(end);
-        Pen.AppendLine(_points, start + dir * startOffset, end - dir * endOffset);
+        AddLine(start + dir * startOffset, end - dir * endOffset);
     }
 
     /// <summary>Append a continuation line relative to the last line by angle and length.</summary>
@@ -209,9 +227,9 @@ public class Multiline
     /// <param name="length"> Line length. </param>
     public Multiline AppendLineFromRef(float angle, float length)
     {
-        var start = _points[_points.Count - 1];
-        var refLineAngle = _points[_points.Count - 2].DirectionTo(start).Angle();
-        Pen.AppendLine(_points, start, start + (Vector2.Right * length).Rotated(refLineAngle + angle));
+        var (refStart, start) = LastLine();
+        var refLineAngle = refStart.DirectionTo(start).Angle();
+        AddLine(start, start + (Vector2.Right * length).Rotated(refLineAngle + angle));
 
         return this;
     }
@@ -221,7 +239,7 @@ public class Multiline
     {
         var angle2 = (start - refPoint).Angle() + angle;
         var start2 = start + (Vector2.Right * offset).Rotated(angle2);
-        Pen.AppendLine(_points, start2, start2 + (Vector2.Right * length).Rotated(angle2));
+        AddLine(start2, start2 + (Vector2.Right * length).Rotated(angle2));
 
         return this;
     }
@@ -232,7 +250,7 @@ public class Multiline
         var dir = refStart.DirectionTo(refEnd);
         var normal = dir.Normal1();
 
-        Pen.AppendLine(_points,
+        AddLine(
             refStart + dir * startOffset + normal * distance,
             refEnd + dir * endOffset + normal * distance);
 
@@ -247,7 +265,7 @@ public class Multiline
 
         for (int i = 0; i < count; i++)
         {
-            Pen.AppendLine(_points,
+            AddLine(
                 refStart + normal * distance * i,
                 refEnd + normal * distance * i);
         }
@@ -265,7 +283,7 @@ public class Multiline
         foreach (var distance in distances)
         {
             distSum += distance;
-            Pen.AppendLine(_points,
+            AddLine(
                 refStart + normal * distSum,
                 refEnd + normal * distSum);
         }
@@ -281,7 +299,7 @@ public class Multiline
         foreach (var distance in distances)
         {
             distSum += distance;
-            Pen.AppendLine(_points,
+            AddLine(
                 refStart + dir * distSum,
                 refEnd + dir * distSum);
         }
@@ -292,10 +310,10 @@ public class Multiline
     /// <summary>Append cross made by two orthogonal lines.</summary>
     public Multiline AppendCross(Vector2 center, float radius)
     {
-        Pen.AppendLine(_points,
+        AddLine(
             new(center.X - radius, center.Y),
             new(center.X + radius, center.Y));
-        Pen.AppendLine(_points,
+        AddLine(
             new(center.X, center.Y - radius),
             new(center.X, center.Y + radius));
 
@@ -305,16 +323,16 @@ public class Multiline
     /// <summary>Append cross made by two orthogonal lines with empty center.</summary>
     public Multiline AppendCross2(Vector2 center, float outerRadius, float innerRadius)
     {
-        Pen.AppendLine(_points,
+        AddLine(
             new(center.X - innerRadius, center.Y),
             new(center.X - outerRadius, center.Y));
-        Pen.AppendLine(_points,
+        AddLine(
             new(center.X + innerRadius, center.Y),
             new(center.X + outerRadius, center.Y));
-        Pen.AppendLine(_points,
+        AddLine(
             new(center.X, center.Y - innerRadius),
             new(center.X, center.Y - outerRadius));
-        Pen.AppendLine(_points,
+        AddLine(
             new(center.X, center.Y + innerRadius),
             new(center.X, center.Y + outerRadius));
 
@@ -325,7 +343,7 @@ public class Multiline
     public Multiline AppendArrow(Vector2 start, Vector2 top,
         float headRadius = Arrow_HeadRadius, float arrowAngle = Arrow_HeadAngle)
     {
-        Pen.AppendLine(_points, start, top);
+        AddLine(start, top);
         AppendArrowHead(start.DirectionTo(top), top, headRadius, arrowAngle);
 
         return this;
@@ -335,7 +353,7 @@ public class Multiline
     public Multiline AppendDoubleArrow(Vector2 start, Vector2 top,
         float headRadius = Arrow_HeadRadius, float arrowAngle = Arrow_HeadAngle)
     {
-        Pen.AppendLine(_points, start, top);
+        AddLine(start, top);
         AppendArrowHead(start.DirectionTo(top), top, headRadius, arrowAngle);
         AppendArrowHead(top.DirectionTo(start), start, headRadius, arrowAngle);
 
@@ -347,9 +365,9 @@ public class Multiline
         float headRadius = Arrow_HeadRadius, float arrowAngle = Arrow_HeadAngle)
     {
         //side line 1
-        Pen.AppendLine(_points, top, top + direction.Rotated(Pi + arrowAngle) * headRadius);
+        AddLine(top, top + direction.Rotated(Pi + arrowAngle) * headRadius);
         //side line 2
-        Pen.AppendLine(_points, top, top + direction.Rotated(Pi - arrowAngle) * headRadius);
+        AddLine(top, top + direction.Rotated(Pi - arrowAngle) * headRadius);
 
         return this;
     }
@@ -401,10 +419,10 @@ public class Multiline
         var vertex3 = vertex2 + normal * height;
         var vertex4 = vertex1 + normal * height;
 
-        Pen.AppendLine(_points, vertex1, vertex2);
-        Pen.AppendLine(_points, vertex2, vertex3);
-        Pen.AppendLine(_points, vertex3, vertex4);
-        Pen.AppendLine(_points, vertex4, vertex1);
+        AddLine(vertex1, vertex2);
+        AddLine(vertex2, vertex3);
+        AddLine(vertex3, vertex4);
+        AddLine(vertex4, vertex1);
 
         return this;
     }
@@ -412,9 +430,9 @@ public class Multiline
     /// <summary>Append triangle determined by three points.</summary>
     public Multiline AppendTriangle(Vector2 a, Vector2 b, Vector2 c)
     {
-        Pen.AppendLine(_points, a, b);
-        Pen.AppendLine(_points, b, c);
-        Pen.AppendLine(_points, c, a);
+        AddLine(a, b);
+        AddLine(b, c);
+        AddLine(c, a);
 
         return this;
     }
@@ -426,10 +444,10 @@ public class Multiline
             .ToArray();
 
         for (int i = 1; i < vertices.Length; i++)
-            Pen.AppendLine(_points, vertices[i - 1], vertices[i]);
+            AddLine(vertices[i - 1], vertices[i]);
 
         // closing line
-        Pen.AppendLine(_points, vertices[verticesCount - 1], vertices[0]);
+        AddLine(vertices[verticesCount - 1], vertices[0]);
 
         return this;
     }
@@ -442,6 +460,9 @@ public class Multiline
         for (int i = 0; i < count; i++)
             _points.Add(_points[i].MirrorX(y));
 
+        // the copies come last now
+        _lastLine = null;
+
         return this;
     }
 
@@ -452,6 +473,9 @@ public class Multiline
         var count = _points.Count;
         for (int i = 0; i < count; i++)
             _points.Add(_points[i].MirrorY(x));
+
+        // the copies come last now
+        _lastLine = null;
 
         return this;
     }
@@ -465,6 +489,9 @@ public class Multiline
         for (int i = 0; i < count; i++)
             _points.Add(_points[i].MirrorByDirection(mirrorPoint, mirrorLineDir));
 
+        // the copies come last now
+        _lastLine = null;
+
         return this;
     }
 
@@ -477,6 +504,9 @@ public class Multiline
         for (int i = 0; i < count; i++)
             _points.Add(_points[i].MirrorByPoints(mirrorPointA, mirrorPointB));
 
+        // the copies come last now
+        _lastLine = null;
+
         return this;
     }
 
@@ -488,6 +518,9 @@ public class Multiline
         var count = _points.Count;
         for (int i = 0; i < count; i++)
             _points.Add(_points[i].Rotated(center, angle));
+
+        // the copies come last now
+        _lastLine = null;
 
         return this;
     }
@@ -507,6 +540,9 @@ public class Multiline
                 _points.Add(_points[i].Rotated(center, currentAngle));
         }
 
+        // the copies come last now
+        _lastLine = null;
+
         return this;
     }
 
@@ -516,11 +552,14 @@ public class Multiline
     public Multiline Rotate(Vector2 center, params float[] angles)
     {
         var count = _points.Count;
-        for (int angle = 0; angle < angles.Length; angle++)
+        foreach (var angle in angles)
         {
             for (int i = 0; i < count; i++)
                 _points.Add(_points[i].Rotated(center, angle));
         }
+
+        // the copies come last now
+        _lastLine = null;
 
         return this;
     }
@@ -529,6 +568,7 @@ public class Multiline
     /// <returns></returns>
     public Multiline RemoveLast()
     {
+        _lastLine = null;
         if (_points.Count > 1)
         {
             _points.RemoveAt(_points.Count - 1);
@@ -541,6 +581,7 @@ public class Multiline
     public Multiline Clear()
     {
         _points.Clear();
+        _lastLine = null;
         return this;
     }
 
@@ -556,5 +597,13 @@ public class Multiline
         }
     }
 
-    public static Multiline operator +(Multiline a, Multiline b) => a.Append(b);
+    public static Multiline operator +(Multiline a, Multiline b)
+    {
+        ArgumentNullException.ThrowIfNull(a);
+        ArgumentNullException.ThrowIfNull(b);
+
+        // a sum is a new multiline; neither operand changes
+        var sum = new Multiline(new List<Vector2>(a._points), a._pen, a._penKey) { _penPalette = a._penPalette };
+        return sum.Append(b);
+    }
 }

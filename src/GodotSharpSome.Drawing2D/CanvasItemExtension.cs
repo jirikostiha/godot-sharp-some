@@ -6,6 +6,9 @@ using static Godot.Mathf;
 
 public static class CanvasItemExtension
 {
+    /// <summary> Fewest points of an arc, so that a small circle is still drawn. </summary>
+    private const int MinArcPoints = 8;
+
     /// <summary>Draw a single dot.</summary>
     public static CanvasItem DrawDot(this CanvasItem canvas, Vector2 position, Color color)
     {
@@ -26,7 +29,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawCircleOutline(this CanvasItem canvas, Vector2 center, float radius, Color lineColor,
         float lineWidth = 1, bool antialiased = false)
     {
-        canvas.DrawArc(center, radius, 0, Pi * 2, (int)radius * 16, lineColor, lineWidth, antialiased);
+        canvas.DrawArc(center, radius, 0, Pi * 2, Max((int)(radius * 16), MinArcPoints), lineColor, lineWidth, antialiased);
 
         return canvas;
     }
@@ -50,9 +53,15 @@ public static class CanvasItemExtension
     }
 
     /// <summary>Draw a circumference of an ellipse.</summary>
+    /// <remarks> Leaves the draw transform of the canvas item reset to identity. </remarks>
     public static CanvasItem DrawEllipseOutline(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color lineColor,
         float lineWidth = 1, bool antialiased = false)
     {
+        if (radiusA == 0)
+        {
+            return canvas;
+        }
+
         canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
         canvas.DrawCircleOutline(Vector2.Zero, radiusA, lineColor, lineWidth, antialiased);
         canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
@@ -61,8 +70,14 @@ public static class CanvasItemExtension
     }
 
     /// <summary>Draw a plane region of an ellipse.</summary>
+    /// <remarks> Leaves the draw transform of the canvas item reset to identity. </remarks>
     public static CanvasItem DrawEllipseRegion(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color regionColor)
     {
+        if (radiusA == 0)
+        {
+            return canvas;
+        }
+
         canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
         canvas.DrawCircleRegion(Vector2.Zero, radiusA, regionColor);
         canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
@@ -238,7 +253,7 @@ public static class CanvasItemExtension
         TextServer.JustificationFlag justificationFlags = TextServer.JustificationFlag.Kashida | TextServer.JustificationFlag.WordBound,
         TextServer.Direction direction = TextServer.Direction.Auto, TextServer.Orientation orientation = TextServer.Orientation.Horizontal)
     {
-        var textSize = font.GetStringSize(text);
+        var textSize = font.GetStringSize(text, fontSize: fontSize);
 
         float verticalOffset = 0;
         if (verticalAlignment == VerticalAlignment.Center)
@@ -282,7 +297,7 @@ public static class CanvasItemExtension
         TextServer.JustificationFlag justificationFlags = TextServer.JustificationFlag.Kashida | TextServer.JustificationFlag.WordBound,
         TextServer.Direction direction = TextServer.Direction.Auto, TextServer.Orientation orientation = TextServer.Orientation.Horizontal)
     {
-        var textSize = font.GetStringSize(text);
+        var textSize = font.GetStringSize(text, fontSize: fontSize);
 
         float verticalOffset = 0;
         if (verticalAlignment == VerticalAlignment.Center)
