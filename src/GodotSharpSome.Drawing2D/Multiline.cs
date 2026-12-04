@@ -54,6 +54,9 @@ public class Multiline
     /// <summary> The last line given to the pen, whose end the next line continues from; the points of a dotted pen end in no such point. </summary>
     private (Vector2 Start, Vector2 End)? _lastLine;
 
+    /// <summary> Number of points when <see cref="_lastLine"/> was appended; a list edited by the caller since then has outgrown it. </summary>
+    private int _lastLineCount;
+
     public Multiline()
         : this(new List<Vector2>())
     { }
@@ -114,13 +117,16 @@ public class Multiline
     {
         Pen.AppendLine(_points, start, end);
         _lastLine = (start, end);
+        _lastLineCount = _points.Count;
     }
 
     /// <summary> The last line appended, or the last two points when the lines were not appended here. </summary>
     private (Vector2 Start, Vector2 End) LastLine() =>
-        _lastLine ?? (_points.Count >= 2
+        _lastLine is { } line && _lastLineCount == _points.Count
+            ? line
+            : _points.Count >= 2
             ? (_points[_points.Count - 2], _points[_points.Count - 1])
-            : throw new InvalidOperationException("There is no line to continue from."));
+            : throw new InvalidOperationException("There is no line to continue from.");
 
     protected IList<(string Key, IStraightLineAppender Pen)> PenPalette =>
         _penPalette ??= new List<(string Key, IStraightLineAppender Pen)>(4);
