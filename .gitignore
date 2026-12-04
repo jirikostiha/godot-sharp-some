@@ -72,3 +72,4 @@ docs/web/api/.manifest
 [Aa]rtifacts/
 .rtk/
 .claude/settings.local.json
+graphify-out/
