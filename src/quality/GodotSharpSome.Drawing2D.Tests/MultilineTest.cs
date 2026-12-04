@@ -103,4 +103,56 @@ public class MultilineTest
     [Fact]
     public void AppendVectorsRelatively_TwelvePoints() =>
         Assert.Equal(12, new Multiline().AppendVectorsRelatively(Vector2.Zero, new Vector2[] { new(1, 0), new(0, 1) }).Points().Length);
+
+    [Fact]
+    public void RotateByAngles_UsesTheAngles()
+    {
+        var points = new Multiline().AppendLine(Vector2.Zero, Vector2.Right)
+            .Rotate(Vector2.Zero, Mathf.Pi / 2f, Mathf.Pi).Points();
+
+        Assert.Equal(6, points.Length);
+        Assert.Equal(0d, points[3].X, 5);
+        Assert.Equal(1d, points[3].Y, 5);
+        Assert.Equal(-1d, points[5].X, 5);
+        Assert.Equal(0d, points[5].Y, 5);
+    }
+
+    [Fact]
+    public void Plus_ChangesNeitherOperand()
+    {
+        var a = new Multiline().AppendLine(Vector2.Zero, Vector2.Right);
+        var b = new Multiline().AppendLine(Vector2.Up, Vector2.One);
+
+        var sum = a + b;
+
+        Assert.Equal(4, sum.Points().Length);
+        Assert.Equal(2, a.Points().Length);
+        Assert.Equal(2, b.Points().Length);
+    }
+
+    [Fact]
+    public void Append_Itself_DoublesPoints()
+    {
+        var a = new Multiline().AppendLine(Vector2.Zero, Vector2.Right);
+
+        Assert.Equal(4, a.Append(a).Points().Length);
+    }
+
+    [Fact]
+    public void AppendLineByOnePoint_DottedPen_StartsAtEndOfLastLine()
+    {
+        var end = Vector2.Right * 10;
+        int first = new Multiline(("", new DottedLine(1))).AppendLine(Vector2.Zero, end).Points().Length;
+
+        var points = new Multiline(("", new DottedLine(1)))
+            .AppendLine(Vector2.Zero, end).AppendLine(end + Vector2.Up * 10).Points();
+
+        // the next line starts at the end of the first one, not a pixel below its last dot
+        Assert.Equal(10d, points[first].X, 5);
+        Assert.Equal(0d, points[first].Y, 5);
+    }
+
+    [Fact]
+    public void AppendLineByOnePoint_NoLine_Throws() =>
+        Assert.Throws<InvalidOperationException>(() => new Multiline().AppendLine(Vector2.One));
 }
