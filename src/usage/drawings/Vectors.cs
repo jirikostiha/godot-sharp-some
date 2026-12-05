@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -57,8 +57,8 @@ public partial class Vectors : ExampleNodeBase
     {
         // I
         DrawMultiline(
-            _multiline.Clear().AppendVectorsAbsolutely(new Vector2(100, 200), _vectors).Points(),
-            LineColor);
+            _multiline.Clear().AppendVectorsAbsolutely(new Vector2(100, 200), _vectors).AsSpan(),
+            LineColor, -1, false);
 
         // II
         DrawVectorSummation(new Vector2(300, 200));
@@ -70,24 +70,24 @@ public partial class Vectors : ExampleNodeBase
     private void DrawVectorSummation(Vector2 origin)
     {
         DrawMultiline(
-            _multiline.Clear().AppendVectorsRelatively(origin, _vectors).Points(),
-            LineColor);
+            _multiline.Clear().AppendVectorsRelatively(origin, _vectors).AsSpan(),
+            LineColor, -1, false);
 
         var sumVector = _vectors.Aggregate((a, b) => a + b);
         DrawMultiline(
-            _multiline.Clear().AppendArrow(origin, origin + sumVector).Points(),
-            LineColor2);
+            _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
+            LineColor2, -1, false);
     }
 
     private void DrawVectorSummationOrdered(Vector2 origin)
     {
         DrawMultiline(
-            _multiline.Clear().AppendVectorsRelatively(origin, _vectors.OrderBy(x => x.Angle()).ToArray()).Points(),
-            LineColor);
+            _multiline.Clear().AppendVectorsRelatively(origin, _vectors.OrderBy(x => x.Angle()).ToArray()).AsSpan(),
+            LineColor, -1, false);
 
         var sumVector = _vectors.Aggregate((a, b) => a + b);
         DrawMultiline(
-            _multiline.Clear().AppendArrow(origin, origin + sumVector).Points(),
-            LineColor2);
+            _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
+            LineColor2, -1, false);
     }
 }

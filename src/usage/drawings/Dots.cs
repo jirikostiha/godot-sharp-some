@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using System.Linq;
 using static Godot.Mathf;
 
@@ -48,9 +48,9 @@ public partial class Dots : ExampleNodeBase
             .AppendLine(origin + new Vector2(0, -4), origin + new Vector2(0, 70))
             .AppendLine(origin + new Vector2(-30, 0), origin + new Vector2(30, 0))
             .AppendDots(functionPoints)
-            .Points();
+            .AsSpan();
 
-        DrawMultiline(points, LineColor);
+        DrawMultiline(points, LineColor, -1, false);
     }
 
     private void DrawSin(Vector2 start)

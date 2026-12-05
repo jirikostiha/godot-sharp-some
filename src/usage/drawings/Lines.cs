@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using System.Collections.Generic;
 using System.Linq;
 using static Godot.Mathf;
@@ -87,9 +87,9 @@ public partial class Lines : ExampleNodeBase
             .AppendLine(start + Vector2.Down * 60)
             .SetPen(_ddLine)
             .AppendLine(start)
-            .Points();
+            .AsSpan();
 
-        DrawMultiline(points, LineColor);
+        DrawMultiline(points, LineColor, -1, false);
     }
 
     private void DrawLineFromRef(Vector2 origin)

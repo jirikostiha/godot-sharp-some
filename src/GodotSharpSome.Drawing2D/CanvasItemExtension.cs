@@ -45,7 +45,7 @@ public static class CanvasItemExtension
         // width -1 draws primitive lines, the cheapest; a dot one pixel long needs no thickness
         Span<Vector2> points = stackalloc Vector2[2];
         points[0] = position;
-        points[1] = position + Vector2.Down;
+        points[1] = position + SolidLine.DotOffset;
         canvas.DrawMultiline(points, color, -1);
 
         return canvas;
@@ -116,16 +116,13 @@ public static class CanvasItemExtension
         }
 
         var count = ArcPointCount(Max(Abs(radiusA), Abs(radiusB)));
-        Span<Vector2> vertices = stackalloc Vector2[count + 1];
-        EllipseVertices(center, radiusA, radiusB, angle, vertices[..count]);
+        Span<Vector2> vertices = stackalloc Vector2[count];
+        EllipseVertices(center, radiusA, radiusB, angle, vertices);
 
-        canvas.DrawColoredPolygon(vertices[..count], regionColor, ReadOnlySpan<Vector2>.Empty, null);
-
-        // a polygon has no antialiasing; a thin antialiased rim in the region color smooths its edge, as DrawCircle does
+        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
         if (antialiased)
         {
-            vertices[count] = vertices[0];
-            canvas.DrawPolyline(vertices, regionColor, 1, true);
+            canvas.DrawRegionRim(vertices, regionColor);
         }
 
         return canvas;
@@ -171,13 +168,18 @@ public static class CanvasItemExtension
     }
 
     /// <summary>Draw a plane region of a triangle.</summary>
-    public static CanvasItem DrawTriangleRegion(this CanvasItem canvas, Vector2 a, Vector2 b, Vector2 c, Color regionColor)
+    public static CanvasItem DrawTriangleRegion(this CanvasItem canvas, Vector2 a, Vector2 b, Vector2 c, Color regionColor,
+        bool antialiased = false)
     {
         Span<Vector2> vertices = stackalloc Vector2[3];
         vertices[0] = a;
         vertices[1] = b;
         vertices[2] = c;
         canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
+        if (antialiased)
+        {
+            canvas.DrawRegionRim(vertices, regionColor);
+        }
 
         return canvas;
     }
@@ -186,7 +188,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawTriangle(this CanvasItem canvas, Vector2 a, Vector2 b, Vector2 c, Color lineColor, Color regionColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        canvas.DrawTriangleRegion(a, b, c, regionColor);
+        canvas.DrawTriangleRegion(a, b, c, regionColor, antialiased);
         canvas.DrawTriangleOutline(a, b, c, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
@@ -213,21 +215,31 @@ public static class CanvasItemExtension
     }
 
     /// <summary>Draw a plane region of a rectangle.</summary>
-    public static CanvasItem DrawRectangleRegion(this CanvasItem canvas, Vector2 center, float length, float width, float rotationAngle, Color regionColor)
+    public static CanvasItem DrawRectangleRegion(this CanvasItem canvas, Vector2 center, float length, float width, float rotationAngle, Color regionColor,
+        bool antialiased = false)
     {
         Span<Vector2> vertices = stackalloc Vector2[4];
         Multiline.RectangleVertices(center, length / 2, width / 2, rotationAngle, vertices);
         canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
+        if (antialiased)
+        {
+            canvas.DrawRegionRim(vertices, regionColor);
+        }
 
         return canvas;
     }
 
     /// <summary>Draw a plane region of a rectangle.</summary>
-    public static CanvasItem DrawRectangleRegion(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color regionColor)
+    public static CanvasItem DrawRectangleRegion(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color regionColor,
+        bool antialiased = false)
     {
         Span<Vector2> vertices = stackalloc Vector2[4];
         Multiline.RectangleVertices(vertex1, vertex2, height, vertices);
         canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
+        if (antialiased)
+        {
+            canvas.DrawRegionRim(vertices, regionColor);
+        }
 
         return canvas;
     }
@@ -236,7 +248,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawRectangle(this CanvasItem canvas, Vector2 center, float length, float width, float rotationAngle, Color lineColor, Color regionColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        canvas.DrawRectangleRegion(center, length, width, rotationAngle, regionColor);
+        canvas.DrawRectangleRegion(center, length, width, rotationAngle, regionColor, antialiased);
         canvas.DrawRectangleOutline(center, length, width, rotationAngle, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
@@ -246,7 +258,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawRectangle(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color lineColor, Color regionColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        canvas.DrawRectangleRegion(vertex1, vertex2, height, regionColor);
+        canvas.DrawRectangleRegion(vertex1, vertex2, height, regionColor, antialiased);
         canvas.DrawRectangleOutline(vertex1, vertex2, height, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
@@ -270,7 +282,8 @@ public static class CanvasItemExtension
     }
 
     /// <summary>Draw a plane region of a regular convex polygon.</summary>
-    public static CanvasItem DrawRegularConvexPolygonRegion(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color regionColor)
+    public static CanvasItem DrawRegularConvexPolygonRegion(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color regionColor,
+        bool antialiased = false)
     {
         // fewer vertices make no region, Godot would only report an invalid polygon
         if (verticesCount < 3)
@@ -283,15 +296,53 @@ public static class CanvasItemExtension
             : new Vector2[verticesCount];
         Multiline.RegularConvexPolygonVertices(center, radius, rotationAngle, vertices);
         canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
+        if (antialiased)
+        {
+            canvas.DrawRegionRim(vertices, regionColor);
+        }
 
         return canvas;
+    }
+
+    /// <summary> Smooth the edge of a drawn region by a thin antialiased rim of its own color, as a polygon has no antialiasing. </summary>
+    private static void DrawRegionRim(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color color)
+    {
+        if (vertices.Length < 3)
+        {
+            return;
+        }
+
+        var rim = ScratchPoints(vertices.Length + 1);
+        for (int i = 0; i < vertices.Length; i++)
+            rim.Add(vertices[i]);
+
+        rim.Add(vertices[0]);
+        canvas.DrawPolyline(CollectionsMarshal.AsSpan(rim), color, 1, true);
     }
 
     /// <summary> Draw the sides of a polygon, the last vertex joined to the first, by the line type in one call. </summary>
     private static CanvasItem DrawClosedOutline(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color lineColor,
         float lineWidth, IStraightLineAppender? lineType, bool antialiased)
     {
-        var pen = lineType ?? SolidLine.Default;
+        if (lineType is null or SolidLine)
+        {
+            // a solid outline is one closed polyline: half the points of separate sides, and the corners are joined, not gapped
+            if (vertices.Length < 2)
+            {
+                return canvas;
+            }
+
+            var closed = ScratchPoints(vertices.Length + 1);
+            for (int i = 0; i < vertices.Length; i++)
+                closed.Add(vertices[i]);
+
+            closed.Add(vertices[0]);
+            canvas.DrawPolyline(CollectionsMarshal.AsSpan(closed), lineColor, lineWidth, antialiased);
+
+            return canvas;
+        }
+
+        var pen = lineType;
         var points = ScratchPoints(2 * vertices.Length);
         for (int i = 0; i < vertices.Length; i++)
             pen.AppendLine(points, vertices[i], vertices[i + 1 < vertices.Length ? i + 1 : 0]);
@@ -305,7 +356,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawRegularConvexPolygon(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color lineColor, Color regionColor,
             float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        canvas.DrawRegularConvexPolygonRegion(center, radius, verticesCount, rotationAngle, regionColor);
+        canvas.DrawRegularConvexPolygonRegion(center, radius, verticesCount, rotationAngle, regionColor, antialiased);
         canvas.DrawRegularConvexPolygonOutline(center, radius, verticesCount, rotationAngle, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;

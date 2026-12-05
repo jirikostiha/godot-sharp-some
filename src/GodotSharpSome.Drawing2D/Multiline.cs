@@ -16,8 +16,6 @@ public class Multiline
     /// <summary> Default length of an arrow head. </summary>
     private const float Arrow_HeadRadius = 20;
 
-    private static readonly Vector2 DotVector = Vector2.Down;
-
     /// <summary>Create multiline instance with palette of four basic line types.</summary>
     public static Multiline FourLineTypes() =>
         new(
@@ -206,7 +204,7 @@ public class Multiline
     /// <summary>Append single dot to position vector.</summary>
     public Multiline AppendDot(Vector2 position)
     {
-        AddLine(position, position + DotVector);
+        AddLine(position, position + SolidLine.DotOffset);
 
         return this;
     }
@@ -271,7 +269,7 @@ public class Multiline
     public Multiline AppendParallelLine(Vector2 refStart, Vector2 refEnd, float distance, float startOffset = 0, float endOffset = 0)
     {
         var dir = refStart.DirectionTo(refEnd);
-        var normal = dir.Normal1();
+        var normal = -dir.Orthogonal();
 
         AddLine(
             refStart + dir * startOffset + normal * distance,
@@ -284,7 +282,7 @@ public class Multiline
     public Multiline AppendParallelLines(Vector2 refStart, Vector2 refEnd, float distance, int count)
     {
         var dir = refStart.DirectionTo(refEnd);
-        var normal = dir.Normal1();
+        var normal = -dir.Orthogonal();
 
         for (int i = 0; i < count; i++)
         {
@@ -300,7 +298,7 @@ public class Multiline
     public Multiline AppendParallelLines(Vector2 refStart, Vector2 refEnd, IList<float> distances)
     {
         var dir = refStart.DirectionTo(refEnd);
-        var normal = dir.Normal1();
+        var normal = -dir.Orthogonal();
 
         var distSum = 0f;
         foreach (var distance in distances)
@@ -451,7 +449,7 @@ public class Multiline
     /// <summary> Write the four vertices of a rectangle given by two vertices and height. </summary>
     internal static void RectangleVertices(Vector2 vertex1, Vector2 vertex2, float height, Span<Vector2> vertices)
     {
-        var offset = vertex1.DirectionTo(vertex2).Normal2() * height;
+        var offset = vertex1.DirectionTo(vertex2).Orthogonal() * height;
         vertices[0] = vertex1;
         vertices[1] = vertex2;
         vertices[2] = vertex2 + offset;

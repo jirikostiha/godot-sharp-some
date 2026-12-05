@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using System.Collections.Generic;
 
 namespace GodotSharpSome.Drawing2D.Examples;
@@ -116,8 +116,8 @@ public partial class Crosses : ExampleNodeBase
             AppendCross(
                 pos,
                 radius: 8 + sizeCoef * 10f)
-            .Points(),
-            LineColor);
+            .AsSpan(),
+            LineColor, -1, false);
 
         // II
         DrawMultiline(
@@ -127,8 +127,8 @@ public partial class Crosses : ExampleNodeBase
                 offset + pos,
                 outerRadius: 10 + sizeCoef * 8f,
                 innerRadius: 2 + sizeCoef * 4f)
-            .Points(),
-            LineColor, width: 2);
+            .AsSpan(),
+            LineColor, 2, false);
     }
 
     private void DrawShooting()
@@ -177,7 +177,7 @@ public partial class Crosses : ExampleNodeBase
             }
         }
 
-        DrawMultiline(_multiline1.Points(), _color1);
-        DrawMultiline(_multiline2.Points(), _color2);
+        DrawMultiline(_multiline1.AsSpan(), _color1, -1, false);
+        DrawMultiline(_multiline2.AsSpan(), _color2, -1, false);
     }
 }

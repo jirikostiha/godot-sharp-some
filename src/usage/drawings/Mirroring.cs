@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using static Godot.Mathf;
 
 namespace GodotSharpSome.Drawing2D.Examples;
@@ -49,9 +49,9 @@ public partial class Mirroring : ExampleNodeBase
             .MirrorX(center.X)
             .SetPen(3)
             .AppendLine(center + Vector2.Left * size / 2, center + Vector2.Right * size / 2)
-            .Points();
+            .AsSpan();
 
-        DrawMultiline(points, LineColor);
+        DrawMultiline(points, LineColor, -1, false);
     }
 
     private void DrawMirroredToX(Vector2 center, float size)
@@ -66,9 +66,9 @@ public partial class Mirroring : ExampleNodeBase
             .MirrorY(center.X)
             .SetPen(3)
             .AppendLine(center + Vector2.Up * size / 2, center + Vector2.Down * size / 2)
-            .Points();
+            .AsSpan();
 
-        DrawMultiline(points, LineColor);
+        DrawMultiline(points, LineColor, -1, false);
     }
 
     private void DrawMirroredToLineByDirection(Vector2 center, float size)
@@ -86,9 +86,9 @@ public partial class Mirroring : ExampleNodeBase
             .MirrorByPoints(mp1, mp2)
             .SetPen(3)
             .AppendLine(mp1, mp2)
-            .Points();
+            .AsSpan();
 
-        DrawMultiline(points, LineColor);
+        DrawMultiline(points, LineColor, -1, false);
     }
 
     private void DrawRotated(Vector2 center, float size)
@@ -104,9 +104,9 @@ public partial class Mirroring : ExampleNodeBase
                 center + Vector2.Left * size * 0.4f + Vector2.Up * size * 0.2f)
             .Rotate(center, Pi / 2)
             .Rotate(center, Pi)
-            .Points();
+            .AsSpan();
 
-        DrawMultiline(points, LineColor);
+        DrawMultiline(points, LineColor, -1, false);
     }
 
     private void DrawRotated5(Vector2 center, float size)
@@ -121,9 +121,9 @@ public partial class Mirroring : ExampleNodeBase
                 center + Vector2.Left * size * 0.4f + Vector2.Down * size * 0.2f,
                 center + Vector2.Left * size * 0.4f + Vector2.Up * size * 0.2f)
             .Rotate(center, 2 * Pi / 5f, 4)
-            .Points();
+            .AsSpan();
 
-        DrawMultiline(points, LineColor);
+        DrawMultiline(points, LineColor, -1, false);
     }
 
     private void Interpolate(float value) => _stateValue = value;

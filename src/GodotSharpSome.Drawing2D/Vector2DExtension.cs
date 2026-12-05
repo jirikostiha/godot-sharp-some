@@ -3,9 +3,11 @@
 public static class Vector2DExtension
 {
     /// <summary>First normal vector of an input vector. It is the first one in circular direction from (+)x-axis to (+)y-axis.</summary>
+    [Obsolete("Use -vector.Orthogonal() instead.")]
     public static Vector2 Normal1(this Vector2 vector) => -vector.Orthogonal();
 
     /// <summary>Second normal vector of an input vector. It is the second one in circular direction from (+)x-axis to (+)y-axis.</summary>
+    [Obsolete("Use vector.Orthogonal() instead.")]
     public static Vector2 Normal2(this Vector2 vector) => vector.Orthogonal();
 
     /// <summary>Rotate vector around given center.</summary>

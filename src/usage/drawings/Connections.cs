@@ -1,4 +1,4 @@
-using Godot;
+﻿using Godot;
 using static Godot.Mathf;
 
 namespace GodotSharpSome.Drawing2D.Examples;
@@ -51,7 +51,7 @@ public partial class Connections : ExampleNodeBase
         this.DrawCircleOutline(bcenter, br, LineColor);
 
         _multiline.Clear().AppendLine(acenter, ar, bcenter, br);
-        DrawMultiline(_multiline.Points(), LineColor);
+        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
     }
 
     private void DrawTriangleConnection(Vector2 a, float ar, Vector2 b, float br, Vector2 c, float cr)
@@ -72,7 +72,7 @@ public partial class Connections : ExampleNodeBase
         _multiline.AppendLine(bb, br, bb + new Vector2(0, -16), 0);
         _multiline.AppendLine(c, crr, c + new Vector2(0, 16), 0);
 
-        DrawMultiline(_multiline.Points(), LineColor);
+        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
     }
 
     private float _xOffset = 60;
@@ -97,6 +97,6 @@ public partial class Connections : ExampleNodeBase
         _multiline.AppendLine(v2, _r2, v3, _r3);
         _multiline.AppendLine(v3, _r3, v4, _r4);
         _multiline.AppendLine(v4, _r4, v5, _r5);
-        DrawMultiline(_multiline.Points(), LineColor);
+        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
     }
 }
