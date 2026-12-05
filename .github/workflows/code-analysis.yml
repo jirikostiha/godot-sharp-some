@@ -27,4 +27,5 @@ jobs:
       security-events: write
     with:
       language: csharp
+      # runtime of the net8.0 target; the SDK is the one in global.json
       dotnet-version: "8.0.x"

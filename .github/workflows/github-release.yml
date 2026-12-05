@@ -37,6 +37,7 @@ jobs:
       format-check: true # reports dotnet format issues on the released ref (non-blocking)
       ref: ${{ inputs.tag || github.ref_name }}
       artifacts: true
+      # runtime of the net8.0 tests; the SDK is the one in global.json
       dotnet-version: "8.0.x"
 
   benchmark:
@@ -48,6 +49,7 @@ jobs:
     with:
       ref: ${{ inputs.tag || github.ref_name }}
       project: src/quality/GodotSharpSome.Drawing2D.Benchmarks
+      # runtime of the net8.0 benchmarks; the SDK is the one in global.json
       dotnet-version: "8.0.x"
 
   docs:

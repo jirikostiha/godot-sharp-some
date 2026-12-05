@@ -16,4 +16,5 @@ jobs:
       deployments: write
     with:
       project: src/quality/GodotSharpSome.Drawing2D.Benchmarks
+      # runtime of the net8.0 benchmarks; the SDK is the one in global.json
       dotnet-version: "8.0.x"

@@ -26,4 +26,5 @@ jobs:
     with:
       solution: "./src/godot sharp some.sln"
       configuration: ${{ inputs.configuration || 'Debug' }}
+      # runtime of the net8.0 tests; the SDK is the one in global.json
       dotnet-version: "8.0.x"

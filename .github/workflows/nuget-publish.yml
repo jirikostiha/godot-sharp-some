@@ -31,6 +31,7 @@ jobs:
       configuration: Release
       ref: ${{ inputs.tag || github.ref }}
       artifacts: true
+      # runtime of the net8.0 tests; the SDK is the one in global.json
       dotnet-version: "8.0.x"
 
   publish:
