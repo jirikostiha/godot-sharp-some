@@ -23,13 +23,13 @@ dotnet add package GodotSharpSome.Drawing2D
 Your project's `.csproj` should target `net8.0` with `Godot.NET.Sdk`:
 
 ```xml
-<Project Sdk="Godot.NET.Sdk/4.1.3">
+<Project Sdk="Godot.NET.Sdk/4.7.2">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="GodotSharpSome.Drawing2D" Version="0.23.0" />
+    <PackageReference Include="GodotSharpSome.Drawing2D" Version="0.24.0" />
   </ItemGroup>
 </Project>
 ```

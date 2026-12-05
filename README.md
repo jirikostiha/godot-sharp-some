@@ -23,10 +23,12 @@ Full API reference, guides, and performance benchmarks are available on the [Doc
 
 | Godot .NET.Sdk | .Net           | Branch  | Version | Nuget (GodotSharpSome.) | Support         |
 | :------------: | :------------: | :-----: | :-----: | :---------------------- | :-------------- |
-| 4.1            | net8.0         | main    | 0.23.0  | [Drawing2D][d2d-023]    | yes             |
+| 4.7            | net8.0         | main    | 0.24.0  | [Drawing2D][d2d-024]    | yes             |
+| 4.1            | net8.0         | sdk_4.1 | 0.23.0  | [Drawing2D][d2d-023]    | bug fixing only |
 | 4.0            | net6.0         | main    | 0.20.0  | [Drawing2D][d2d-020]    | no              |
 | 3.3            | netstandard2.0 | sdk_3.3 | 0.19.1  | [Drawing2D][d2d-019]    | bug fixing only |
 
+[d2d-024]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.24.0
 [d2d-023]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.23.0
 [d2d-020]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.20.0
 [d2d-019]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.19.1
@@ -50,7 +52,7 @@ to your project.
 Godot project's `.csproj` file should look like this:
 
 ```xml
-<Project Sdk="Godot.NET.Sdk/4.1.2">
+<Project Sdk="Godot.NET.Sdk/4.7.2">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
