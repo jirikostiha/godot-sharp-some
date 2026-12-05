@@ -8,7 +8,7 @@
 ![GitHub repo size](https://img.shields.io/github/repo-size/jirikostiha/godot-sharp-some)
 ![GitHub code size](https://img.shields.io/github/languages/code-size/jirikostiha/godot-sharp-some)  
 [![Build](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/build.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/build.yml)
-[![Code Analysis](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/analyse-code.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/analyse-code.yml)
+[![Code Analysis](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/code-analysis.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/code-analysis.yml)
 [![Code Lint](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-code.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-code.yml)
 [![Documentation Lint](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-docs.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-docs.yml)
 [![Documentation](https://img.shields.io/badge/docs-DocFX-blue.svg)](https://jirikostiha.github.io/godot-sharp-some/)
@@ -25,7 +25,7 @@ Full API reference, guides, and performance benchmarks are available on the [Doc
 | :------------: | :------------: | :-----: | :-----: | :---------------------- | :-------------- |
 | 4.7            | net8.0         | main    | 0.24.0  | [Drawing2D][d2d-024]    | yes             |
 | 4.1            | net8.0         | sdk_4.1 | 0.23.0  | [Drawing2D][d2d-023]    | bug fixing only |
-| 4.0            | net6.0         | main    | 0.20.0  | [Drawing2D][d2d-020]    | no              |
+| 4.0            | net6.0         | v0.20.0 | 0.20.0  | [Drawing2D][d2d-020]    | no              |
 | 3.3            | netstandard2.0 | sdk_3.3 | 0.19.1  | [Drawing2D][d2d-019]    | bug fixing only |
 
 [d2d-024]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.24.0
@@ -35,7 +35,8 @@ Full API reference, guides, and performance benchmarks are available on the [Doc
 
 ## Features
 
-Includes CanvasItem extensions for drawing various plane shapes and Multiline class extending possibilities of drawing API.  
+Includes CanvasItem extensions for drawing various plane shapes and Multiline class extending possibilities of drawing API.
+Shapes can be antialiased and the point collections can be handled as spans, without copies and allocations.  
 List of [features](./docs/features.md).
 
 ![pic](./docs/images/dots_and_lines_animation.gif)

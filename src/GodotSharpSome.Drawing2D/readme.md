@@ -33,14 +33,17 @@ _Example C1_ shows drawing of solid geometric object.
 ```cs
 using Godot;
 using GodotSharpSome.Drawing2D;
+using static Godot.Mathf;
 
-public class ExampleC1 : ColorRect
+public partial class ExampleC1 : ColorRect
 {
+    private readonly Multiline _cross = new Multiline().AppendCross(new Vector2(50, 50), 8);
+
     public override void _Draw()
     {
         this.DrawCircleRegion(new Vector2(50, 50), 20, Colors.Blue)
-            .DrawEllipse(new Vector2(50, 50), 30, 15, Pi / 2, Colors.Black, Colors.Green)
-            .DrawMultiline(new Multiline().AppendCross(new Vector2(50, 50), 8).Points(), Colors.Gray);
+            .DrawEllipse(new Vector2(50, 50), 30, 15, Pi / 2, Colors.Black, Colors.Green, antialiased: true)
+            .DrawMultiline(_cross, Colors.Gray);
     }
 }
 ```
@@ -55,18 +58,20 @@ _Example M1_ shows how to draw multiple vectors from common origin and then draw
 using Godot;
 using GodotSharpSome.Drawing2D;
 
-public class ExampleM1 : ColorRect
+public partial class ExampleM1 : ColorRect
 {
     private Vector2[] _vectors = new Vector2[] { new(40, 40), new(70, 60), new(80, 120), new(40, -40), new(0, 30) };
+    private Multiline _multiline = new();
 
     public override void _Draw()
     {
-       DrawMultiline(
-            new Multiline().AppendVectorsAbsolutely(new Vector2(100, 100), _vectors).Points(),
+        // the multiline is reused and drawn without a copy of its points
+        this.DrawMultiline(
+            _multiline.Clear().AppendVectorsAbsolutely(new Vector2(100, 100), _vectors),
             Colors.Gray);
 
-        DrawMultiline(
-            new Multiline().AppendVectorsRelatively(new Vector2(300, 300), _vectors).Points(),
+        this.DrawMultiline(
+            _multiline.Clear().AppendVectorsRelatively(new Vector2(300, 300), _vectors),
             Colors.Blue);
     }
 }
@@ -78,7 +83,7 @@ _Example M2_ shows how to draw multiple types of line as one multiline.
 using Godot;
 using GodotSharpSome.Drawing2D;
 
-public class ExampleM2 : ColorRect
+public partial class ExampleM2 : ColorRect
 {
     private Multiline _ml = new(("solid", new SolidLine()), ("dotted", new DottedLine()), ("dashed", new DashedLine()));
     private DashDottedLine _ddLine = new(dashLength: 10, spaceLength: 4);
@@ -87,8 +92,7 @@ public class ExampleM2 : ColorRect
     {
         var start = Vector2.Zero;
 
-        var points = _ml
-            .Clear()
+        _ml.Clear()
             .SetPen("solid")
             .AppendLine(start, start + Vector2.Right * 60)
             .SetPen("dotted")
@@ -96,10 +100,9 @@ public class ExampleM2 : ColorRect
             .SetPen(2)
             .AppendLine(start + Vector2.Down * 60)
             .SetPen(_ddLine)
-            .AppendLine(start)
-            .Points();
+            .AppendLine(start);
 
-        DrawMultiline(points, Colors.Blue);
+        this.DrawMultiline(_ml, Colors.Blue);
     }
 }
 ```

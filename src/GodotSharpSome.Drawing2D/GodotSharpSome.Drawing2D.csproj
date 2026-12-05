@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\..\readme.md">
+    <None Include="..\..\README.md">
       <Link>readme.md</Link>
       <Pack>true</Pack>
       <PackagePath>readme.md</PackagePath>

@@ -13,9 +13,10 @@ Every commit to main branch follows [Conventional Commits](https://www.conventio
 * src - source code
   * quality - source code of tests and benchmarks
   * usage - source code of examples
-* doc - documentation
+* docs - documentation
 * cmd - auxiliary scripts
 * .github - configuration of workflow actions
   * workflows - definition of workflows
 * artf (generated) - assemblies or binaries
-* benchmarks (generated) - benchmarks results
+* TestResults (generated) - test results
+* BenchmarkDotNet.Artifacts (generated, in the benchmarks project) - benchmarks results

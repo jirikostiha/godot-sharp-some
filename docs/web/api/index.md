@@ -6,6 +6,6 @@ Welcome to the **Godot Sharp Some** API Reference.
 
 ## Namespaces
 
-- **`GodotSharpSome.Drawing2D`**: CanvasItem drawing extension methods (`CanvasItemExtension`), multiline vertex builder (`Multiline`), line styling types (`SolidLine`, `DottedLine`, `DashedLine`, `DashDottedLine`), line options (`LineType`, `LineVoptions`), and 2D vector helpers (`Vector2DExtension`).
+- **`GodotSharpSome.Drawing2D`**: CanvasItem drawing extension methods (`CanvasItemExtension`), multiline vertex builder (`Multiline`), line styling types (`SolidLine`, `DottedLine`, `DashedLine`, `DashDottedLine`), line options (`LineType`, `LineVOptions`), and 2D vector helpers (`Vector2DExtension`).
 
 Select a type or member from the navigation tree on the left to view detailed signatures and documentation comments.
