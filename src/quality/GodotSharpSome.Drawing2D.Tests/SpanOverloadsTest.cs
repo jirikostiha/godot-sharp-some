@@ -74,6 +74,57 @@ public class SpanOverloadsTest
     }
 
     [Fact]
+    public void Rotate_ListedAnglesArrayAndSpan_SameResult()
+    {
+        float[] angles = { 0.3f, 0.6f };
+        Multiline New() => new Multiline().AppendLine(Vector2.Zero, Vector2.Right);
+
+        var listed = New().Rotate(Vector2.One, 0.3f, 0.6f).Points();
+        var array = New().Rotate(Vector2.One, angles).Points();
+        var span = New().Rotate(Vector2.One, new ReadOnlySpan<float>(angles)).Points();
+        var none = New().Rotate(Vector2.One).Points();
+
+        Assert.Equal(6, listed.Length);
+        Assert.Equal(listed, array);
+        Assert.Equal(listed, span);
+        Assert.Equal(2, none.Length);
+    }
+
+    [Fact]
+    public void Rotate_AngleAndCount_IsStillRepetition()
+    {
+        var points = new Multiline().AppendLine(Vector2.Zero, Vector2.Right).Rotate(Vector2.One, 0.5f, 3).Points();
+
+        Assert.Equal(8, points.Length);
+    }
+
+    [Fact]
+    public void AppendVectors_ArrayListSpanEnumerable_SameResult()
+    {
+        var relative = new Multiline().AppendVectorsRelatively(Vector2.Zero, new ReadOnlySpan<Vector2>(Positions)).Points();
+        var absolute = new Multiline().AppendVectorsAbsolutely(Vector2.Zero, new ReadOnlySpan<Vector2>(Positions)).Points();
+
+        Assert.Equal(18, relative.Length);
+        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, Positions).Points());
+        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, new List<Vector2>(Positions)).Points());
+        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, Positions.Select(x => x)).Points());
+        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, Positions).Points());
+        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, new List<Vector2>(Positions)).Points());
+        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, Positions.Select(x => x)).Points());
+    }
+
+    [Fact]
+    public void SolidLineDots_ArrayListSpanCollection_SameResult()
+    {
+        var fromSpan = SolidLine.Dots(new ReadOnlySpan<Vector2>(Positions));
+
+        Assert.Equal(6, fromSpan.Length);
+        Assert.Equal(fromSpan, SolidLine.Dots(Positions));
+        Assert.Equal(fromSpan, SolidLine.Dots(new List<Vector2>(Positions)));
+        Assert.Equal(fromSpan, SolidLine.Dots(new System.Collections.ObjectModel.Collection<Vector2>(Positions)));
+    }
+
+    [Fact]
     public void Append_ListIntoList_CopiesOtherAndStaysSelfSafe()
     {
         var a = new Multiline().AppendLine(Vector2.Zero, Vector2.Right);

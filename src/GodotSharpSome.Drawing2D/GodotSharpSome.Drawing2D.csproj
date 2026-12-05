@@ -8,6 +8,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <LangVersion>13</LangVersion>
     <Nullable>enable</Nullable>
     <NoWarn>CS1591</NoWarn>
     <SignAssembly>True</SignAssembly>

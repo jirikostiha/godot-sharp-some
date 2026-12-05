@@ -99,8 +99,33 @@ public sealed class SolidLine : IStraightLineAppender
 
     public static Vector2[] Dots(IList<Vector2> positions)
     {
+        // arrays and lists are walked as spans, with no calls through the interface
+        switch (positions)
+        {
+            case Vector2[] array:
+                return DotsCore(array);
+
+            case List<Vector2> list:
+                return DotsCore(CollectionsMarshal.AsSpan(list));
+        }
+
         var points = new Vector2[2 * positions.Count];
         for (int i = 0; i < positions.Count; i++)
+        {
+            points[2 * i] = positions[i];
+            points[2 * i + 1] = positions[i] + DotOffset;
+        }
+        return points;
+    }
+
+    public static Vector2[] Dots(Vector2[] positions) => DotsCore(positions);
+
+    public static Vector2[] Dots(ReadOnlySpan<Vector2> positions) => DotsCore(positions);
+
+    private static Vector2[] DotsCore(ReadOnlySpan<Vector2> positions)
+    {
+        var points = new Vector2[2 * positions.Length];
+        for (int i = 0; i < positions.Length; i++)
         {
             points[2 * i] = positions[i];
             points[2 * i + 1] = positions[i] + DotOffset;

@@ -495,6 +495,35 @@ public class Multiline
     public Multiline AppendVectorsRelatively(Vector2 zero, IEnumerable<Vector2> vectors,
         float arrowAngle = Arrow_HeadAngle)
     {
+        // arrays and lists are walked as spans, with no enumerator allocated
+        switch (vectors)
+        {
+            case Vector2[] array:
+                return AppendVectorsRelativelyCore(zero, array, arrowAngle);
+
+            case List<Vector2> list:
+                return AppendVectorsRelativelyCore(zero, CollectionsMarshal.AsSpan(list), arrowAngle);
+        }
+
+        var offset = zero;
+        foreach (var vector in vectors)
+            AppendArrow(offset, offset += vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
+
+        return this;
+    }
+
+    /// <summary>Append multiple arrows as vectors summation from determined point.</summary>
+    public Multiline AppendVectorsRelatively(Vector2 zero, Vector2[] vectors,
+        float arrowAngle = Arrow_HeadAngle) =>
+        AppendVectorsRelativelyCore(zero, vectors, arrowAngle);
+
+    /// <summary>Append multiple arrows as vectors summation from determined point.</summary>
+    public Multiline AppendVectorsRelatively(Vector2 zero, ReadOnlySpan<Vector2> vectors,
+        float arrowAngle = Arrow_HeadAngle) =>
+        AppendVectorsRelativelyCore(zero, vectors, arrowAngle);
+
+    private Multiline AppendVectorsRelativelyCore(Vector2 zero, ReadOnlySpan<Vector2> vectors, float arrowAngle)
+    {
         var offset = zero;
         foreach (var vector in vectors)
             AppendArrow(offset, offset += vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
@@ -505,6 +534,34 @@ public class Multiline
     /// <summary>Append arrows as vectors from determined point.</summary>
     public Multiline AppendVectorsAbsolutely(Vector2 zero, IEnumerable<Vector2> vectors,
         float arrowAngle = Arrow_HeadAngle)
+    {
+        // arrays and lists are walked as spans, with no enumerator allocated
+        switch (vectors)
+        {
+            case Vector2[] array:
+                return AppendVectorsAbsolutelyCore(zero, array, arrowAngle);
+
+            case List<Vector2> list:
+                return AppendVectorsAbsolutelyCore(zero, CollectionsMarshal.AsSpan(list), arrowAngle);
+        }
+
+        foreach (var vector in vectors)
+            AppendArrow(zero, zero + vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
+
+        return this;
+    }
+
+    /// <summary>Append arrows as vectors from determined point.</summary>
+    public Multiline AppendVectorsAbsolutely(Vector2 zero, Vector2[] vectors,
+        float arrowAngle = Arrow_HeadAngle) =>
+        AppendVectorsAbsolutelyCore(zero, vectors, arrowAngle);
+
+    /// <summary>Append arrows as vectors from determined point.</summary>
+    public Multiline AppendVectorsAbsolutely(Vector2 zero, ReadOnlySpan<Vector2> vectors,
+        float arrowAngle = Arrow_HeadAngle) =>
+        AppendVectorsAbsolutelyCore(zero, vectors, arrowAngle);
+
+    private Multiline AppendVectorsAbsolutelyCore(Vector2 zero, ReadOnlySpan<Vector2> vectors, float arrowAngle)
     {
         foreach (var vector in vectors)
             AppendArrow(zero, zero + vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
@@ -647,7 +704,17 @@ public class Multiline
     /// <summary>Rotate all points around given center and angles.</summary>
     /// <param name="center"> Rotation center. </param>
     /// <param name="angles"> Rotation angles. </param>
-    public Multiline Rotate(Vector2 center, params float[] angles)
+    public Multiline Rotate(Vector2 center, params float[] angles) =>
+        RotateCore(center, angles);
+
+    /// <summary>Rotate all points around given center and angles.</summary>
+    /// <param name="center"> Rotation center. </param>
+    /// <param name="angles"> Rotation angles. </param>
+    /// <remarks> Called with angles listed, a compiler of C# 13 or newer makes the span on the stack, with no array allocated. </remarks>
+    public Multiline Rotate(Vector2 center, params ReadOnlySpan<float> angles) =>
+        RotateCore(center, angles);
+
+    private Multiline RotateCore(Vector2 center, ReadOnlySpan<float> angles)
     {
         var count = _points.Count;
         EnsureCapacity(count * (1 + angles.Length));
