@@ -52,6 +52,41 @@ public class TransformBenchmarks
         return _multiline.Points();
     }
 
+    private readonly Vector2[] _positions = Enumerable.Range(0, 200).Select(i => new Vector2(i, i)).ToArray();
+
+    private readonly List<Vector2> _target = new(400);
+
+    [Benchmark]
+    public IList<Vector2> AppendDots_Enumerable()
+    {
+        _target.Clear();
+        return SolidLine.AppendDots(_target, _positions.Select(x => x));
+    }
+
+    [Benchmark]
+    public IList<Vector2> AppendDots_Array()
+    {
+        _target.Clear();
+        return SolidLine.AppendDots(_target, (IEnumerable<Vector2>)_positions);
+    }
+
+    [Benchmark]
+    public IList<Vector2> AppendDots_Span()
+    {
+        _target.Clear();
+        return SolidLine.AppendDots(_target, new ReadOnlySpan<Vector2>(_positions));
+    }
+
+    private readonly Multiline _other = new Multiline(2000).AppendDots(new ReadOnlySpan<Vector2>(
+        Enumerable.Range(0, 1000).Select(i => new Vector2(i, 0)).ToArray()));
+
+    [Benchmark]
+    public Multiline Append()
+    {
+        _multiline.Clear();
+        return _multiline.Append(_other);
+    }
+
     [Benchmark]
     public int AsSpan()
     {

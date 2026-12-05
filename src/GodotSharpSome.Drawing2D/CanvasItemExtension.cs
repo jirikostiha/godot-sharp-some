@@ -61,6 +61,32 @@ public static class CanvasItemExtension
         return canvas;
     }
 
+    /// <summary>Draw series of dots.</summary>
+    /// <remarks> An array has its own overload, as it converts to a list and to a span alike. </remarks>
+    public static CanvasItem DrawDots(this CanvasItem canvas, Vector2[] positions, Color color) =>
+        canvas.DrawDots(new ReadOnlySpan<Vector2>(positions), color);
+
+    /// <summary>Draw series of dots.</summary>
+    public static CanvasItem DrawDots(this CanvasItem canvas, ReadOnlySpan<Vector2> positions, Color color)
+    {
+        var points = ScratchPoints(2 * positions.Length);
+        SolidLine.AppendDotsCore(points, positions);
+        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), color, -1);
+
+        return canvas;
+    }
+
+    /// <summary> Draw the lines of a multiline without a copy of its points. </summary>
+    /// <remarks> Call it as <c>this.DrawMultiline(multiline, color)</c>, as an extension method. Prefer it to <c>DrawMultiline(multiline.Points(), …)</c>,
+    /// which copies all the points on every call. </remarks>
+    public static CanvasItem DrawMultiline(this CanvasItem canvas, Multiline multiline, Color color,
+        float width = -1, bool antialiased = false)
+    {
+        canvas.DrawMultiline(multiline.AsSpan(), color, width, antialiased);
+
+        return canvas;
+    }
+
     /// <summary>Draw a circumference of a circle.</summary>
     public static CanvasItem DrawCircleOutline(this CanvasItem canvas, Vector2 center, float radius, Color lineColor,
         float lineWidth = 1, bool antialiased = false)

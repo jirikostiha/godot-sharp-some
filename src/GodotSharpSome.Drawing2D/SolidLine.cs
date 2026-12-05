@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace GodotSharpSome.Drawing2D;
 
@@ -41,6 +42,47 @@ public sealed class SolidLine : IStraightLineAppender
 
     public static IList<Vector2> AppendDots(IList<Vector2> points, IEnumerable<Vector2> positions)
     {
+        // arrays and lists are walked as spans, with no enumerator allocated
+        switch (positions)
+        {
+            case Vector2[] array:
+                return AppendDotsCore(points, array);
+
+            case List<Vector2> list:
+                return AppendDotsCore(points, CollectionsMarshal.AsSpan(list));
+        }
+
+        foreach (var position in positions)
+        {
+            points.Add(position);
+            points.Add(position + DotOffset);
+        }
+
+        return points;
+    }
+
+    /// <summary> Append a dot at each position; into a <see cref="List{T}"/> the points are written in place. </summary>
+    public static IList<Vector2> AppendDots(IList<Vector2> points, Vector2[] positions) => AppendDotsCore(points, positions);
+
+    /// <summary> Append a dot at each position; into a <see cref="List{T}"/> the points are written in place. </summary>
+    public static IList<Vector2> AppendDots(IList<Vector2> points, ReadOnlySpan<Vector2> positions) => AppendDotsCore(points, positions);
+
+    internal static IList<Vector2> AppendDotsCore(IList<Vector2> points, ReadOnlySpan<Vector2> positions)
+    {
+        if (points is List<Vector2> list)
+        {
+            var start = list.Count;
+            CollectionsMarshal.SetCount(list, start + 2 * positions.Length);
+            var target = CollectionsMarshal.AsSpan(list).Slice(start);
+            for (int i = 0; i < positions.Length; i++)
+            {
+                target[2 * i] = positions[i];
+                target[2 * i + 1] = positions[i] + DotOffset;
+            }
+
+            return points;
+        }
+
         foreach (var position in positions)
         {
             points.Add(position);
