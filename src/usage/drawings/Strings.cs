@@ -7,6 +7,9 @@ public partial class Strings : ExampleNodeBase
 {
     private double _time;
 
+    /// <summary> One multiline reused for every drawing, so that a frame allocates no multiline and no point array. </summary>
+    private readonly Multiline _multiline = new(16);
+
     protected override void NextState(double delta)
     {
         _time += delta;
@@ -73,8 +76,8 @@ public partial class Strings : ExampleNodeBase
         this.DrawLine(v1, v1 + normalVector * hh, dcolor);
         this.DrawLine(v2, v2 + normalVector * hh, dcolor);
         this.DrawMultiline(
-            new Multiline().AppendDoubleArrow(v1 + normalVector * h, v2 + normalVector * h, 11, 0.18f).Points(),
-            dcolor);
+            _multiline.Clear().AppendDoubleArrow(v1 + normalVector * h, v2 + normalVector * h, 11, 0.18f).AsSpan(),
+            dcolor, -1, false);
 
         this.DrawCircleOutline(center, r, LineColor);
 

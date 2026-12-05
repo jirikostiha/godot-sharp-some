@@ -3,6 +3,7 @@ namespace GodotSharpSome.Drawing2D;
 using System;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.InteropServices;
 using static Godot.Mathf;
 
 /// <summary>Multiline builder.</summary>
@@ -145,6 +146,11 @@ public class Multiline
 
     public Vector2[] Points() => _points.ToArray();
 
+    /// <summary> Points without a copy when they are held in a <see cref="List{T}"/>, to draw them with no allocation. </summary>
+    /// <remarks> The span is valid only until the multiline changes. Points in another collection are copied. </remarks>
+    public ReadOnlySpan<Vector2> AsSpan() =>
+        _points is List<Vector2> list ? CollectionsMarshal.AsSpan(list) : _points.ToArray();
+
     /// <summary>Set custom line type.</summary>
     public Multiline SetPen(IStraightLineAppender pen, string? penKey = null)
     {
@@ -157,11 +163,20 @@ public class Multiline
     /// <summary>Set line type by key in palette.</summary>
     public Multiline SetPen(string key)
     {
-        var item = PenPalette.First(x => x.Key == key);
-        _pen = item.Pen;
-        _penKey = item.Key;
+        // a loop, not First with a lambda: no closure allocated on every pen change
+        var palette = PenPalette;
+        for (int i = 0; i < palette.Count; i++)
+        {
+            if (palette[i].Key == key)
+            {
+                _pen = palette[i].Pen;
+                _penKey = key;
 
-        return this;
+                return this;
+            }
+        }
+
+        throw new InvalidOperationException($"There is no pen '{key}' in the palette.");
     }
 
     /// <summary>Set line type by index in palette.</summary>
@@ -420,18 +435,34 @@ public class Multiline
     /// <param name="height"> Distance of other side from base side. Positive is on left side of direction vertex/vector. </param>
     public Multiline AppendRectangle(Vector2 vertex1, Vector2 vertex2, float height)
     {
-        var dir = vertex1.DirectionTo(vertex2);
-        var normal = dir.Normal2();
-        var vertex3 = vertex2 + normal * height;
-        var vertex4 = vertex1 + normal * height;
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        RectangleVertices(vertex1, vertex2, height, vertices);
 
-        AddLine(vertex1, vertex2);
-        AddLine(vertex2, vertex3);
-        AddLine(vertex3, vertex4);
-        AddLine(vertex4, vertex1);
+        AddLine(vertices[0], vertices[1]);
+        AddLine(vertices[1], vertices[2]);
+        AddLine(vertices[2], vertices[3]);
+        AddLine(vertices[3], vertices[0]);
 
         return this;
     }
+
+    /// <summary> Write the four vertices of a rectangle given by two vertices and height. </summary>
+    internal static void RectangleVertices(Vector2 vertex1, Vector2 vertex2, float height, Span<Vector2> vertices)
+    {
+        var offset = vertex1.DirectionTo(vertex2).Normal2() * height;
+        vertices[0] = vertex1;
+        vertices[1] = vertex2;
+        vertices[2] = vertex2 + offset;
+        vertices[3] = vertex1 + offset;
+    }
+
+    /// <summary> Write the four vertices of a rectangle given by center, half sizes and orientation. </summary>
+    internal static void RectangleVertices(Vector2 center, float halfLength, float halfWidth, float rotationAngle, Span<Vector2> vertices) =>
+        RectangleVertices(
+            center + new Vector2(-halfLength, -halfWidth).Rotated(rotationAngle),
+            center + new Vector2(-halfLength, halfWidth).Rotated(rotationAngle),
+            2 * halfLength,
+            vertices);
 
     /// <summary>Append triangle determined by three points.</summary>
     public Multiline AppendTriangle(Vector2 a, Vector2 b, Vector2 c)
@@ -446,90 +477,55 @@ public class Multiline
     /// <summary>Append regular convex polygon determined by center point, radius, number of vertices and initial rotation towards center.</summary>
     public Multiline AppendRegularConvexPolygon(Vector2 center, float radius, int verticesCount, float rotationAngle)
     {
-        var vertices = RegularConvexPolygonVertices(center, radius, verticesCount, rotationAngle)
-            .ToArray();
+        if (verticesCount <= 0)
+        {
+            return this;
+        }
 
-        for (int i = 1; i < vertices.Length; i++)
-            AddLine(vertices[i - 1], vertices[i]);
+        // each vertex is computed once and on the fly, no array of them
+        var segmentAngle = 2 * Pi / verticesCount;
+        var first = PolygonVertex(center, radius, rotationAngle);
+        var previous = first;
+        for (int i = 1; i < verticesCount; i++)
+        {
+            var vertex = PolygonVertex(center, radius, rotationAngle + segmentAngle * i);
+            AddLine(previous, vertex);
+            previous = vertex;
+        }
 
         // closing line
-        AddLine(vertices[verticesCount - 1], vertices[0]);
+        AddLine(previous, first);
 
         return this;
     }
 
     /// <summary>Mirror all points to line parallel to x-axis.</summary>
     /// <param name="y"> Y coordinate of a mirror line. </param>
-    public Multiline MirrorX(float y)
-    {
-        var count = _points.Count;
-        for (int i = 0; i < count; i++)
-            _points.Add(_points[i].MirrorX(y));
-
-        // the copies come last now
-        _lastLine = null;
-
-        return this;
-    }
+    public Multiline MirrorX(float y) =>
+        AppendTransformed(_points.Count, new Transform2D(1, 0, 0, -1, 0, 2 * y));
 
     /// <summary>Mirror all points to line parallel to y-axis.</summary>
     /// <param name="x"> X coordinate of a mirror line. </param>
-    public Multiline MirrorY(float x)
-    {
-        var count = _points.Count;
-        for (int i = 0; i < count; i++)
-            _points.Add(_points[i].MirrorY(x));
-
-        // the copies come last now
-        _lastLine = null;
-
-        return this;
-    }
+    public Multiline MirrorY(float x) =>
+        AppendTransformed(_points.Count, new Transform2D(-1, 0, 0, 1, 2 * x, 0));
 
     /// <summary>Mirror all points to line determined by one point and direction vector.</summary>
     /// <param name="mirrorPoint"> Point of mirror line. </param>
-    /// <param name="mirrorLineDir"> Direction vector of mirror line. </param>
-    public Multiline MirrorByDirection(Vector2 mirrorPoint, Vector2 mirrorLineDir)
-    {
-        var count = _points.Count;
-        for (int i = 0; i < count; i++)
-            _points.Add(_points[i].MirrorByDirection(mirrorPoint, mirrorLineDir));
-
-        // the copies come last now
-        _lastLine = null;
-
-        return this;
-    }
+    /// <param name="mirrorLineDir"> Direction vector of mirror line. A zero vector mirrors through the point. </param>
+    public Multiline MirrorByDirection(Vector2 mirrorPoint, Vector2 mirrorLineDir) =>
+        AppendTransformed(_points.Count, Reflection(mirrorPoint, mirrorLineDir.Normalized()));
 
     /// <summary>Mirror all points to line determined by one point and direction vector.</summary>
     /// <param name="mirrorPointA"> First point of mirror line. </param>
-    /// <param name="mirrorPointB"> Second point of mirror line. </param>
-    public Multiline MirrorByPoints(Vector2 mirrorPointA, Vector2 mirrorPointB)
-    {
-        var count = _points.Count;
-        for (int i = 0; i < count; i++)
-            _points.Add(_points[i].MirrorByPoints(mirrorPointA, mirrorPointB));
-
-        // the copies come last now
-        _lastLine = null;
-
-        return this;
-    }
+    /// <param name="mirrorPointB"> Second point of mirror line. Equal points mirror through the point. </param>
+    public Multiline MirrorByPoints(Vector2 mirrorPointA, Vector2 mirrorPointB) =>
+        MirrorByDirection(mirrorPointA, mirrorPointB - mirrorPointA);
 
     /// <summary>Rotate all points around given center.</summary>
     /// <param name="center"> Rotation center. </param>
     /// <param name="angle"> Rotation angle. </param>
-    public Multiline Rotate(Vector2 center, float angle)
-    {
-        var count = _points.Count;
-        for (int i = 0; i < count; i++)
-            _points.Add(_points[i].Rotated(center, angle));
-
-        // the copies come last now
-        _lastLine = null;
-
-        return this;
-    }
+    public Multiline Rotate(Vector2 center, float angle) =>
+        AppendTransformed(_points.Count, Rotation(center, angle));
 
     /// <summary>Rotate all points around given center and angles.</summary>
     /// <param name="center"> Rotation center. </param>
@@ -538,16 +534,14 @@ public class Multiline
     public Multiline Rotate(Vector2 center, float angle, int repeatCount)
     {
         var count = _points.Count;
+        EnsureCapacity(count * (1 + Math.Max(0, repeatCount)));
+
         var currentAngle = 0f;
         for (int j = 0; j < repeatCount; j++)
         {
             currentAngle += angle;
-            for (int i = 0; i < count; i++)
-                _points.Add(_points[i].Rotated(center, currentAngle));
+            AppendTransformed(count, Rotation(center, currentAngle));
         }
-
-        // the copies come last now
-        _lastLine = null;
 
         return this;
     }
@@ -558,10 +552,63 @@ public class Multiline
     public Multiline Rotate(Vector2 center, params float[] angles)
     {
         var count = _points.Count;
+        EnsureCapacity(count * (1 + angles.Length));
+
         foreach (var angle in angles)
+            AppendTransformed(count, Rotation(center, angle));
+
+        return this;
+    }
+
+    /// <summary> Rotation by the angle around the center, computing its sine and cosine once for all points. </summary>
+    private static Transform2D Rotation(Vector2 center, float angle)
+    {
+        var (sin, cos) = MathF.SinCos(angle);
+
+        // R(v - c) + c = Rv + (c - Rc)
+        return new Transform2D(cos, sin, -sin, cos,
+            center.X - (cos * center.X - sin * center.Y),
+            center.Y - (sin * center.X + cos * center.Y));
+    }
+
+    /// <summary> Reflection over the line through the point with the unit direction; a zero direction reflects through the point. </summary>
+    private static Transform2D Reflection(Vector2 point, Vector2 unitDir)
+    {
+        // R = 2nnᵀ - I, the same as Vector2.Reflect
+        var xx = 2 * unitDir.X * unitDir.X - 1;
+        var xy = 2 * unitDir.X * unitDir.Y;
+        var yy = 2 * unitDir.Y * unitDir.Y - 1;
+
+        return new Transform2D(xx, xy, xy, yy,
+            point.X - (xx * point.X + xy * point.Y),
+            point.Y - (xy * point.X + yy * point.Y));
+    }
+
+    private void EnsureCapacity(int capacity)
+    {
+        if (_points is List<Vector2> list)
+            list.EnsureCapacity(capacity);
+    }
+
+    /// <summary> Append transformed copies of the first points. </summary>
+    /// <param name="count"> Number of the first points to copy. </param>
+    /// <param name="transform"> Transformation of the copies. </param>
+    private Multiline AppendTransformed(int count, Transform2D transform)
+    {
+        if (_points is List<Vector2> list)
+        {
+            // write the copies in place, not one Add through the interface per point
+            var start = list.Count;
+            list.EnsureCapacity(start + count);
+            CollectionsMarshal.SetCount(list, start + count);
+            var span = CollectionsMarshal.AsSpan(list);
+            for (int i = 0; i < count; i++)
+                span[start + i] = transform * span[i];
+        }
+        else
         {
             for (int i = 0; i < count; i++)
-                _points.Add(_points[i].Rotated(center, angle));
+                _points.Add(transform * _points[i]);
         }
 
         // the copies come last now
@@ -595,12 +642,22 @@ public class Multiline
     public static IEnumerable<Vector2> RegularConvexPolygonVertices(Vector2 center, float radius, int verticesCount, float rotationAngle)
     {
         var segmentAngle = 2 * Pi / verticesCount;
-        float angle;
         for (int i = 0; i < verticesCount; i++)
-        {
-            angle = rotationAngle + segmentAngle * i;
-            yield return new(radius * Cos(angle) + center.X, radius * Sin(angle) + center.Y);
-        }
+            yield return PolygonVertex(center, radius, rotationAngle + segmentAngle * i);
+    }
+
+    /// <summary> Write the vertices of a regular convex polygon to the given span, as many as it holds. </summary>
+    public static void RegularConvexPolygonVertices(Vector2 center, float radius, float rotationAngle, Span<Vector2> vertices)
+    {
+        var segmentAngle = 2 * Pi / vertices.Length;
+        for (int i = 0; i < vertices.Length; i++)
+            vertices[i] = PolygonVertex(center, radius, rotationAngle + segmentAngle * i);
+    }
+
+    private static Vector2 PolygonVertex(Vector2 center, float radius, float angle)
+    {
+        var (sin, cos) = MathF.SinCos(angle);
+        return new(radius * cos + center.X, radius * sin + center.Y);
     }
 
     public static Multiline operator +(Multiline a, Multiline b)

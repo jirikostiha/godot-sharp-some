@@ -9,6 +9,9 @@ public partial class Lines : ExampleNodeBase
 {
     private float _value;
 
+    /// <summary> One multiline reused for every drawing, so that a frame allocates no multiline and no point array. </summary>
+    private readonly Multiline _multiline = new(16 * 2);
+
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
     private Tween _tween;
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
@@ -96,18 +99,18 @@ public partial class Lines : ExampleNodeBase
         // create line directly by appender's static method
         DrawMultiline(SolidLine.Line(origin, start), new Color("lightblue"));
 
-        // multi line as local variable -> always allocating memory -> not recommended
-        var ml = new Multiline(8 * 2);
+        // a multiline reused by Clear and drawn as a span allocates nothing per frame
+        _multiline.Clear();
         for (int i = 0; i < 8; i++)
-            ml.AppendLineFromRef(origin, start, i * Pi / 2f / 7, 40);
+            _multiline.AppendLineFromRef(origin, start, i * Pi / 2f / 7, 40);
 
-        DrawMultiline(ml.Points(), LineColor);
+        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
 
-        ml.Clear().AppendLine(origin + Vector2.Down * 50, origin + Vector2.Down * 50 + Vector2.Right * 25);
+        _multiline.Clear().AppendLine(origin + Vector2.Down * 50, origin + Vector2.Down * 50 + Vector2.Right * 25);
         for (int i = 0; i < 8; i++)
-            ml.AppendLineFromRef((1 + i) * Pi / 12f, 15 - i);
+            _multiline.AppendLineFromRef((1 + i) * Pi / 12f, 15 - i);
 
-        DrawMultiline(ml.Points(), LineColor);
+        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
     }
 
     private void DrawParallelLine(Vector2 start)
@@ -118,39 +121,33 @@ public partial class Lines : ExampleNodeBase
             SolidLine.Line(start, end),
             LineColor.Lightened(0.3f));
 
+        // three lines of one color are one draw call
         DrawMultiline(
-            new Multiline().AppendParallelLine(start, end, 10).Points(),
-            LineColor);
-
-        DrawMultiline(
-            new Multiline().AppendParallelLine(start, end, 20, 10, -10).Points(),
-            LineColor);
-
-        DrawMultiline(
-            new Multiline().AppendParallelLine(start, end, 30, -10, 10).Points(),
-            LineColor);
+            _multiline.Clear()
+            .AppendParallelLine(start, end, 10)
+            .AppendParallelLine(start, end, 20, 10, -10)
+            .AppendParallelLine(start, end, 30, -10, 10)
+            .AsSpan(),
+            LineColor, -1, false);
     }
+
+    private static readonly float[] ParallelDistances = { 0, 10, 20, 30, 20 };
 
     private void DrawParallelLines(Vector2 corner1, Vector2 corner2)
     {
         DrawMultiline(
-            new Multiline()
+            _multiline.Clear()
             .AppendParallelLines(
                 corner1,
                 corner1 + new Vector2(corner2.X - corner1.X, 0),
                 (corner2.Y - corner1.Y) / 7f,
                 8)
-            .Points(),
-            LineColor);
-
-        DrawMultiline(
-            new Multiline()
             .AppendParallelLines(
                 corner1 + new Vector2(0, corner2.Y - corner1.Y),
                 corner1,
-                new float[] { 0, 10, 20, 30, 20 })
-            .Points(),
-            LineColor);
+                ParallelDistances)
+            .AsSpan(),
+            LineColor, -1, false);
     }
 
     public void Interpolate(float value)

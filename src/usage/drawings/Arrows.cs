@@ -10,6 +10,9 @@ public partial class Arrows : ExampleNodeBase
     private float _headRadius = 15;
     private float _arrowAngle = Pi * 0.1f;
 
+    /// <summary> One multiline reused for every drawing, so that a frame allocates no multiline and no point array. </summary>
+    private readonly Multiline _multiline = new(16);
+
     protected override void NextState(double delta)
     {
         _time += delta;
@@ -25,16 +28,16 @@ public partial class Arrows : ExampleNodeBase
     public override void _Draw()
     {
         DrawMultiline(
-            new Multiline().AppendArrow(LeftBottom(1), RightTop(1), _headRadius, _arrowAngle).Points(),
-            LineColor);
+            _multiline.Clear().AppendArrow(LeftBottom(1), RightTop(1), _headRadius, _arrowAngle).AsSpan(),
+            LineColor, -1, false);
 
         DrawMultiline(
-            new Multiline().AppendArrow(LeftBottom(2), Middle(2), _headRadius, Pi - _arrowAngle).Points(),
-            LineColor);
+            _multiline.Clear().AppendArrow(LeftBottom(2), Middle(2), _headRadius, Pi - _arrowAngle).AsSpan(),
+            LineColor, -1, false);
 
         DrawMultiline(
-            new Multiline().AppendDoubleArrow(LeftBottom(3), RightTop(3), _headRadius, _arrowAngle).Points(),
-            LineColor);
+            _multiline.Clear().AppendDoubleArrow(LeftBottom(3), RightTop(3), _headRadius, _arrowAngle).AsSpan(),
+            LineColor, -1, false);
     }
 
     private void DrawTextRotation(Vector2 center, string text)
@@ -70,8 +73,8 @@ public partial class Arrows : ExampleNodeBase
         this.DrawLine(v1, v1 + normalVector * hh, dcolor);
         this.DrawLine(v2, v2 + normalVector * hh, dcolor);
         this.DrawMultiline(
-            new Multiline().AppendDoubleArrow(v1 + normalVector * h, v2 + normalVector * h, 11, 0.18f).Points(),
-            dcolor);
+            _multiline.Clear().AppendDoubleArrow(v1 + normalVector * h, v2 + normalVector * h, 11, 0.18f).AsSpan(),
+            dcolor, -1, false);
 
         this.DrawCircleOutline(center, r, LineColor);
 

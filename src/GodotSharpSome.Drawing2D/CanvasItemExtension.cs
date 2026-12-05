@@ -1,7 +1,7 @@
 namespace GodotSharpSome.Drawing2D;
 
 using Godot;
-using System.Linq;
+using System.Runtime.InteropServices;
 using static Godot.Mathf;
 
 public static class CanvasItemExtension
@@ -9,10 +9,44 @@ public static class CanvasItemExtension
     /// <summary> Fewest points of an arc, so that a small circle is still drawn. </summary>
     private const int MinArcPoints = 8;
 
+    /// <summary> Most points of an arc; more would not be seen even on a large circle. </summary>
+    private const int MaxArcPoints = 256;
+
+    /// <summary> Largest vertex count of a polygon kept on the stack. </summary>
+    private const int MaxStackVertices = 256;
+
+    /// <summary> Reused list of points of the outlines, so that drawing them allocates no list and no array. </summary>
+    [ThreadStatic]
+    private static List<Vector2>? _scratchPoints;
+
+    /// <summary> Empty list for points of one outline; the points are drawn before the list is used again. </summary>
+    private static List<Vector2> ScratchPoints(int capacity)
+    {
+        var points = _scratchPoints ??= new List<Vector2>(capacity);
+        points.Clear();
+        points.EnsureCapacity(capacity);
+
+        return points;
+    }
+
+    /// <summary> Number of points of a full circle, so that its sides depart from the true circle by a quarter of a pixel at most. </summary>
+    /// <remarks> The departure of a side is r(1 - cos(π/n)) ≈ π²r/(2n²); a quarter of a pixel gives n = π√(2r). </remarks>
+    internal static int ArcPointCount(float radius)
+    {
+        // clamped while a float, so that a huge or infinite radius cannot overflow the count; NaN takes the fewest
+        var count = Pi * MathF.Sqrt(2 * MathF.Abs(radius));
+
+        return float.IsNaN(count) ? MinArcPoints : (int)MathF.Ceiling(Math.Clamp(count, MinArcPoints, MaxArcPoints));
+    }
+
     /// <summary>Draw a single dot.</summary>
     public static CanvasItem DrawDot(this CanvasItem canvas, Vector2 position, Color color)
     {
-        canvas.DrawMultiline(SolidLine.Dot(position), color, 1);
+        // width -1 draws primitive lines, the cheapest; a dot one pixel long needs no thickness
+        Span<Vector2> points = stackalloc Vector2[2];
+        points[0] = position;
+        points[1] = position + Vector2.Down;
+        canvas.DrawMultiline(points, color, -1);
 
         return canvas;
     }
@@ -20,7 +54,9 @@ public static class CanvasItemExtension
     /// <summary>Draw series of dots.</summary>
     public static CanvasItem DrawDots(this CanvasItem canvas, IList<Vector2> positions, Color color)
     {
-        canvas.DrawMultiline(SolidLine.Dots(positions), color, 1);
+        var points = ScratchPoints(2 * positions.Count);
+        SolidLine.AppendDots(points, positions);
+        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), color, -1);
 
         return canvas;
     }
@@ -29,7 +65,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawCircleOutline(this CanvasItem canvas, Vector2 center, float radius, Color lineColor,
         float lineWidth = 1, bool antialiased = false)
     {
-        canvas.DrawArc(center, radius, 0, Pi * 2, Max((int)(radius * 16), MinArcPoints), lineColor, lineWidth, antialiased);
+        canvas.DrawArc(center, radius, 0, Pi * 2, ArcPointCount(radius), lineColor, lineWidth, antialiased);
 
         return canvas;
     }
@@ -63,8 +99,9 @@ public static class CanvasItemExtension
             return canvas;
         }
 
+        // the points follow the larger radius, the circle is stretched to it
         canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
-        canvas.DrawCircleOutline(Vector2.Zero, radiusA, lineColor, lineWidth, antialiased);
+        canvas.DrawArc(Vector2.Zero, radiusA, 0, Pi * 2, ArcPointCount(Max(Abs(radiusA), Abs(radiusB))), lineColor, lineWidth, antialiased);
         canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
 
         return canvas;
@@ -101,21 +138,22 @@ public static class CanvasItemExtension
     public static CanvasItem DrawTriangleOutline(this CanvasItem canvas, Vector2 a, Vector2 b, Vector2 c, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        lineType ??= new SolidLine();
+        Span<Vector2> vertices = stackalloc Vector2[3];
+        vertices[0] = a;
+        vertices[1] = b;
+        vertices[2] = c;
 
-        canvas.DrawMultiline(
-            new Multiline(3 * 2, lineType).AppendTriangle(a, b, c).Points(),
-            lineColor, lineWidth, antialiased);
-
-        return canvas;
+        return canvas.DrawClosedOutline(vertices, lineColor, lineWidth, lineType, antialiased);
     }
 
     /// <summary>Draw a plane region of a triangle.</summary>
     public static CanvasItem DrawTriangleRegion(this CanvasItem canvas, Vector2 a, Vector2 b, Vector2 c, Color regionColor)
     {
-        canvas.DrawPolygon(
-            new Multiline(3 * 2).AppendTriangle(a, b, c).Points(),
-            new Color[] { regionColor });
+        Span<Vector2> vertices = stackalloc Vector2[3];
+        vertices[0] = a;
+        vertices[1] = b;
+        vertices[2] = c;
+        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
 
         return canvas;
     }
@@ -134,46 +172,38 @@ public static class CanvasItemExtension
     public static CanvasItem DrawRectangleOutline(this CanvasItem canvas, Vector2 center, float length, float width, float rotationAngle, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        lineType ??= new SolidLine();
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        Multiline.RectangleVertices(center, length / 2, width / 2, rotationAngle, vertices);
 
-        canvas.DrawMultiline(
-            new Multiline(4 * 2, lineType).AppendRectangle(center, length / 2, width / 2, rotationAngle).Points(),
-            lineColor, lineWidth, antialiased);
-
-        return canvas;
+        return canvas.DrawClosedOutline(vertices, lineColor, lineWidth, lineType, antialiased);
     }
 
     /// <summary>Draw a perimeter of a rectangle.</summary>
     public static CanvasItem DrawRectangleOutline(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        lineType ??= new SolidLine();
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        Multiline.RectangleVertices(vertex1, vertex2, height, vertices);
 
-        canvas.DrawMultiline(
-            new Multiline(4 * 2, lineType).AppendRectangle(vertex1, vertex2, height).Points(),
-            lineColor, lineWidth, antialiased);
-
-        return canvas;
+        return canvas.DrawClosedOutline(vertices, lineColor, lineWidth, lineType, antialiased);
     }
 
     /// <summary>Draw a plane region of a rectangle.</summary>
     public static CanvasItem DrawRectangleRegion(this CanvasItem canvas, Vector2 center, float length, float width, float rotationAngle, Color regionColor)
     {
-        canvas.DrawPolygon(
-            new Multiline(4 * 2).AppendRectangle(center, length / 2, width / 2, rotationAngle).Points(),
-            new Color[] { regionColor });
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        Multiline.RectangleVertices(center, length / 2, width / 2, rotationAngle, vertices);
+        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
 
         return canvas;
     }
 
-    /// <summary>Draw a perimeter of a rectangle.</summary>
+    /// <summary>Draw a plane region of a rectangle.</summary>
     public static CanvasItem DrawRectangleRegion(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color regionColor)
     {
-        canvas.DrawPolygon(
-            new Multiline(4 * 2)
-            .AppendRectangle(vertex1, vertex2, height)
-            .Points(),
-            new Color[] { regionColor });
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        Multiline.RectangleVertices(vertex1, vertex2, height, vertices);
+        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
 
         return canvas;
     }
@@ -202,24 +232,47 @@ public static class CanvasItemExtension
     public static CanvasItem DrawRegularConvexPolygonOutline(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        lineType ??= new SolidLine();
+        if (verticesCount <= 0)
+        {
+            return canvas;
+        }
 
-        canvas.DrawMultiline(
-            new Multiline((verticesCount + 1) * 2, lineType)
-            .AppendRegularConvexPolygon(center, radius, verticesCount, rotationAngle)
-            .Points(),
-            lineColor, lineWidth, antialiased);
+        Span<Vector2> vertices = verticesCount <= MaxStackVertices
+            ? stackalloc Vector2[verticesCount]
+            : new Vector2[verticesCount];
+        Multiline.RegularConvexPolygonVertices(center, radius, rotationAngle, vertices);
 
-        return canvas;
+        return canvas.DrawClosedOutline(vertices, lineColor, lineWidth, lineType, antialiased);
     }
 
     /// <summary>Draw a plane region of a regular convex polygon.</summary>
     public static CanvasItem DrawRegularConvexPolygonRegion(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color regionColor)
     {
-        canvas.DrawPolygon(
-            Multiline.RegularConvexPolygonVertices(center, radius, verticesCount, rotationAngle)
-            .ToArray(),
-            new Color[] { regionColor });
+        // fewer vertices make no region, Godot would only report an invalid polygon
+        if (verticesCount < 3)
+        {
+            return canvas;
+        }
+
+        Span<Vector2> vertices = verticesCount <= MaxStackVertices
+            ? stackalloc Vector2[verticesCount]
+            : new Vector2[verticesCount];
+        Multiline.RegularConvexPolygonVertices(center, radius, rotationAngle, vertices);
+        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
+
+        return canvas;
+    }
+
+    /// <summary> Draw the sides of a polygon, the last vertex joined to the first, by the line type in one call. </summary>
+    private static CanvasItem DrawClosedOutline(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color lineColor,
+        float lineWidth, IStraightLineAppender? lineType, bool antialiased)
+    {
+        var pen = lineType ?? SolidLine.Default;
+        var points = ScratchPoints(2 * vertices.Length);
+        for (int i = 0; i < vertices.Length; i++)
+            pen.AppendLine(points, vertices[i], vertices[i + 1 < vertices.Length ? i + 1 : 0]);
+
+        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), lineColor, lineWidth, antialiased);
 
         return canvas;
     }
@@ -255,22 +308,10 @@ public static class CanvasItemExtension
         TextServer.JustificationFlag justificationFlags = TextServer.JustificationFlag.Kashida | TextServer.JustificationFlag.WordBound,
         TextServer.Direction direction = TextServer.Direction.Auto, TextServer.Orientation orientation = TextServer.Orientation.Horizontal)
     {
-        var textSize = font.GetStringSize(text, fontSize: fontSize);
-
-        float verticalOffset = 0;
-        if (verticalAlignment == VerticalAlignment.Center)
-            verticalOffset = textSize.Y / 2f;
-        else if (verticalAlignment == VerticalAlignment.Top)
-            verticalOffset = textSize.Y;
-
-        float horizontalOffset = 0;
-        if (textBoxHorizontalAlignment == HorizontalAlignment.Center)
-            horizontalOffset = textSize.X / 2f;
-        else if (textBoxHorizontalAlignment == HorizontalAlignment.Right)
-            horizontalOffset = textSize.X;
+        var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment);
 
         canvas.DrawSetTransform(position, angle, Vector2.One);
-        canvas.DrawString(font, new Vector2(-horizontalOffset, verticalOffset / 2f), text,
+        canvas.DrawString(font, origin, text,
             HorizontalAlignment.Left, -1, fontSize, modulate, justificationFlags, direction, orientation);
         canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
 
@@ -299,25 +340,42 @@ public static class CanvasItemExtension
         TextServer.JustificationFlag justificationFlags = TextServer.JustificationFlag.Kashida | TextServer.JustificationFlag.WordBound,
         TextServer.Direction direction = TextServer.Direction.Auto, TextServer.Orientation orientation = TextServer.Orientation.Horizontal)
     {
-        var textSize = font.GetStringSize(text, fontSize: fontSize);
-
-        float verticalOffset = 0;
-        if (verticalAlignment == VerticalAlignment.Center)
-            verticalOffset = textSize.Y / 2f;
-        else if (verticalAlignment == VerticalAlignment.Top)
-            verticalOffset = textSize.Y;
-
-        float horizontalOffset = 0;
-        if (textBoxHorizontalAlignment == HorizontalAlignment.Center)
-            horizontalOffset = textSize.X / 2f;
-        else if (textBoxHorizontalAlignment == HorizontalAlignment.Right)
-            horizontalOffset = textSize.X;
+        var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment);
 
         canvas.DrawSetTransform(position, angle, Vector2.One);
-        canvas.DrawStringOutline(font, new Vector2(-horizontalOffset, verticalOffset / 2f), text,
+        canvas.DrawStringOutline(font, origin, text,
             HorizontalAlignment.Left, -1, fontSize, size, modulate, justificationFlags, direction, orientation);
         canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
 
         return canvas;
+    }
+
+    /// <summary> Origin of the text in the rotated frame, so that its box is aligned to the position. </summary>
+    /// <remarks> The text is shaped to measure it only when the alignment needs its size. </remarks>
+    private static Vector2 TextBoxOrigin(Font font, string text, int fontSize,
+        HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment)
+    {
+        var horizontalShift = horizontalAlignment switch
+        {
+            HorizontalAlignment.Center => 0.5f,
+            HorizontalAlignment.Right => 1f,
+            _ => 0f,
+        };
+        var verticalShift = verticalAlignment switch
+        {
+            VerticalAlignment.Center => 0.5f,
+            VerticalAlignment.Top => 1f,
+            _ => 0f,
+        };
+
+        if (horizontalShift == 0 && verticalShift == 0)
+        {
+            return Vector2.Zero;
+        }
+
+        var textSize = font.GetStringSize(text, fontSize: fontSize);
+
+        // the vertical offset is halved, as it always was
+        return new Vector2(-horizontalShift * textSize.X, verticalShift * textSize.Y / 2f);
     }
 }

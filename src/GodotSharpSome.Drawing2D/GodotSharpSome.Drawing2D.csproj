@@ -24,6 +24,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="GodotSharpSome.Drawing2D.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="..\..\readme.md">
       <Link>readme.md</Link>
       <Pack>true</Pack>
