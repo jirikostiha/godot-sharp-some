@@ -2,6 +2,19 @@ namespace GodotSharpSome.Drawing2D.Tests;
 
 public class DottedLineTest
 {
+    [Theory]
+    [InlineData(0, 3)]
+    [InlineData(7, 3)]
+    [InlineData(10, 3)]
+    [InlineData(999, 1)]
+    public void Line_SameAsAppendLine(float length, float space)
+    {
+        var points = new List<Vector2>();
+        DottedLine.AppendLine(points, Vector2.Zero, Vector2.Right * length, space);
+
+        Assert.Equal(points, DottedLine.Line(Vector2.Zero, Vector2.Right * length, space));
+    }
+
     [Fact]
     public void AppendLine_X_ContainsSixPoints()
     {

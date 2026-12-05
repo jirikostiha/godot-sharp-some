@@ -54,8 +54,10 @@ public sealed class DashedLine : IStraightLineAppender
     public static Vector2[] Line(Vector2 a, Vector2 b,
         float dashLength = Default_DashLength, float spaceLength = Default_SpaceLength)
     {
-        var count = (b - a).Length() / (1 + spaceLength);
-        var points = new List<Vector2>(2 * ((int)count + 1));
+        // the count of dashes as drawn, plus the tail, so that the list never grows
+        var adaptedDash = dashLength;
+        var count = SegmentedLineHelper.AdaptSubinterval2((b - a).Length(), spaceLength, ref adaptedDash);
+        var points = new List<Vector2>(2 * (count + 1));
         AppendLinePrivate(points, a, b, dashLength, spaceLength);
 
         return points.ToArray();

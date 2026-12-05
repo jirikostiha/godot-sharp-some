@@ -50,6 +50,19 @@ public class DashedLineTest
     }
 
     [Theory]
+    [InlineData(0, 12, 8)]
+    [InlineData(5, 12, 8)]
+    [InlineData(100, 12, 8)]
+    [InlineData(1000, 1, 1)]
+    public void Line_SameAsAppendLine(float length, float dash, float space)
+    {
+        var points = new List<Vector2>();
+        DashedLine.AppendLine(points, Vector2.Zero, Vector2.Right * length, dash, space);
+
+        Assert.Equal(points, DashedLine.Line(Vector2.Zero, Vector2.Right * length, dash, space));
+    }
+
+    [Theory]
     [InlineData(0)]
     [InlineData(1.5f)]
     public void AppendLine_ZeroOrTinyLength_HasFinitePoints(float length)

@@ -131,6 +131,31 @@ public class MultilineTest
     }
 
     [Fact]
+    public void Plus_KeepsPenOfLeftOperand()
+    {
+        var a = new Multiline(("dotted", new DottedLine(1)));
+        var b = new Multiline().AppendLine(Vector2.Zero, Vector2.Right);
+
+        var sum = (a + b).AppendLine(Vector2.Zero, Vector2.Right * 10);
+
+        // the dotted pen draws the line as more than one segment
+        Assert.True(sum.Points().Length > 4);
+    }
+
+    [Fact]
+    public void AppendLineWithOffsets_Chains()
+    {
+        var points = new Multiline()
+            .AppendLine(Vector2.Zero, 1, Vector2.Right * 10, 2)
+            .AppendLine(Vector2.Up, Vector2.One)
+            .Points();
+
+        Assert.Equal(4, points.Length);
+        Assert.Equal(1d, points[0].X, 5);
+        Assert.Equal(8d, points[1].X, 5);
+    }
+
+    [Fact]
     public void Append_Itself_DoublesPoints()
     {
         var a = new Multiline().AppendLine(Vector2.Zero, Vector2.Right);

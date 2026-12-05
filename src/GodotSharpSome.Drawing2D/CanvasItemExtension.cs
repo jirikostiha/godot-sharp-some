@@ -90,38 +90,62 @@ public static class CanvasItemExtension
     }
 
     /// <summary>Draw a circumference of an ellipse.</summary>
-    /// <remarks> Leaves the draw transform of the canvas item reset to identity. </remarks>
+    /// <remarks> The line has the same width all around, and the draw transform of the canvas item stays as it was. </remarks>
     public static CanvasItem DrawEllipseOutline(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color lineColor,
         float lineWidth = 1, bool antialiased = false)
     {
-        if (radiusA == 0)
-        {
-            return canvas;
-        }
+        // a closed polyline repeats its first point
+        var count = ArcPointCount(Max(Abs(radiusA), Abs(radiusB)));
+        Span<Vector2> points = stackalloc Vector2[count + 1];
+        EllipseVertices(center, radiusA, radiusB, angle, points[..count]);
+        points[count] = points[0];
 
-        // the points follow the larger radius, the circle is stretched to it
-        canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
-        canvas.DrawArc(Vector2.Zero, radiusA, 0, Pi * 2, ArcPointCount(Max(Abs(radiusA), Abs(radiusB))), lineColor, lineWidth, antialiased);
-        canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        canvas.DrawPolyline(points, lineColor, lineWidth, antialiased);
 
         return canvas;
     }
 
     /// <summary>Draw a plane region of an ellipse.</summary>
-    /// <remarks> Leaves the draw transform of the canvas item reset to identity. </remarks>
+    /// <remarks> The draw transform of the canvas item stays as it was. An ellipse with a zero radius has no region. </remarks>
     public static CanvasItem DrawEllipseRegion(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color regionColor,
         bool antialiased = false)
     {
-        if (radiusA == 0)
+        if (radiusA == 0 || radiusB == 0)
         {
             return canvas;
         }
 
-        canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
-        canvas.DrawCircleRegion(Vector2.Zero, radiusA, regionColor, antialiased);
-        canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
+        var count = ArcPointCount(Max(Abs(radiusA), Abs(radiusB)));
+        Span<Vector2> vertices = stackalloc Vector2[count + 1];
+        EllipseVertices(center, radiusA, radiusB, angle, vertices[..count]);
+
+        canvas.DrawColoredPolygon(vertices[..count], regionColor, ReadOnlySpan<Vector2>.Empty, null);
+
+        // a polygon has no antialiasing; a thin antialiased rim in the region color smooths its edge, as DrawCircle does
+        if (antialiased)
+        {
+            vertices[count] = vertices[0];
+            canvas.DrawPolyline(vertices, regionColor, 1, true);
+        }
 
         return canvas;
+    }
+
+    /// <summary> Write points of an ellipse rotated by the angle, evenly spread by the parameter, as many as the span holds. </summary>
+    internal static void EllipseVertices(Vector2 center, float radiusA, float radiusB, float angle, Span<Vector2> vertices)
+    {
+        var (sinAngle, cosAngle) = MathF.SinCos(angle);
+        var step = 2 * Pi / vertices.Length;
+
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            var (sin, cos) = MathF.SinCos(step * i);
+            var x = radiusA * cos;
+            var y = radiusB * sin;
+            vertices[i] = new Vector2(
+                center.X + x * cosAngle - y * sinAngle,
+                center.Y + x * sinAngle + y * cosAngle);
+        }
     }
 
     /// <summary>Draw a circumference and plane region of an ellipse.</summary>
@@ -310,6 +334,15 @@ public static class CanvasItemExtension
     {
         var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment);
 
+        // a level text needs no transform, so the transform of the caller stays
+        if (angle == 0)
+        {
+            canvas.DrawString(font, position + origin, text,
+                HorizontalAlignment.Left, -1, fontSize, modulate, justificationFlags, direction, orientation);
+
+            return canvas;
+        }
+
         canvas.DrawSetTransform(position, angle, Vector2.One);
         canvas.DrawString(font, origin, text,
             HorizontalAlignment.Left, -1, fontSize, modulate, justificationFlags, direction, orientation);
@@ -341,6 +374,15 @@ public static class CanvasItemExtension
         TextServer.Direction direction = TextServer.Direction.Auto, TextServer.Orientation orientation = TextServer.Orientation.Horizontal)
     {
         var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment);
+
+        // a level text needs no transform, so the transform of the caller stays
+        if (angle == 0)
+        {
+            canvas.DrawStringOutline(font, position + origin, text,
+                HorizontalAlignment.Left, -1, fontSize, size, modulate, justificationFlags, direction, orientation);
+
+            return canvas;
+        }
 
         canvas.DrawSetTransform(position, angle, Vector2.One);
         canvas.DrawStringOutline(font, origin, text,

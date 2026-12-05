@@ -237,10 +237,12 @@ public class Multiline
     }
 
     /// <summary>Append straight line between two points with offset on both ends.</summary>
-    public void AppendLine(Vector2 start, float startOffset, Vector2 end, float endOffset)
+    public Multiline AppendLine(Vector2 start, float startOffset, Vector2 end, float endOffset)
     {
         var dir = start.DirectionTo(end);
         AddLine(start + dir * startOffset, end - dir * endOffset);
+
+        return this;
     }
 
     /// <summary>Append a continuation line relative to the last line by angle and length.</summary>
@@ -660,6 +662,8 @@ public class Multiline
         return new(radius * cos + center.X, radius * sin + center.Y);
     }
 
+    /// <summary> New multiline with the points of both operands, the pen of the left one; neither operand changes. </summary>
+    /// <remarks> Up to 0.23 the sum was the left operand with the right one appended. To add to an existing multiline use <see cref="Append(Multiline)"/>. </remarks>
     public static Multiline operator +(Multiline a, Multiline b)
     {
         ArgumentNullException.ThrowIfNull(a);

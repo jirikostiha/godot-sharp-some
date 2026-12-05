@@ -43,8 +43,10 @@ public sealed class DottedLine : IStraightLineAppender
     public static Vector2[] Line(Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
     {
-        var count = (b - a).Length() / (1 + spaceLength);
-        var points = new List<Vector2>(2 * ((int)count + 1));
+        // the count of dots as drawn, which is rounded, so that the list never grows
+        var adaptedSpace = spaceLength;
+        var count = SegmentedLineHelper.AdaptSubinterval((b - a).Length(), 1, ref adaptedSpace);
+        var points = new List<Vector2>(2 * (count + 1));
         AppendLinePrivate(points, a, b, spaceLength);
 
         return points.ToArray();
