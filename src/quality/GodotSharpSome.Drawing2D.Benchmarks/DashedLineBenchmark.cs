@@ -32,6 +32,6 @@ public class DashedLineBenchmark
     public void CreateDefaultFourLineTypes()
     {
         _points.Clear();
-        DashedLine.AppendLine(_points, Vector2.Zero, new(0, 100), 12, 8);
+        DashedLine.AppendLine(_points, Vector2.Zero, new(0, 100), 8, 12);
     }
 }

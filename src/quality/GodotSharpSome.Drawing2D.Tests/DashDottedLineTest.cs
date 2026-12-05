@@ -3,6 +3,18 @@ namespace GodotSharpSome.Drawing2D.Tests;
 public class DashDottedLineTest
 {
     [Fact]
+    public void StaticAppendLine_SameOrderAsConstructor_SameAsInstance()
+    {
+        var fromInstance = new List<Vector2>();
+        var fromStatic = new List<Vector2>();
+
+        new DashDottedLine(2, 3).AppendLine(fromInstance, Vector2.Zero, Vector2.Right * 40);
+        DashDottedLine.AppendLine(fromStatic, Vector2.Zero, Vector2.Right * 40, 2, 3);
+
+        Assert.Equal(fromInstance, fromStatic);
+    }
+
+    [Fact]
     public void AppendLine_X_ContainsSixPoints()
     {
         var points = new List<Vector2>();

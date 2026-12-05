@@ -50,16 +50,28 @@ public class DashedLineTest
     }
 
     [Theory]
-    [InlineData(0, 12, 8)]
-    [InlineData(5, 12, 8)]
-    [InlineData(100, 12, 8)]
+    [InlineData(0, 8, 12)]
+    [InlineData(5, 8, 12)]
+    [InlineData(100, 8, 12)]
     [InlineData(1000, 1, 1)]
-    public void Line_SameAsAppendLine(float length, float dash, float space)
+    public void Line_SameAsAppendLine(float length, float space, float dash)
     {
         var points = new List<Vector2>();
-        DashedLine.AppendLine(points, Vector2.Zero, Vector2.Right * length, dash, space);
+        DashedLine.AppendLine(points, Vector2.Zero, Vector2.Right * length, space, dash);
 
-        Assert.Equal(points, DashedLine.Line(Vector2.Zero, Vector2.Right * length, dash, space));
+        Assert.Equal(points, DashedLine.Line(Vector2.Zero, Vector2.Right * length, space, dash));
+    }
+
+    [Fact]
+    public void StaticAppendLine_SameOrderAsConstructor_SameAsInstance()
+    {
+        var fromInstance = new List<Vector2>();
+        var fromStatic = new List<Vector2>();
+
+        new DashedLine(2, 4).AppendLine(fromInstance, Vector2.Zero, Vector2.Right * 30);
+        DashedLine.AppendLine(fromStatic, Vector2.Zero, Vector2.Right * 30, 2, 4);
+
+        Assert.Equal(fromInstance, fromStatic);
     }
 
     [Theory]
