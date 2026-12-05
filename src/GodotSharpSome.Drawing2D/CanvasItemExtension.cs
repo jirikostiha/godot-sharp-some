@@ -35,9 +35,10 @@ public static class CanvasItemExtension
     }
 
     /// <summary>Draw a plane region of a circle or disc.</summary>
-    public static CanvasItem DrawCircleRegion(this CanvasItem canvas, Vector2 center, float radius, Color regionColor)
+    public static CanvasItem DrawCircleRegion(this CanvasItem canvas, Vector2 center, float radius, Color regionColor,
+        bool antialiased = false)
     {
-        canvas.DrawCircle(center, radius, regionColor);
+        canvas.DrawCircle(center, radius, regionColor, filled: true, width: -1, antialiased: antialiased);
 
         return canvas;
     }
@@ -46,7 +47,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawCircle(this CanvasItem canvas, Vector2 center, float radius, Color lineColor, Color regionColor,
         float lineWidth = 1, bool antialiased = false)
     {
-        canvas.DrawCircleRegion(center, radius, regionColor);
+        canvas.DrawCircleRegion(center, radius, regionColor, antialiased);
         canvas.DrawCircleOutline(center, radius, lineColor, lineWidth, antialiased);
 
         return canvas;
@@ -71,7 +72,8 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a plane region of an ellipse.</summary>
     /// <remarks> Leaves the draw transform of the canvas item reset to identity. </remarks>
-    public static CanvasItem DrawEllipseRegion(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color regionColor)
+    public static CanvasItem DrawEllipseRegion(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color regionColor,
+        bool antialiased = false)
     {
         if (radiusA == 0)
         {
@@ -79,7 +81,7 @@ public static class CanvasItemExtension
         }
 
         canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
-        canvas.DrawCircleRegion(Vector2.Zero, radiusA, regionColor);
+        canvas.DrawCircleRegion(Vector2.Zero, radiusA, regionColor, antialiased);
         canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
 
         return canvas;
@@ -89,7 +91,7 @@ public static class CanvasItemExtension
     public static CanvasItem DrawEllipse(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color lineColor, Color regionColor,
         float lineWidth = 1, bool antialiased = false)
     {
-        canvas.DrawEllipseRegion(center, radiusA, radiusB, angle, regionColor);
+        canvas.DrawEllipseRegion(center, radiusA, radiusB, angle, regionColor, antialiased);
         canvas.DrawEllipseOutline(center, radiusA, radiusB, angle, lineColor, lineWidth, antialiased);
 
         return canvas;
@@ -97,13 +99,13 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a perimeter of a triangle.</summary>
     public static CanvasItem DrawTriangleOutline(this CanvasItem canvas, Vector2 a, Vector2 b, Vector2 c, Color lineColor,
-        float lineWidth = 1, IStraightLineAppender? lineType = null)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         lineType ??= new SolidLine();
 
         canvas.DrawMultiline(
             new Multiline(3 * 2, lineType).AppendTriangle(a, b, c).Points(),
-            lineColor, lineWidth);
+            lineColor, lineWidth, antialiased);
 
         return canvas;
     }
@@ -120,36 +122,36 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a perimeter and plane region of a triangle.</summary>
     public static CanvasItem DrawTriangle(this CanvasItem canvas, Vector2 a, Vector2 b, Vector2 c, Color lineColor, Color regionColor,
-        float lineWidth = 1, IStraightLineAppender? lineType = null)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         canvas.DrawTriangleRegion(a, b, c, regionColor);
-        canvas.DrawTriangleOutline(a, b, c, lineColor, lineWidth, lineType);
+        canvas.DrawTriangleOutline(a, b, c, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
     }
 
     /// <summary>Draw a perimeter of a rectangle.</summary>
     public static CanvasItem DrawRectangleOutline(this CanvasItem canvas, Vector2 center, float length, float width, float rotationAngle, Color lineColor,
-        float lineWidth = 1, IStraightLineAppender? lineType = null)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         lineType ??= new SolidLine();
 
         canvas.DrawMultiline(
             new Multiline(4 * 2, lineType).AppendRectangle(center, length / 2, width / 2, rotationAngle).Points(),
-            lineColor, lineWidth);
+            lineColor, lineWidth, antialiased);
 
         return canvas;
     }
 
     /// <summary>Draw a perimeter of a rectangle.</summary>
     public static CanvasItem DrawRectangleOutline(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color lineColor,
-        float lineWidth = 1, IStraightLineAppender? lineType = null)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         lineType ??= new SolidLine();
 
         canvas.DrawMultiline(
             new Multiline(4 * 2, lineType).AppendRectangle(vertex1, vertex2, height).Points(),
-            lineColor, lineWidth);
+            lineColor, lineWidth, antialiased);
 
         return canvas;
     }
@@ -178,27 +180,27 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a perimeter and plane region of a rectangle.</summary>
     public static CanvasItem DrawRectangle(this CanvasItem canvas, Vector2 center, float length, float width, float rotationAngle, Color lineColor, Color regionColor,
-        float lineWidth = 1, IStraightLineAppender? lineType = null)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         canvas.DrawRectangleRegion(center, length, width, rotationAngle, regionColor);
-        canvas.DrawRectangleOutline(center, length, width, rotationAngle, lineColor, lineWidth, lineType);
+        canvas.DrawRectangleOutline(center, length, width, rotationAngle, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
     }
 
     /// <summary>Draw a perimeter and plane region of a rectangle.</summary>
     public static CanvasItem DrawRectangle(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color lineColor, Color regionColor,
-        float lineWidth = 1, IStraightLineAppender? lineType = null)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         canvas.DrawRectangleRegion(vertex1, vertex2, height, regionColor);
-        canvas.DrawRectangleOutline(vertex1, vertex2, height, lineColor, lineWidth, lineType);
+        canvas.DrawRectangleOutline(vertex1, vertex2, height, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
     }
 
     /// <summary>Draw a perimeter of a regular convex polygon.</summary>
     public static CanvasItem DrawRegularConvexPolygonOutline(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color lineColor,
-        float lineWidth = 1, IStraightLineAppender? lineType = null)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         lineType ??= new SolidLine();
 
@@ -206,7 +208,7 @@ public static class CanvasItemExtension
             new Multiline((verticesCount + 1) * 2, lineType)
             .AppendRegularConvexPolygon(center, radius, verticesCount, rotationAngle)
             .Points(),
-            lineColor, lineWidth);
+            lineColor, lineWidth, antialiased);
 
         return canvas;
     }
@@ -224,10 +226,10 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a perimeter and plane region of a regular convex polygon.</summary>
     public static CanvasItem DrawRegularConvexPolygon(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color lineColor, Color regionColor,
-            float lineWidth = 1, IStraightLineAppender? lineType = null)
+            float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         canvas.DrawRegularConvexPolygonRegion(center, radius, verticesCount, rotationAngle, regionColor);
-        canvas.DrawRegularConvexPolygonOutline(center, radius, verticesCount, rotationAngle, lineColor, lineWidth, lineType);
+        canvas.DrawRegularConvexPolygonOutline(center, radius, verticesCount, rotationAngle, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
     }
