@@ -3,7 +3,7 @@
   "description": "Is set of extensions for custom drawing API in Godot engine. It simplifies script drawing.",
   "category_id": "6",
   "godot_version": "4.7",
-  "version_string": "{{ context.release.tag_name }}",
+  "version_string": "{{#if env.VERSION}}{{env.VERSION}}{{else if context.release.tag_name}}{{context.release.tag_name}}{{else}}{{env.GITHUB_REF_NAME}}{{/if}}",
   "cost": "MIT",
   "download_provider": "GitHub",
   "download_commit": "{{ env.GITHUB_SHA }}",

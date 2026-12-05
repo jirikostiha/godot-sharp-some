@@ -13,7 +13,6 @@
     <SignAssembly>True</SignAssembly>
 
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 
     <Title>Godot Sharp 2D Drawing Extensions</Title>
     <Description>Set of drawing extensions for Godot engine.</Description>
