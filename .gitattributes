@@ -175,3 +175,4 @@
 
 ########
 #note: The built-in macro attribute 'binary' is equivalent to: [attr]binary -diff -merge -text
+graphify-out/graph.json merge=graphify
