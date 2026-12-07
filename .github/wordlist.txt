@@ -23,3 +23,4 @@ Sdk
 netstandard
 namespaces
 BenchmarkDotNet
+TestResults
