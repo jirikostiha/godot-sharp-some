@@ -87,7 +87,7 @@ jobs:
     uses: jirikostiha/ci/.github/workflows/godot-publish.yml@v1
     with:
       username: jiri
-      asset-id: "7436"
+      asset-id: "1643"
       asset-template: .github/asset-template.json.hb
       ref: ${{ inputs.tag || github.event.release.tag_name }}
     secrets:
