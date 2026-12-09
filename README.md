@@ -13,7 +13,7 @@
 [![Documentation Lint](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-docs.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-docs.yml)
 [![Documentation](https://img.shields.io/badge/docs-DocFX-blue.svg)](https://jirikostiha.github.io/godot-sharp-some/)
 
-Is set of extensions for custom drawing API in [Godot engine](https://github.com/godotengine/godot). It simplifies script drawing.
+A set of extensions for the custom drawing API in [Godot engine](https://github.com/godotengine/godot). It simplifies script drawing.
 
 ## Documentation
 
@@ -23,14 +23,11 @@ Full API reference, guides, and performance benchmarks are available on the [Doc
 
 | Godot .NET.Sdk | .Net           | Branch  | Version | Nuget (GodotSharpSome.) | Support         |
 | :------------: | :------------: | :-----: | :-----: | :---------------------- | :-------------- |
-| 4.7            | net8.0         | main    | 0.24.0  | [Drawing2D][d2d-024]    | yes             |
+| 4.7            | net8.0         | main    | 0.24.0  | not released yet        | yes             |
 | 4.1            | net8.0         | sdk_4.1 | 0.23.0  | [Drawing2D][d2d-023]    | bug fixing only |
-| 4.0            | net6.0         | v0.20.0 | 0.20.0  | [Drawing2D][d2d-020]    | no              |
 | 3.3            | netstandard2.0 | sdk_3.3 | 0.19.1  | [Drawing2D][d2d-019]    | bug fixing only |
 
-[d2d-024]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.24.0
 [d2d-023]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.23.0
-[d2d-020]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.20.0
 [d2d-019]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.19.1
 
 ## Features
