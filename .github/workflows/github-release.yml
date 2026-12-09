@@ -47,15 +47,6 @@ jobs:
       - name: Build examples
         run: dotnet build "src/usage/GodotSharpSome.Examples.csproj" -c Release
 
-      - name: Pack
-        run: dotnet pack "src/GodotSharpSome.Drawing2D/GodotSharpSome.Drawing2D.csproj" -c Release -o "packages"
-
-      - name: Upload artifact - packages
-        uses: actions/upload-artifact@v7
-        with:
-          name: packages
-          path: packages
-
   release:
     needs: build
     runs-on: ubuntu-latest
@@ -72,22 +63,14 @@ jobs:
           draft: false
           generate_release_notes: true
 
+  # Packs, pushes to nuget.org and to the Godot Asset Library. Last: a nuget.org push cannot be
+  # undone, so it waits for the GitHub release.
   publish:
-    needs: [build, release]
-    uses: jirikostiha/ci/.github/workflows/nuget-publish.yml@v1
+    needs: release
     permissions:
       contents: read
-      id-token: write
+      id-token: write # OIDC, no long-lived key
+    uses: ./.github/workflows/nuget-publish.yml
     with:
-      user: jiri
-
-  asset-library:
-    needs: publish
-    uses: jirikostiha/ci/.github/workflows/godot-publish.yml@v1
-    with:
-      username: jiri
-      asset-id: "1643"
-      asset-template: .github/asset-template.json.hb
-      ref: ${{ inputs.tag || github.ref_name }}
-    secrets:
-      password: ${{ secrets.GODOT_ASSET_STORE_PASSWORD }}
+      tag: ${{ inputs.tag || github.ref_name }}
+    secrets: inherit

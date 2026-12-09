@@ -7,6 +7,11 @@ env:
 on:
   release:
     types: [published]
+  workflow_call: # from github-release.yml, so the OIDC token's job_workflow_ref is this file
+    inputs:
+      tag:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       tag:
