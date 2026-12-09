@@ -506,7 +506,7 @@ public class Multiline
         return this;
     }
 
-    /// <summary>Mirror all points to line determined by one point and direction vector.</summary>
+    /// <summary>Mirror all points to line determined by two points.</summary>
     /// <param name="mirrorPointA"> First point of mirror line. </param>
     /// <param name="mirrorPointB"> Second point of mirror line. </param>
     public Multiline MirrorByPoints(Vector2 mirrorPointA, Vector2 mirrorPointB)

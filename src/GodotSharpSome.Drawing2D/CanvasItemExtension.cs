@@ -164,7 +164,7 @@ public static class CanvasItemExtension
         return canvas;
     }
 
-    /// <summary>Draw a perimeter of a rectangle.</summary>
+    /// <summary>Draw a plane region of a rectangle.</summary>
     public static CanvasItem DrawRectangleRegion(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color regionColor)
     {
         canvas.DrawPolygon(
