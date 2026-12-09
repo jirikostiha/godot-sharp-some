@@ -53,14 +53,34 @@ jobs:
           name: packages
           path: ${{ env.package-dir }}
 
+  # Inlined, never a cross-repo reusable: nuget.org binds the OIDC token to this repo's
+  # nuget-publish.yml and the production environment (trust policy).
   publish:
     needs: pack
-    uses: jirikostiha/ci/.github/workflows/nuget-publish.yml@v1
+    runs-on: ubuntu-latest
+    environment: production
     permissions:
       contents: read
-      id-token: write
-    with:
-      user: jiri
+      id-token: write # OIDC, no long-lived key
+    steps:
+      - name: Download artifact - packages
+        uses: actions/download-artifact@v8
+        with:
+          name: packages
+          path: packages
+
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: jiri
+
+      - name: Push to nuget.org
+        run: >
+          dotnet nuget push "packages/*.nupkg"
+          --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
 
   asset-library:
     needs: publish
