@@ -200,6 +200,12 @@ public static class CanvasItemExtension
     public static CanvasItem DrawRegularConvexPolygonOutline(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null)
     {
+        // no vertex has no outline; the engine rejects an empty multiline with an error
+        if (verticesCount < 1)
+        {
+            return canvas;
+        }
+
         lineType ??= new SolidLine();
 
         canvas.DrawMultiline(
