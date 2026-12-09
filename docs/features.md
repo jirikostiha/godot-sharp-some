@@ -4,7 +4,7 @@
 
 - Dot(s)
 - Circle (outline, region)
-- Ellipse (outline, region)
+- Ellipse (outline, region, vertices) and elliptic arc (vertices)
 - Triangle (outline, region)
 - Rectangle (outline, region)
 - Regular convex polygon (outline, region)

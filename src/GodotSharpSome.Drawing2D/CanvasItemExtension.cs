@@ -155,14 +155,22 @@ public static class CanvasItemExtension
     }
 
     /// <summary> Write points of an ellipse rotated by the angle, evenly spread by the parameter, as many as the span holds. </summary>
-    internal static void EllipseVertices(Vector2 center, float radiusA, float radiusB, float angle, Span<Vector2> vertices)
+    /// <remarks> The first point lies on the axis A; the last one does not repeat it. </remarks>
+    public static void EllipseVertices(Vector2 center, float radiusA, float radiusB, float angle, Span<Vector2> vertices)
+        => EllipseVertices(center, radiusA, radiusB, angle, 0, 2 * Pi / vertices.Length, vertices);
+
+    /// <summary> Write points of an elliptic arc rotated by the angle, from the start to the end parameter, as many as the span holds. </summary>
+    /// <remarks> Both ends are included; a single point lies at the start. The parameter is the eccentric anomaly, measured from the axis A. </remarks>
+    public static void EllipticArcVertices(Vector2 center, float radiusA, float radiusB, float angle, float start, float end, Span<Vector2> vertices)
+        => EllipseVertices(center, radiusA, radiusB, angle, start, vertices.Length > 1 ? (end - start) / (vertices.Length - 1) : 0, vertices);
+
+    private static void EllipseVertices(Vector2 center, float radiusA, float radiusB, float angle, float start, float step, Span<Vector2> vertices)
     {
         var (sinAngle, cosAngle) = MathF.SinCos(angle);
-        var step = 2 * Pi / vertices.Length;
 
         for (int i = 0; i < vertices.Length; i++)
         {
-            var (sin, cos) = MathF.SinCos(step * i);
+            var (sin, cos) = MathF.SinCos(start + step * i);
             var x = radiusA * cos;
             var y = radiusB * sin;
             vertices[i] = new Vector2(
