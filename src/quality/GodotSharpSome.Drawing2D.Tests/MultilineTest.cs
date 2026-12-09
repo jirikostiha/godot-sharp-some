@@ -169,4 +169,8 @@ public class MultilineTest
         Assert.Equal(7d, points[4].X, 5);
         Assert.Equal(7d, points[4].Y, 5);
     }
+
+    [Fact]
+    public void AppendRegularConvexPolygon_ZeroVertices_AppendsNothing() =>
+        Assert.Empty(new Multiline().AppendRegularConvexPolygon(Vector2.Zero, 10, 0, 0).Points());
 }

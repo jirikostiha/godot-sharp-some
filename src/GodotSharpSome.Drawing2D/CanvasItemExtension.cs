@@ -214,6 +214,12 @@ public static class CanvasItemExtension
     /// <summary>Draw a plane region of a regular convex polygon.</summary>
     public static CanvasItem DrawRegularConvexPolygonRegion(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color regionColor)
     {
+        // fewer than three vertices enclose no region; the engine rejects such a polygon with an error
+        if (verticesCount < 3)
+        {
+            return canvas;
+        }
+
         canvas.DrawPolygon(
             Multiline.RegularConvexPolygonVertices(center, radius, verticesCount, rotationAngle)
             .ToArray(),

@@ -446,6 +446,11 @@ public class Multiline
     /// <summary>Append regular convex polygon determined by center point, radius, number of vertices and initial rotation towards center.</summary>
     public Multiline AppendRegularConvexPolygon(Vector2 center, float radius, int verticesCount, float rotationAngle)
     {
+        if (verticesCount <= 0)
+        {
+            return this;
+        }
+
         var vertices = RegularConvexPolygonVertices(center, radius, verticesCount, rotationAngle)
             .ToArray();
 
