@@ -670,7 +670,7 @@ public class Multiline
     public Multiline MirrorByDirection(Vector2 mirrorPoint, Vector2 mirrorLineDir) =>
         AppendTransformed(_points.Count, Reflection(mirrorPoint, mirrorLineDir.Normalized()));
 
-    /// <summary>Mirror all points to line determined by one point and direction vector.</summary>
+    /// <summary>Mirror all points to line determined by two points.</summary>
     /// <param name="mirrorPointA"> First point of mirror line. </param>
     /// <param name="mirrorPointB"> Second point of mirror line. Equal points mirror through the point. </param>
     public Multiline MirrorByPoints(Vector2 mirrorPointA, Vector2 mirrorPointB) =>
