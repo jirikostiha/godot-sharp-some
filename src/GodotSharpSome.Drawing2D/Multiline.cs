@@ -495,7 +495,7 @@
         public static void AppendDottedLine(IList<Vector2> points, Vector2 start, Vector2 end,
             float spaceLength = DottedLine_SpaceLength)
         {
-            AdaptSubinterval((end - start).Length(), 1, ref spaceLength, out int count);
+            AdaptSubintervalBetweenFixed((end - start).Length(), 1, ref spaceLength, out int count);
             var dir = start.DirectionTo(end);
 
             for (int i = 0; i <= count; i++)
@@ -557,6 +557,25 @@
                 return;
             }
             float adaptedSegmentLength = (totalLength + fixedInterval) / count;
+            adaptingInterval = adaptedSegmentLength - fixedInterval;
+        }
+
+        /// <summary>
+        /// Adapt the interval between fixed parts that sit at both ends of the line: count + 1 fixed parts
+        /// and count adapting parts fill the total length exactly.
+        /// </summary>
+        private static void AdaptSubintervalBetweenFixed(float totalLength, float fixedInterval, ref float adaptingInterval, out int count)
+        {
+            // a line shorter than one fixed part has room for no interval; a count above zero would step backwards
+            count = totalLength < fixedInterval
+                ? 0
+                : RoundToInt(totalLength / (adaptingInterval + fixedInterval));
+            if (count < 1)
+            {
+                count = 0;
+                return;
+            }
+            float adaptedSegmentLength = (totalLength - fixedInterval) / count;
             adaptingInterval = adaptedSegmentLength - fixedInterval;
         }
 

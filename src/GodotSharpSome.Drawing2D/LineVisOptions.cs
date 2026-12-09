@@ -7,7 +7,7 @@
     /// </summary>
     public record LineVisOptions
     {
-        public Color Color { get; set; }
+        public Color Color { get; set; } = Colors.Black;
 
         public LineType Type { get; set; } = LineType.Solid;
 

@@ -7,6 +7,9 @@
 
     public static class CanvasItemExtension
     {
+        /// <summary> Fewest points of an arc, so that a small circle is still drawn. </summary>
+        private const int MinArcPoints = 8;
+
         /// <summary>
         /// Draw a single dot.
         /// </summary>
@@ -35,7 +38,7 @@
         public static CanvasItem DrawCircleOutline(this CanvasItem canvas, Vector2 center, float radius, Color lineColor,
             float lineWidth = 1, bool antialiased = false)
         {
-            canvas.DrawArc(center, radius, 0, Pi * 2, (int)radius * 16, lineColor, lineWidth, antialiased);
+            canvas.DrawArc(center, radius, 0, Pi * 2, Max((int)(radius * 16), MinArcPoints), lineColor, lineWidth, antialiased);
 
             return canvas;
         }
@@ -68,6 +71,9 @@
         public static CanvasItem DrawEllipseOutline(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color lineColor,
             float lineWidth = 1, bool antialiased = false)
         {
+            if (radiusA == 0)
+                return canvas;
+
             canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
             canvas.DrawCircleOutline(Vector2.Zero, radiusA, lineColor, lineWidth, antialiased);
             canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
@@ -80,6 +86,9 @@
         /// </summary>
         public static CanvasItem DrawEllipseRegion(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color areaColor)
         {
+            if (radiusA == 0)
+                return canvas;
+
             canvas.DrawSetTransform(center, angle, new Vector2(1, radiusB / radiusA));
             canvas.DrawCircleRegion(Vector2.Zero, radiusA, areaColor);
             canvas.DrawSetTransform(Vector2.Zero, 0, Vector2.One);
