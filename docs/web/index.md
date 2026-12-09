@@ -29,7 +29,7 @@ Your project's `.csproj` should target `net8.0` with `Godot.NET.Sdk`:
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="GodotSharpSome.Drawing2D" Version="0.24.0" />
+    <PackageReference Include="GodotSharpSome.Drawing2D" Version="0.25.0" />
   </ItemGroup>
 </Project>
 ```
