@@ -24,3 +24,4 @@ netstandard
 namespaces
 BenchmarkDotNet
 TestResults
+artf
