@@ -50,17 +50,6 @@ jobs:
       project: src/quality/GodotSharpSome.Drawing2D.Benchmarks
       dotnet-version: "8.0.x"
 
-  docs:
-    needs: benchmark
-    uses: jirikostiha/ci/.github/workflows/docs.yml@v1
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    with:
-      version: ${{ inputs.tag || github.ref_name }}
-      ref: ${{ inputs.tag || github.ref_name }}
-
   release:
     needs: build
     uses: jirikostiha/ci/.github/workflows/github-release.yml@v1
