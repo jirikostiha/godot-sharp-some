@@ -1,0 +1,27 @@
+name: Asset Library
+
+# Publishes a tag to the Godot Asset Library. Called by github-release.yml, or dispatched alone
+# to republish an existing tag.
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to publish"
+        required: true
+
+jobs:
+  push:
+    uses: jirikostiha/ci/.github/workflows/godot-publish.yml@v1
+    with:
+      username: jiri
+      asset-id: "1748"
+      asset-template: .github/asset-template.json.hb
+      ref: ${{ inputs.tag }}
+    secrets:
+      password: ${{ secrets.GODOT_ASSET_STORE_PASSWORD }}

@@ -84,11 +84,7 @@ jobs:
 
   asset-library:
     needs: publish
-    uses: jirikostiha/ci/.github/workflows/godot-publish.yml@v1
+    uses: ./.github/workflows/asset-publish.yml
     with:
-      username: jiri
-      asset-id: "7436"
-      asset-template: .github/asset-template.json.hb
-      ref: ${{ inputs.tag || github.ref_name }}
-    secrets:
-      password: ${{ secrets.GODOT_ASSET_STORE_PASSWORD }}
+      tag: ${{ inputs.tag || github.ref_name }}
+    secrets: inherit
