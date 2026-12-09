@@ -15,7 +15,8 @@ internal static class SegmentedLineHelper
     {
         float segmentLength = adaptingInterval + fixedInterval;
         float segmentCount = totalLength / segmentLength;
-        var repetitionCount = RoundToInt(segmentCount);
+        // a line shorter than one fixed part has room for no interval; a count above zero would step backwards
+        var repetitionCount = totalLength < fixedInterval ? 0 : RoundToInt(segmentCount);
         if (repetitionCount > 0)
         {
             float adaptedSegmentLength = (totalLength - fixedInterval) / repetitionCount;

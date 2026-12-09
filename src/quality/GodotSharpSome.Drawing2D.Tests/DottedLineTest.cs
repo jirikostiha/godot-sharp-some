@@ -38,4 +38,15 @@ public class DottedLineTest
         Assert.Equal(0, points.ElementAt(0).Y);
         Assert.Equal(11, points.ElementAt(5).Y);
     }
+
+    [Fact]
+    public void AppendLine_ShorterThanDot_ContainsOneDotAtStart()
+    {
+        var points = new List<Vector2>();
+
+        new DottedLine(0).AppendLine(points, Vector2.Zero, Vector2.Right * 0.6f);
+
+        Assert.Equal(2, points.Count);
+        Assert.Equal(Vector2.Zero, points.ElementAt(0));
+    }
 }
