@@ -12,18 +12,21 @@ public sealed class DottedLine : IStraightLineAppender
 
     public float SpaceLength { get; }
 
+    private readonly PatternLine _pattern;
+
     public DottedLine(float spaceLength = Default_SpaceLength)
     {
         SpaceLength = spaceLength;
+        _pattern = PatternLine.Unchecked(0, spaceLength);
     }
 
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b)
-        => AppendLinePrivate(points, [a, b], false, SpaceLength);
+        => _pattern.AppendLine(points, a, b);
 
     /// <summary> Append a dotted line through the vertices; the dots run on across them. </summary>
     /// <remarks> A closed line has no dot at its end, which is the first vertex again. </remarks>
     public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
-        => vertices.Length < 2 ? 0 : AppendLinePrivate(points, vertices, closed, SpaceLength);
+        => _pattern.AppendPolyline(points, vertices, closed);
 
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
@@ -36,25 +39,15 @@ public sealed class DottedLine : IStraightLineAppender
     private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
         float spaceLength = Default_SpaceLength)
     {
-        var path = new PolylineWalk(vertices, closed);
-        var count = closed
-            ? SegmentedLineHelper.AdaptClosedSubinterval(path.Length, 1, ref spaceLength)
-            : SegmentedLineHelper.AdaptSubinterval(path.Length, 1, ref spaceLength);
-
-        // an open line has a dot at both ends; a closed one too short for a dot and space is one dot
-        var dots = closed ? Math.Max(count, 1) : count + 1;
-        for (int i = 0; i < dots; i++)
-            SolidLine.AppendDot(points, path.PointAt(i * (1 + spaceLength)));
-
-        return count;
+        ReadOnlySpan<float> pattern = [0, spaceLength];
+        return PatternLine.Append(points, vertices, closed, pattern, PatternShape.Of(pattern));
     }
 
     public static Vector2[] Line(Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
     {
         // the count of dots as drawn, which is rounded, so that the list never grows
-        var adaptedSpace = spaceLength;
-        var count = SegmentedLineHelper.AdaptSubinterval((b - a).Length(), 1, ref adaptedSpace);
+        var count = PatternLine.Adapt((b - a).Length(), [0, spaceLength], false, out _, out _);
         var points = new List<Vector2>(2 * (count + 1));
         AppendLinePrivate(points, [a, b], false, spaceLength);
 

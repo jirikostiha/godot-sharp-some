@@ -14,19 +14,22 @@ public sealed class DashDottedLine : IStraightLineAppender
     public float DashLength { get; }
     public float SpaceLength { get; }
 
+    private readonly PatternLine _pattern;
+
     public DashDottedLine(float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
         DashLength = dashLength;
         SpaceLength = spaceLength;
+        _pattern = PatternLine.Unchecked(dashLength, spaceLength, 0, spaceLength);
     }
 
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b) =>
-        AppendLinePrivate(points, [a, b], false, SpaceLength, DashLength);
+        _pattern.AppendLine(points, a, b);
 
     /// <summary> Append a dash-dotted line through the vertices; the dashes and dots run on across them. </summary>
     /// <remarks> A closed line has whole dashes only, the last space ends at the first vertex. </remarks>
     public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
-        => vertices.Length < 2 ? 0 : AppendLinePrivate(points, vertices, closed, SpaceLength, DashLength);
+        => _pattern.AppendPolyline(points, vertices, closed);
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
@@ -39,23 +42,7 @@ public sealed class DashDottedLine : IStraightLineAppender
     private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
-        var path = new PolylineWalk(vertices, closed);
-        var fixedInterval = spaceLength + 1 + spaceLength;
-        var count = closed
-            ? SegmentedLineHelper.AdaptClosedSubinterval(path.Length, fixedInterval, ref dashLength)
-            : SegmentedLineHelper.AdaptSubinterval2(path.Length, fixedInterval, ref dashLength);
-
-        for (int i = 0; i < count; i++)
-        {
-            var dashStart = i * (dashLength + fixedInterval);
-            path.AppendPart(points, dashStart, dashStart + dashLength);
-            SolidLine.AppendDot(points, path.PointAt(dashStart + dashLength + spaceLength));
-        }
-
-        // the tail dash runs to the end; a closed line has none, unless it is too short for one pattern, then it is one dash all round
-        if (!closed || count == 0)
-            path.AppendPart(points, count * (dashLength + fixedInterval), path.Length);
-
-        return count;
+        ReadOnlySpan<float> pattern = [dashLength, spaceLength, 0, spaceLength];
+        return PatternLine.Append(points, vertices, closed, pattern, PatternShape.Of(pattern));
     }
 }

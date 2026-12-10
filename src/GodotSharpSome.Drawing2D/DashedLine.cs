@@ -14,19 +14,22 @@ public sealed class DashedLine : IStraightLineAppender
     public float DashLength { get; }
     public float SpaceLength { get; }
 
+    private readonly PatternLine _pattern;
+
     public DashedLine(float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
         DashLength = dashLength;
         SpaceLength = spaceLength;
+        _pattern = PatternLine.Unchecked(dashLength, spaceLength);
     }
 
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b)
-        => AppendLinePrivate(points, [a, b], false, SpaceLength, DashLength);
+        => _pattern.AppendLine(points, a, b);
 
     /// <summary> Append a dashed line through the vertices; the dashes run on across them. </summary>
     /// <remarks> A closed line has whole dashes only, the last space ends at the first vertex. </remarks>
     public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
-        => vertices.Length < 2 ? 0 : AppendLinePrivate(points, vertices, closed, SpaceLength, DashLength);
+        => _pattern.AppendPolyline(points, vertices, closed);
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
@@ -39,26 +42,8 @@ public sealed class DashedLine : IStraightLineAppender
     private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
-        var path = new PolylineWalk(vertices, closed);
-        var count = closed
-            ? SegmentedLineHelper.AdaptClosedSubinterval(path.Length, spaceLength, ref dashLength)
-            : SegmentedLineHelper.AdaptSubinterval2(path.Length, spaceLength, ref dashLength);
-
-        for (int i = 0; i < count; i++)
-        {
-            var dashStart = i * (dashLength + spaceLength);
-            path.AppendPart(points, dashStart, dashStart + dashLength);
-        }
-
-        // add tail, which starts where the next dash would, at the start of the line when there is none before it;
-        // a closed line has none, unless it is too short for one dash and space, then it is one dash all round
-        if (!closed || count == 0)
-        {
-            var tailStart = count * (dashLength + spaceLength);
-            path.AppendPart(points, tailStart, tailStart + dashLength);
-        }
-
-        return count;
+        ReadOnlySpan<float> pattern = [dashLength, spaceLength];
+        return PatternLine.Append(points, vertices, closed, pattern, PatternShape.Of(pattern));
     }
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
@@ -66,8 +51,7 @@ public sealed class DashedLine : IStraightLineAppender
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
         // the count of dashes as drawn, plus the tail, so that the list never grows
-        var adaptedDash = dashLength;
-        var count = SegmentedLineHelper.AdaptSubinterval2((b - a).Length(), spaceLength, ref adaptedDash);
+        var count = PatternLine.Adapt((b - a).Length(), [dashLength, spaceLength], false, out _, out _);
         var points = new List<Vector2>(2 * (count + 1));
         AppendLinePrivate(points, [a, b], false, spaceLength, dashLength);
 

@@ -18,7 +18,7 @@ All shapes and their regions can be antialiased.
 ## Multiline
 
 Dot(s), line, polyline, parallel lines, cross, arrow, vector, triangle, rectangle, regular convex polygon, circle, ellipse, arc, elliptic arc, mirroring, rotating.  
-All with predefined or custom line types (solid, dotted, dashed, dash-dotted).
+All with predefined or custom line types (solid, dotted, dashed, dash-dotted, or any pattern of dashes, dots and spaces by `PatternLine`).
 
 Points are drawn without a copy by `DrawMultiline(multiline, color)`.
 Dots, parallel lines, vectors and rotation angles are taken as arrays or spans, with no allocation.

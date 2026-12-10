@@ -1,0 +1,135 @@
+namespace GodotSharpSome.Drawing2D.Tests;
+
+public class PatternLineTest
+{
+    [Fact]
+    public void Custom_DashTwoDots_DashesStretchedSpacesKept()
+    {
+        var points = new List<Vector2>();
+
+        var count = new PatternLine(10, 4, 0, 4, 0, 4).AppendLine(points, Vector2.Zero, new Vector2(100, 0));
+
+        Assert.Equal(4, count);
+        Assert.Equal(4 * 6 + 2, points.Count);
+        TestAssert.Near(new Vector2(8.8f, 0), points[1]);
+        TestAssert.Near(new Vector2(12.8f, 0), points[2]);
+        TestAssert.Near(new Vector2(17.8f, 0), points[4]);
+        Assert.Equal(new Vector2(100, 0), points[^1]);
+    }
+
+    [Fact]
+    public void Custom_SameAsDashDotted()
+    {
+        var custom = new List<Vector2>();
+        var dashDotted = new List<Vector2>();
+
+        new PatternLine(16, 6, 0, 6).AppendLine(custom, Vector2.Zero, new Vector2(123, 45));
+        DashDottedLine.Default.AppendLine(dashDotted, Vector2.Zero, new Vector2(123, 45));
+
+        Assert.Equal(dashDotted, custom);
+    }
+
+    [Theory]
+    [InlineData(new float[0])]
+    [InlineData(new float[] { 10 })]
+    [InlineData(new float[] { 10, -1 })]
+    [InlineData(new float[] { float.NaN, 1 })]
+    public void Invalid_Throws(float[] lengths)
+    {
+        Assert.Throws<ArgumentException>(() => new PatternLine(lengths));
+    }
+
+    [Fact]
+    public void Lengths_CopiedFromArgument()
+    {
+        var lengths = new float[] { 10, 4 };
+        var pattern = new PatternLine(lengths);
+
+        lengths[0] = 1;
+
+        Assert.Equal(10, pattern.Lengths[0]);
+    }
+
+    private static readonly Vector2[] Square = [new(0, 0), new(10, 0), new(10, 10), new(0, 10)];
+
+    [Fact]
+    public void Offset_Closed_PatternShifted()
+    {
+        var points = new List<Vector2>();
+
+        new PatternLine(5, 5).WithOffset(2).AppendPolyline(points, Square, closed: true);
+
+        Assert.Equal(8, points.Count);
+        Assert.Equal([new(2, 0), new(7, 0)], points.GetRange(0, 2));
+    }
+
+    [Fact]
+    public void Offset_Closed_DashAcrossFirstVertexSplit()
+    {
+        var points = new List<Vector2>();
+
+        new PatternLine(5, 5).WithOffset(7).AppendPolyline(points, Square, closed: true);
+
+        Assert.Equal([new(0, 0), new(2, 0)], points.GetRange(0, 2));
+        Assert.Equal([new(0, 3), new(0, 0)], points.GetRange(points.Count - 2, 2));
+    }
+
+    [Fact]
+    public void Offset_WholePeriod_SameAsNone()
+    {
+        var shifted = new List<Vector2>();
+        var plain = new List<Vector2>();
+
+        new PatternLine(5, 5).WithOffset(-20).AppendPolyline(shifted, Square, closed: true);
+        new PatternLine(5, 5).AppendPolyline(plain, Square, closed: true);
+
+        Assert.Equal(plain, shifted);
+    }
+
+    [Fact]
+    public void WithOffset_KeepsLengths()
+    {
+        var pattern = new PatternLine(10, 4, 0, 4).WithOffset(3);
+
+        Assert.Equal(3, pattern.Offset);
+        Assert.Equal([10f, 4, 0, 4], pattern.Lengths.ToArray());
+    }
+
+    [Fact]
+    public void Adapt_MoreRepetitionsThanFixedPartsFit_CountLimited()
+    {
+        var count = PatternLine.Adapt(58, [1, 9.5f, 0, 9.5f], false, out var dashScale, out _);
+
+        Assert.Equal(2, count);
+        Assert.Equal(6, dashScale, 4);
+    }
+
+    [Fact]
+    public void Adapt_ShorterThanFixedPart_TailOnly()
+    {
+        Assert.Equal(0, PatternLine.Adapt(15, [1, 21], false, out _, out _));
+    }
+
+    [Fact]
+    public void Adapt_Dotted_NoRoomForSpace_TailOnly()
+    {
+        Assert.Equal(0, PatternLine.Adapt(1.2f, [0, 0.5f], false, out _, out _));
+    }
+
+    [Fact]
+    public void Adapt_Closed_MoreRepetitionsThanFixedPartsFit_CountLimited()
+    {
+        var count = PatternLine.Adapt(29.5f, [0.1f, 10], true, out var dashScale, out _);
+
+        Assert.Equal(2, count);
+        Assert.Equal(4.75f, 0.1f * dashScale, 4);
+    }
+
+    [Fact]
+    public void DashDotted_ShortLine_NoPointBeforeStart()
+    {
+        var points = DashDottedLine.AppendLine(new List<Vector2>(), Vector2.Zero, new Vector2(58, 0), spaceLength: 9.5f, dashLength: 1);
+
+        Assert.All(points, p => Assert.InRange(p.X, 0, 58));
+    }
+}
