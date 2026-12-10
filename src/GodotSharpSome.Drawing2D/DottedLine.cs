@@ -18,24 +18,33 @@ public sealed class DottedLine : IStraightLineAppender
     }
 
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b)
-        => AppendLinePrivate(points, a, b, SpaceLength);
+        => AppendLinePrivate(points, [a, b], false, SpaceLength);
+
+    /// <summary> Append a dotted line through the vertices; the dots run on across them. </summary>
+    /// <remarks> A closed line has no dot at its end, which is the first vertex again. </remarks>
+    public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
+        => vertices.Length < 2 ? 0 : AppendLinePrivate(points, vertices, closed, SpaceLength);
 
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
     {
-        _ = AppendLinePrivate(points, a, b, spaceLength);
+        _ = AppendLinePrivate(points, [a, b], false, spaceLength);
 
         return points;
     }
 
-    private static int AppendLinePrivate(IList<Vector2> points, Vector2 a, Vector2 b,
+    private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
         float spaceLength = Default_SpaceLength)
     {
-        var count = SegmentedLineHelper.AdaptSubinterval((a - b).Length(), 1, ref spaceLength);
-        var dir = a.DirectionTo(b);
+        var path = new PolylineWalk(vertices, closed);
+        var count = closed
+            ? SegmentedLineHelper.AdaptClosedSubinterval(path.Length, 1, ref spaceLength)
+            : SegmentedLineHelper.AdaptSubinterval(path.Length, 1, ref spaceLength);
 
-        for (int i = 0; i <= count; i++)
-            SolidLine.AppendDot(points, a + dir * i * (1 + spaceLength));
+        // an open line has a dot at both ends; a closed one too short for a dot and space is one dot
+        var dots = closed ? Math.Max(count, 1) : count + 1;
+        for (int i = 0; i < dots; i++)
+            SolidLine.AppendDot(points, path.PointAt(i * (1 + spaceLength)));
 
         return count;
     }
@@ -47,7 +56,7 @@ public sealed class DottedLine : IStraightLineAppender
         var adaptedSpace = spaceLength;
         var count = SegmentedLineHelper.AdaptSubinterval((b - a).Length(), 1, ref adaptedSpace);
         var points = new List<Vector2>(2 * (count + 1));
-        AppendLinePrivate(points, a, b, spaceLength);
+        AppendLinePrivate(points, [a, b], false, spaceLength);
 
         return points.ToArray();
     }

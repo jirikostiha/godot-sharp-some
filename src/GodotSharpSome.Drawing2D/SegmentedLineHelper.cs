@@ -49,4 +49,23 @@ internal static class SegmentedLineHelper
     /// <summary> Most repetitions whose fixed parts fit in the length; more would make the adapted part negative, drawn backwards. </summary>
     private static int Fitting(float length, float fixedInterval) =>
         fixedInterval > 0 ? FloorToInt(length / fixedInterval) : int.MaxValue;
+
+    /// <summary>Get length of adaptable part of repeating pattern that closes on itself, with no tail.</summary>
+    /// <param name="totalLength"> Total length. </param>
+    /// <param name="fixedInterval"> Length of fixed part of repeating pattern. </param>
+    /// <param name="adaptingInterval"> Length of adaptable part of repeating pattern; the total length when no pattern fits. </param>
+    /// <returns> Count of repetitions of the pattern; zero when the total length is not longer than the fixed part. </returns>
+    internal static int AdaptClosedSubinterval(float totalLength, float fixedInterval, ref float adaptingInterval)
+    {
+        if (!(totalLength > fixedInterval))
+        {
+            adaptingInterval = totalLength;
+            return 0;
+        }
+
+        var repetitionCount = Math.Max(1, RoundToInt(totalLength / (adaptingInterval + fixedInterval)));
+        adaptingInterval = totalLength / repetitionCount - fixedInterval;
+
+        return repetitionCount;
+    }
 }

@@ -1,4 +1,4 @@
-namespace GodotSharpSome.Drawing2D;
+﻿namespace GodotSharpSome.Drawing2D;
 
 using Godot;
 using System.Runtime.InteropServices;
@@ -37,6 +37,15 @@ public static class CanvasItemExtension
         var count = Pi * MathF.Sqrt(2 * MathF.Abs(radius));
 
         return float.IsNaN(count) ? MinArcPoints : (int)MathF.Ceiling(Math.Clamp(count, MinArcPoints, MaxArcPoints));
+    }
+
+    /// <summary> Number of points of an arc, both ends included, as dense as those of the full circle. </summary>
+    /// <remarks> An arc of more than a full turn has no more points than the full circle. </remarks>
+    internal static int ArcPointCount(float radius, float sweep)
+    {
+        var turn = Math.Min(MathF.Abs(sweep) / Tau, 1);
+
+        return float.IsNaN(turn) ? 2 : Math.Max(2, (int)MathF.Ceiling(ArcPointCount(radius) * turn) + 1);
     }
 
     /// <summary>Draw a single dot.</summary>
@@ -89,8 +98,13 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a circumference of a circle.</summary>
     public static CanvasItem DrawCircleOutline(this CanvasItem canvas, Vector2 center, float radius, Color lineColor,
-        float lineWidth = 1, bool antialiased = false)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
+        if (lineType is not (null or SolidLine))
+        {
+            return canvas.DrawEllipseOutline(center, radius, radius, 0, lineColor, lineWidth, lineType, antialiased);
+        }
+
         canvas.DrawArc(center, radius, 0, Pi * 2, ArcPointCount(radius), lineColor, lineWidth, antialiased);
 
         return canvas;
@@ -107,10 +121,10 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a circumference and plane region of a circle.</summary>
     public static CanvasItem DrawCircle(this CanvasItem canvas, Vector2 center, float radius, Color lineColor, Color regionColor,
-        float lineWidth = 1, bool antialiased = false)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         canvas.DrawCircleRegion(center, radius, regionColor, antialiased);
-        canvas.DrawCircleOutline(center, radius, lineColor, lineWidth, antialiased);
+        canvas.DrawCircleOutline(center, radius, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
     }
@@ -118,12 +132,17 @@ public static class CanvasItemExtension
     /// <summary>Draw a circumference of an ellipse.</summary>
     /// <remarks> The line has the same width all around, and the draw transform of the canvas item stays as it was. </remarks>
     public static CanvasItem DrawEllipseOutline(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color lineColor,
-        float lineWidth = 1, bool antialiased = false)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         // a closed polyline repeats its first point
         var count = ArcPointCount(Max(Abs(radiusA), Abs(radiusB)));
         Span<Vector2> points = stackalloc Vector2[count + 1];
         EllipseVertices(center, radiusA, radiusB, angle, points[..count]);
+        if (lineType is not (null or SolidLine))
+        {
+            return canvas.DrawPatternedPolyline(points[..count], true, lineColor, lineWidth, lineType, antialiased);
+        }
+
         points[count] = points[0];
 
         canvas.DrawPolyline(points, lineColor, lineWidth, antialiased);
@@ -181,10 +200,10 @@ public static class CanvasItemExtension
 
     /// <summary>Draw a circumference and plane region of an ellipse.</summary>
     public static CanvasItem DrawEllipse(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color lineColor, Color regionColor,
-        float lineWidth = 1, bool antialiased = false)
+        float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
         canvas.DrawEllipseRegion(center, radiusA, radiusB, angle, regionColor, antialiased);
-        canvas.DrawEllipseOutline(center, radiusA, radiusB, angle, lineColor, lineWidth, antialiased);
+        canvas.DrawEllipseOutline(center, radiusA, radiusB, angle, lineColor, lineWidth, lineType, antialiased);
 
         return canvas;
     }
@@ -354,26 +373,64 @@ public static class CanvasItemExtension
         canvas.DrawPolyline(CollectionsMarshal.AsSpan(rim), color, 1, true);
     }
 
+    /// <summary> Draw a line through the vertices, the last one joined to the first when closed, by the line type in one call. </summary>
+    /// <remarks> The pattern of the line type runs on across the vertices; a polygon outline starts it again on each side. </remarks>
+    public static CanvasItem DrawPolyline(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color lineColor, float lineWidth,
+        IStraightLineAppender? lineType, bool closed = false, bool antialiased = false)
+    {
+        if (lineType is not (null or SolidLine))
+        {
+            return canvas.DrawPatternedPolyline(vertices, closed, lineColor, lineWidth, lineType, antialiased);
+        }
+
+        if (closed)
+        {
+            return canvas.DrawClosedPolyline(vertices, lineColor, lineWidth, antialiased);
+        }
+
+        canvas.DrawPolyline(vertices, lineColor, lineWidth, antialiased);
+
+        return canvas;
+    }
+
+    /// <summary> Draw a line through the vertices by the line type, its pattern running on across them, in one call. </summary>
+    private static CanvasItem DrawPatternedPolyline(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, bool closed, Color lineColor,
+        float lineWidth, IStraightLineAppender lineType, bool antialiased)
+    {
+        var points = ScratchPoints(2 * vertices.Length);
+        lineType.AppendPolyline(points, vertices, closed);
+        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), lineColor, lineWidth, antialiased);
+
+        return canvas;
+    }
+
+    /// <summary> Draw one solid polyline, the last vertex joined to the first, so that its corners are joined, not gapped. </summary>
+    private static CanvasItem DrawClosedPolyline(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color lineColor,
+        float lineWidth, bool antialiased)
+    {
+        if (vertices.Length < 2)
+        {
+            return canvas;
+        }
+
+        var closed = ScratchPoints(vertices.Length + 1);
+        for (int i = 0; i < vertices.Length; i++)
+            closed.Add(vertices[i]);
+
+        closed.Add(vertices[0]);
+        canvas.DrawPolyline(CollectionsMarshal.AsSpan(closed), lineColor, lineWidth, antialiased);
+
+        return canvas;
+    }
+
     /// <summary> Draw the sides of a polygon, the last vertex joined to the first, by the line type in one call. </summary>
     private static CanvasItem DrawClosedOutline(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color lineColor,
         float lineWidth, IStraightLineAppender? lineType, bool antialiased)
     {
         if (lineType is null or SolidLine)
         {
-            // a solid outline is one closed polyline: half the points of separate sides, and the corners are joined, not gapped
-            if (vertices.Length < 2)
-            {
-                return canvas;
-            }
-
-            var closed = ScratchPoints(vertices.Length + 1);
-            for (int i = 0; i < vertices.Length; i++)
-                closed.Add(vertices[i]);
-
-            closed.Add(vertices[0]);
-            canvas.DrawPolyline(CollectionsMarshal.AsSpan(closed), lineColor, lineWidth, antialiased);
-
-            return canvas;
+            // a solid outline is one closed polyline: half the points of separate sides
+            return canvas.DrawClosedPolyline(vertices, lineColor, lineWidth, antialiased);
         }
 
         var pen = lineType;

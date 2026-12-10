@@ -1,4 +1,4 @@
-namespace GodotSharpSome.Drawing2D;
+﻿namespace GodotSharpSome.Drawing2D;
 
 using System;
 using System.Diagnostics;
@@ -652,6 +652,49 @@ public class Multiline
         AddLine(previous, first);
 
         return this;
+    }
+
+    /// <summary> Append a line through the vertices, the last one joined to the first when closed. </summary>
+    /// <remarks> The pattern of the pen runs on across the vertices; a polygon starts it again on each side. </remarks>
+    public Multiline AppendPolyline(ReadOnlySpan<Vector2> vertices, bool closed = false)
+    {
+        if (vertices.Length < 2)
+        {
+            return this;
+        }
+
+        Pen.AppendPolyline(_points, vertices, closed);
+        _lastLine = closed ? (vertices[^1], vertices[0]) : (vertices[^2], vertices[^1]);
+        _lastLineCount = _points.Count;
+
+        return this;
+    }
+
+    /// <summary> Append a circumference of a circle. </summary>
+    public Multiline AppendCircle(Vector2 center, float radius) =>
+        AppendEllipse(center, radius, radius, 0);
+
+    /// <summary> Append a circumference of an ellipse rotated by the angle. </summary>
+    public Multiline AppendEllipse(Vector2 center, float radiusA, float radiusB, float angle)
+    {
+        Span<Vector2> vertices = stackalloc Vector2[CanvasItemExtension.ArcPointCount(Max(Abs(radiusA), Abs(radiusB)))];
+        CanvasItemExtension.EllipseVertices(center, radiusA, radiusB, angle, vertices);
+
+        return AppendPolyline(vertices, closed: true);
+    }
+
+    /// <summary> Append an arc of a circle from the start to the end angle. </summary>
+    public Multiline AppendArc(Vector2 center, float radius, float start, float end) =>
+        AppendEllipticArc(center, radius, radius, 0, start, end);
+
+    /// <summary> Append an arc of an ellipse rotated by the angle, from the start to the end parameter. </summary>
+    /// <remarks> The parameter is the eccentric anomaly, measured from the axis A. </remarks>
+    public Multiline AppendEllipticArc(Vector2 center, float radiusA, float radiusB, float angle, float start, float end)
+    {
+        Span<Vector2> vertices = stackalloc Vector2[CanvasItemExtension.ArcPointCount(Max(Abs(radiusA), Abs(radiusB)), end - start)];
+        CanvasItemExtension.EllipticArcVertices(center, radiusA, radiusB, angle, start, end, vertices);
+
+        return AppendPolyline(vertices);
     }
 
     /// <summary>Mirror all points to line parallel to x-axis.</summary>

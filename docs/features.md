@@ -8,14 +8,16 @@
 - Triangle (outline, region)
 - Rectangle (outline, region)
 - Regular convex polygon (outline, region)
+- Polyline, open or closed
 - Rotated string
 
-Outlines of the triangle, rectangle and regular convex polygon use predefined or custom line types.
+Outlines of all shapes and the polyline use predefined or custom line types.
+On a polyline, circle and ellipse the pattern runs on across the vertices; a closed one has whole dashes only.
 All shapes and their regions can be antialiased.
 
 ## Multiline
 
-Dot(s), line, parallel lines, cross, arrow, vector, triangle, rectangle, regular convex polygon, mirroring, rotating.  
+Dot(s), line, polyline, parallel lines, cross, arrow, vector, triangle, rectangle, regular convex polygon, circle, ellipse, arc, elliptic arc, mirroring, rotating.  
 All with predefined or custom line types (solid, dotted, dashed, dash-dotted).
 
 Points are drawn without a copy by `DrawMultiline(multiline, color)`.

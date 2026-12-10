@@ -21,33 +21,42 @@ public sealed class DashedLine : IStraightLineAppender
     }
 
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b)
-        => AppendLinePrivate(points, a, b, SpaceLength, DashLength);
+        => AppendLinePrivate(points, [a, b], false, SpaceLength, DashLength);
+
+    /// <summary> Append a dashed line through the vertices; the dashes run on across them. </summary>
+    /// <remarks> A closed line has whole dashes only, the last space ends at the first vertex. </remarks>
+    public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
+        => vertices.Length < 2 ? 0 : AppendLinePrivate(points, vertices, closed, SpaceLength, DashLength);
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
-        _ = AppendLinePrivate(points, a, b, spaceLength, dashLength);
+        _ = AppendLinePrivate(points, [a, b], false, spaceLength, dashLength);
         return points;
     }
 
-    private static int AppendLinePrivate(IList<Vector2> points, Vector2 a, Vector2 b,
+    private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
-        var count = SegmentedLineHelper.AdaptSubinterval2((b - a).Length(), spaceLength, ref dashLength);
-        var dir = a.DirectionTo(b);
+        var path = new PolylineWalk(vertices, closed);
+        var count = closed
+            ? SegmentedLineHelper.AdaptClosedSubinterval(path.Length, spaceLength, ref dashLength)
+            : SegmentedLineHelper.AdaptSubinterval2(path.Length, spaceLength, ref dashLength);
 
         for (int i = 0; i < count; i++)
         {
-            var segmentStart = a + dir * i * (dashLength + spaceLength);
-            points.Add(segmentStart);
-            points.Add(segmentStart + dir * dashLength);
+            var dashStart = i * (dashLength + spaceLength);
+            path.AppendPart(points, dashStart, dashStart + dashLength);
         }
 
-        // add tail, which starts where the next dash would, at the start of the line when there is none before it
-        var tailStart = a + dir * count * (dashLength + spaceLength);
-        points.Add(tailStart);
-        points.Add(tailStart + dir * dashLength);
+        // add tail, which starts where the next dash would, at the start of the line when there is none before it;
+        // a closed line has none, unless it is too short for one dash and space, then it is one dash all round
+        if (!closed || count == 0)
+        {
+            var tailStart = count * (dashLength + spaceLength);
+            path.AppendPart(points, tailStart, tailStart + dashLength);
+        }
 
         return count;
     }
@@ -60,7 +69,7 @@ public sealed class DashedLine : IStraightLineAppender
         var adaptedDash = dashLength;
         var count = SegmentedLineHelper.AdaptSubinterval2((b - a).Length(), spaceLength, ref adaptedDash);
         var points = new List<Vector2>(2 * (count + 1));
-        AppendLinePrivate(points, a, b, spaceLength, dashLength);
+        AppendLinePrivate(points, [a, b], false, spaceLength, dashLength);
 
         return points.ToArray();
     }
