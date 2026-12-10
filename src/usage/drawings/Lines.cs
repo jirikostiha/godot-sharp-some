@@ -37,6 +37,25 @@ public partial class Lines : ExampleNodeBase
 
         // V
         DrawParallelLines(LeftBottom(5), RightTop(5));
+
+        // VI
+        DrawDashedCurve();
+    }
+
+    /// <summary> Points of a Bézier curve, tessellated once; any curve of Godot is drawn by a line type this way. </summary>
+    private Vector2[]? _curvePoints;
+
+    private void DrawDashedCurve()
+    {
+        if (_curvePoints is null)
+        {
+            var curve = new Curve2D();
+            curve.AddPoint(LeftBottom(6), @out: new Vector2(0, -RowHeight));
+            curve.AddPoint(RightTop(6), @in: new Vector2(0, RowHeight));
+            _curvePoints = curve.TessellateEvenLength(5, 4);
+        }
+
+        this.DrawPolyline(_curvePoints, LineColor, 1, DashDottedLine.Default);
     }
 
     private void DrawLineTypes(Vector2 origin, float ystep, float minLength, float maxLength)
