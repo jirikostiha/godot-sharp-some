@@ -15,6 +15,10 @@ public sealed class SolidLine : IStraightLineAppender
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b)
         => AppendLinePrivate(points, a, b);
 
+    /// <summary> Append a line through the vertices, each side a line of its own, the last vertex joined to the first when closed. </summary>
+    public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
+        => IStraightLineAppender.AppendSides(this, points, vertices, closed);
+
     public static IList<Vector2> AppendStraightLine(IList<Vector2> points, Vector2 a, Vector2 b)
     {
         _ = AppendLinePrivate(points, a, b);

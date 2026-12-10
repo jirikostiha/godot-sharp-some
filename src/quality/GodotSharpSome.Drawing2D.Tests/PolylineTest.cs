@@ -81,7 +81,7 @@ public class PolylineTest
     {
         var points = new List<Vector2>();
 
-        var count = ((IStraightLineAppender)SolidLine.Default).AppendPolyline(points, Square[..3], closed: true);
+        var count = SolidLine.Default.AppendPolyline(points, Square[..3], closed: true);
 
         Assert.Equal(3, count);
         Assert.Equal([new(0, 0), new(10, 0), new(10, 0), new(10, 10), new(10, 10), new(0, 0)], points);
