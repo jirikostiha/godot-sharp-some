@@ -1,4 +1,4 @@
-﻿namespace GodotSharpSome.Drawing2D;
+namespace GodotSharpSome.Drawing2D;
 
 using System;
 using System.Diagnostics;
@@ -115,6 +115,11 @@ public class Multiline
     private void AddLine(Vector2 start, Vector2 end)
     {
         Pen.AppendLine(_points, start, end);
+        RememberLastLine(start, end);
+    }
+
+    private void RememberLastLine(Vector2 start, Vector2 end)
+    {
         _lastLine = (start, end);
         _lastLineCount = _points.Count;
     }
@@ -664,8 +669,10 @@ public class Multiline
         }
 
         Pen.AppendPolyline(_points, vertices, closed);
-        _lastLine = closed ? (vertices[^1], vertices[0]) : (vertices[^2], vertices[^1]);
-        _lastLineCount = _points.Count;
+        if (closed)
+            RememberLastLine(vertices[^1], vertices[0]);
+        else
+            RememberLastLine(vertices[^2], vertices[^1]);
 
         return this;
     }

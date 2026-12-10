@@ -1,4 +1,4 @@
-﻿namespace GodotSharpSome.Drawing2D;
+namespace GodotSharpSome.Drawing2D;
 
 using Godot;
 using System.Runtime.InteropServices;
@@ -134,20 +134,10 @@ public static class CanvasItemExtension
     public static CanvasItem DrawEllipseOutline(this CanvasItem canvas, Vector2 center, float radiusA, float radiusB, float angle, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
     {
-        // a closed polyline repeats its first point
-        var count = ArcPointCount(Max(Abs(radiusA), Abs(radiusB)));
-        Span<Vector2> points = stackalloc Vector2[count + 1];
-        EllipseVertices(center, radiusA, radiusB, angle, points[..count]);
-        if (lineType is not (null or SolidLine))
-        {
-            return canvas.DrawPatternedPolyline(points[..count], true, lineColor, lineWidth, lineType, antialiased);
-        }
+        Span<Vector2> vertices = stackalloc Vector2[ArcPointCount(Max(Abs(radiusA), Abs(radiusB)))];
+        EllipseVertices(center, radiusA, radiusB, angle, vertices);
 
-        points[count] = points[0];
-
-        canvas.DrawPolyline(points, lineColor, lineWidth, antialiased);
-
-        return canvas;
+        return canvas.DrawPolyline(vertices, lineColor, lineWidth, lineType, closed: true, antialiased);
     }
 
     /// <summary>Draw a plane region of an ellipse.</summary>
@@ -433,10 +423,8 @@ public static class CanvasItemExtension
             return canvas.DrawClosedPolyline(vertices, lineColor, lineWidth, antialiased);
         }
 
-        var pen = lineType;
         var points = ScratchPoints(2 * vertices.Length);
-        for (int i = 0; i < vertices.Length; i++)
-            pen.AppendLine(points, vertices[i], vertices[i + 1 < vertices.Length ? i + 1 : 0]);
+        IStraightLineAppender.AppendSides(lineType, points, vertices, closed: true);
 
         canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), lineColor, lineWidth, antialiased);
 

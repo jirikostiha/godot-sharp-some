@@ -8,10 +8,10 @@ public class EllipseVerticesTest
         Span<Vector2> vertices = stackalloc Vector2[4];
         CanvasItemExtension.EllipseVertices(new Vector2(10, 20), 3, 2, 0, vertices);
 
-        AssertNear(new Vector2(13, 20), vertices[0]);
-        AssertNear(new Vector2(10, 22), vertices[1]);
-        AssertNear(new Vector2(7, 20), vertices[2]);
-        AssertNear(new Vector2(10, 18), vertices[3]);
+        TestAssert.Near(new Vector2(13, 20), vertices[0]);
+        TestAssert.Near(new Vector2(10, 22), vertices[1]);
+        TestAssert.Near(new Vector2(7, 20), vertices[2]);
+        TestAssert.Near(new Vector2(10, 18), vertices[3]);
     }
 
     [Fact]
@@ -20,8 +20,8 @@ public class EllipseVerticesTest
         Span<Vector2> vertices = stackalloc Vector2[4];
         CanvasItemExtension.EllipseVertices(Vector2.Zero, 3, 2, Mathf.Pi / 2, vertices);
 
-        AssertNear(new Vector2(0, 3), vertices[0]);
-        AssertNear(new Vector2(-2, 0), vertices[1]);
+        TestAssert.Near(new Vector2(0, 3), vertices[0]);
+        TestAssert.Near(new Vector2(-2, 0), vertices[1]);
     }
 
     [Fact]
@@ -45,9 +45,9 @@ public class EllipseVerticesTest
         Span<Vector2> vertices = stackalloc Vector2[3];
         CanvasItemExtension.EllipticArcVertices(new Vector2(10, 20), 3, 2, 0, 0, Mathf.Pi, vertices);
 
-        AssertNear(new Vector2(13, 20), vertices[0]);
-        AssertNear(new Vector2(10, 22), vertices[1]);
-        AssertNear(new Vector2(7, 20), vertices[2]);
+        TestAssert.Near(new Vector2(13, 20), vertices[0]);
+        TestAssert.Near(new Vector2(10, 22), vertices[1]);
+        TestAssert.Near(new Vector2(7, 20), vertices[2]);
     }
 
     [Fact]
@@ -60,7 +60,7 @@ public class EllipseVerticesTest
 
         for (int i = 0; i < ellipse.Length; i++)
         {
-            AssertNear(ellipse[i], arc[i]);
+            TestAssert.Near(ellipse[i], arc[i]);
         }
     }
 
@@ -70,12 +70,6 @@ public class EllipseVerticesTest
         Span<Vector2> vertices = stackalloc Vector2[1];
         CanvasItemExtension.EllipticArcVertices(Vector2.Zero, 3, 2, 0, Mathf.Pi / 2, Mathf.Pi, vertices);
 
-        AssertNear(new Vector2(0, 2), vertices[0]);
-    }
-
-    private static void AssertNear(Vector2 expected, Vector2 actual)
-    {
-        Assert.Equal(expected.X, actual.X, 4);
-        Assert.Equal(expected.Y, actual.Y, 4);
+        TestAssert.Near(new Vector2(0, 2), vertices[0]);
     }
 }

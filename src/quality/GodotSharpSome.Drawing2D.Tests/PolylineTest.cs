@@ -49,8 +49,8 @@ public class PolylineTest
         Assert.Equal(10, count);
         Assert.Equal(20, points.Count);
         Assert.Equal(new Vector2(0, 0), points[0]);
-        AssertNear(new Vector2(10, 2), points[6]);
-        AssertNear(new Vector2(0, 4), points[18]);
+        TestAssert.Near(new Vector2(10, 2), points[6]);
+        TestAssert.Near(new Vector2(0, 4), points[18]);
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public class PolylineTest
         Assert.Equal(4, count);
         Assert.Equal(16, points.Count);
         Assert.Equal([new(0, 0), new(5, 0)], points.GetRange(0, 2));
-        AssertNear(new Vector2(7, 0), points[2]);
+        TestAssert.Near(new Vector2(7, 0), points[2]);
         Assert.Equal(new Vector2(10, 0), points[4]);
     }
 
@@ -113,8 +113,8 @@ public class PolylineTest
         var points = new Multiline().AppendArc(Vector2.Zero, 10, 0, Mathf.Pi / 2).Points();
 
         Assert.Equal(2 * (CanvasItemExtension.ArcPointCount(10, Mathf.Pi / 2) - 1), points.Length);
-        AssertNear(new Vector2(10, 0), points[0]);
-        AssertNear(new Vector2(0, 10), points[^1]);
+        TestAssert.Near(new Vector2(10, 0), points[0]);
+        TestAssert.Near(new Vector2(0, 10), points[^1]);
     }
 
     [Fact]
@@ -125,7 +125,7 @@ public class PolylineTest
         var points = new Multiline(DashedLine.Default).AppendCircle(center, 40).Points();
 
         Assert.NotEmpty(points);
-        AssertNear(center + new Vector2(40, 0), points[0]);
+        TestAssert.Near(center + new Vector2(40, 0), points[0]);
         Assert.All(points, p => Assert.InRange(p.DistanceTo(center), 39f, 40.001f));
     }
 
@@ -138,11 +138,5 @@ public class PolylineTest
     public void ArcPointCount_BySweep(float radius, float sweep, int expected)
     {
         Assert.Equal(expected, CanvasItemExtension.ArcPointCount(radius, sweep));
-    }
-
-    private static void AssertNear(Vector2 expected, Vector2 actual)
-    {
-        Assert.Equal(expected.X, actual.X, 4);
-        Assert.Equal(expected.Y, actual.Y, 4);
     }
 }
