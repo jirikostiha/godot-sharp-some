@@ -35,7 +35,18 @@ public class SegmentedLineHelperTest
     }
 
     [Fact]
-    public void DashDotted_ShortLine_NoPointOutsideLine()
+    public void Closed_MoreRepetitionsThanFixedPartsFit_CountLimited()
+    {
+        var dash = 0.1f;
+
+        var count = SegmentedLineHelper.AdaptClosedSubinterval(29.5f, 10, ref dash);
+
+        Assert.Equal(2, count);
+        Assert.Equal(4.75f, dash, 4);
+    }
+
+    [Fact]
+    public void DashDotted_ShortLine_NoPointBeforeStart()
     {
         var points = DashDottedLine.AppendLine(new List<Vector2>(), Vector2.Zero, new Vector2(58, 0), spaceLength: 9.5f, dashLength: 1);
 

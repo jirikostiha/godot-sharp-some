@@ -63,7 +63,7 @@ internal static class SegmentedLineHelper
             return 0;
         }
 
-        var repetitionCount = Math.Max(1, RoundToInt(totalLength / (adaptingInterval + fixedInterval)));
+        var repetitionCount = Math.Min(Math.Max(1, RoundToInt(totalLength / (adaptingInterval + fixedInterval))), Fitting(totalLength, fixedInterval));
         adaptingInterval = totalLength / repetitionCount - fixedInterval;
 
         return repetitionCount;
