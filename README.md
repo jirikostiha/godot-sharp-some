@@ -28,6 +28,8 @@ Copy it into the skills folder of the project (here for Claude Code), or let the
 curl -o .claude/skills/godot-sharp-some/SKILL.md --create-dirs https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/skills/godot-sharp-some/SKILL.md
 ```
 
+The NuGet package carries the skill too; `dotnet-package-skills install` copies it into `.agents/skills`.
+
 ## Versions
 
 | Godot .NET.Sdk | .Net           | Branch  | Version | Nuget (GodotSharpSome.) | Support         |

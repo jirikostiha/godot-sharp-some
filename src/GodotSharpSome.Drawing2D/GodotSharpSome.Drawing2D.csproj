@@ -39,6 +39,11 @@
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
+    <None Include="..\..\skills\godot-sharp-some\SKILL.md">
+      <Link>skills\godot-sharp-some\SKILL.md</Link>
+      <Pack>true</Pack>
+      <PackagePath>skills\godot-sharp-some\</PackagePath>
+    </None>
   </ItemGroup>
 
 </Project>
