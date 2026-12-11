@@ -19,6 +19,15 @@ A set of extensions for the custom drawing API in [Godot engine](https://github.
 
 Full API reference, guides, and performance benchmarks are available on the [Documentation Website](https://jirikostiha.github.io/godot-sharp-some/).
 
+## AI agents
+
+The [agent skill](skills/godot-sharp-some/SKILL.md) teaches an AI coding agent to use the library well.
+Copy it into the skills folder of the project (here for Claude Code), or let the agent read it from the link.
+
+```sh
+curl -o .claude/skills/godot-sharp-some/SKILL.md --create-dirs https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/skills/godot-sharp-some/SKILL.md
+```
+
 ## Versions
 
 | Godot .NET.Sdk | .Net           | Branch  | Version | Nuget (GodotSharpSome.) | Support         |
