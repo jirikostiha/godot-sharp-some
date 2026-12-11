@@ -175,3 +175,12 @@
 
 ########
 #note: The built-in macro attribute 'binary' is equivalent to: [attr]binary -diff -merge -text
+
+# Godot Asset Library: the download holds only the library source, license and readme.
+/**                                    export-ignore
+/LICENSE                               !export-ignore
+/README.md                             !export-ignore
+/src                                   !export-ignore
+/src/GodotSharpSome.Drawing2D          !export-ignore
+/src/GodotSharpSome.Drawing2D/**       !export-ignore
+/src/GodotSharpSome.Drawing2D/*.csproj export-ignore
