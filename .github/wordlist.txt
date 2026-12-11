@@ -25,3 +25,5 @@ namespaces
 BenchmarkDotNet
 TestResults
 artf
+LINQ
+Claude
