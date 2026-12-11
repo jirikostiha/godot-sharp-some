@@ -8,12 +8,12 @@
         /// <summary>
         /// Get left-handed normal vector to input vector.
         /// </summary>
-        public static Vector2 LeftNormal(this Vector2 vector) => new(-vector.y, vector.x);
+        public static Vector2 LeftNormal(this Vector2 vector) => new Vector2(-vector.y, vector.x);
 
         /// <summary>
         /// Get right-handed normal vector to input vector.
         /// </summary>
-        public static Vector2 RightNormal(this Vector2 vector) => new(vector.y, -vector.x);
+        public static Vector2 RightNormal(this Vector2 vector) => new Vector2(vector.y, -vector.x);
 
         /// <summary>
         /// Rotate vectors around center [0,0].

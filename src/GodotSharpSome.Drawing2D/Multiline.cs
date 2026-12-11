@@ -25,7 +25,7 @@
             _points = new List<Vector2>(capacity);
         }
 
-        public Multiline(IList<Vector2>? points = null)
+        public Multiline(IList<Vector2> points = null)
         {
             _points = points ?? new List<Vector2>();
         }
@@ -220,9 +220,9 @@
         public Multiline AppendConnection(Vector2 aCenter, float aRadius, Vector2 bCenter, float bRadius, float? aHeadRadius = default, float? bHeadRadius = default)
         {
             AppendLine(_points, aCenter, aRadius, bCenter, bRadius);
-            if (aHeadRadius is not null)
+            if (aHeadRadius.HasValue)
                 AppendArrowHead(_points, bCenter.DirectionTo(aCenter), aCenter, aHeadRadius.Value);
-            if (bHeadRadius is not null)
+            if (bHeadRadius.HasValue)
                 AppendArrowHead(_points, aCenter.DirectionTo(bCenter), bCenter, bHeadRadius.Value);
 
             return this;
@@ -594,7 +594,7 @@
         }
 
         public static void AppendLine(IList<Vector2> points, float startX, float startY, float endX, float endY)
-            => AppendLine(points, new(startX, startY), new(endX, endY));
+            => AppendLine(points, new Vector2(startX, startY), new Vector2(endX, endY));
 
         private static void AppendLine(Vector2[] points, int index, Vector2 start, Vector2 end)
         {
