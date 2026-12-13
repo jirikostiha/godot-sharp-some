@@ -500,82 +500,110 @@ public class Multiline
     }
 
     /// <summary>Append multiple arrows as vectors summation from determined point.</summary>
+    /// <param name="zero"> Start of the first vector; each next one starts at the end of the one before. </param>
+    /// <param name="vectors"> Vectors drawn as arrows. </param>
+    /// <param name="arrowAngle"> Angle between a vector and each side of its head, in radians. </param>
+    /// <param name="headRadius"> Length of each arrow head; when not given, a quarter of the vector, from 14 to 20. </param>
     public Multiline AppendVectorsRelatively(Vector2 zero, IEnumerable<Vector2> vectors,
-        float arrowAngle = Arrow_HeadAngle)
+        float arrowAngle = Arrow_HeadAngle, float? headRadius = null)
     {
         // arrays and lists are walked as spans, with no enumerator allocated
         switch (vectors)
         {
             case Vector2[] array:
-                return AppendVectorsRelativelyCore(zero, array, arrowAngle);
+                return AppendVectorsRelativelyCore(zero, array, arrowAngle, headRadius);
 
             case List<Vector2> list:
-                return AppendVectorsRelativelyCore(zero, CollectionsMarshal.AsSpan(list), arrowAngle);
+                return AppendVectorsRelativelyCore(zero, CollectionsMarshal.AsSpan(list), arrowAngle, headRadius);
         }
 
         var offset = zero;
         foreach (var vector in vectors)
-            AppendArrow(offset, offset += vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
+            AppendArrow(offset, offset += vector, VectorHeadRadius(vector, headRadius), arrowAngle);
 
         return this;
     }
 
     /// <summary>Append multiple arrows as vectors summation from determined point.</summary>
+    /// <param name="zero"> Start of the first vector; each next one starts at the end of the one before. </param>
+    /// <param name="vectors"> Vectors drawn as arrows. </param>
+    /// <param name="arrowAngle"> Angle between a vector and each side of its head, in radians. </param>
+    /// <param name="headRadius"> Length of each arrow head; when not given, a quarter of the vector, from 14 to 20. </param>
     public Multiline AppendVectorsRelatively(Vector2 zero, Vector2[] vectors,
-        float arrowAngle = Arrow_HeadAngle) =>
-        AppendVectorsRelativelyCore(zero, vectors, arrowAngle);
+        float arrowAngle = Arrow_HeadAngle, float? headRadius = null) =>
+        AppendVectorsRelativelyCore(zero, vectors, arrowAngle, headRadius);
 
     /// <summary>Append multiple arrows as vectors summation from determined point.</summary>
+    /// <param name="zero"> Start of the first vector; each next one starts at the end of the one before. </param>
+    /// <param name="vectors"> Vectors drawn as arrows. </param>
+    /// <param name="arrowAngle"> Angle between a vector and each side of its head, in radians. </param>
+    /// <param name="headRadius"> Length of each arrow head; when not given, a quarter of the vector, from 14 to 20. </param>
     public Multiline AppendVectorsRelatively(Vector2 zero, ReadOnlySpan<Vector2> vectors,
-        float arrowAngle = Arrow_HeadAngle) =>
-        AppendVectorsRelativelyCore(zero, vectors, arrowAngle);
+        float arrowAngle = Arrow_HeadAngle, float? headRadius = null) =>
+        AppendVectorsRelativelyCore(zero, vectors, arrowAngle, headRadius);
 
-    private Multiline AppendVectorsRelativelyCore(Vector2 zero, ReadOnlySpan<Vector2> vectors, float arrowAngle)
+    private Multiline AppendVectorsRelativelyCore(Vector2 zero, ReadOnlySpan<Vector2> vectors, float arrowAngle, float? headRadius)
     {
         var offset = zero;
         foreach (var vector in vectors)
-            AppendArrow(offset, offset += vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
+            AppendArrow(offset, offset += vector, VectorHeadRadius(vector, headRadius), arrowAngle);
 
         return this;
     }
 
     /// <summary>Append arrows as vectors from determined point.</summary>
+    /// <param name="zero"> Start of every vector. </param>
+    /// <param name="vectors"> Vectors drawn as arrows. </param>
+    /// <param name="arrowAngle"> Angle between a vector and each side of its head, in radians. </param>
+    /// <param name="headRadius"> Length of each arrow head; when not given, a quarter of the vector, from 14 to 20. </param>
     public Multiline AppendVectorsAbsolutely(Vector2 zero, IEnumerable<Vector2> vectors,
-        float arrowAngle = Arrow_HeadAngle)
+        float arrowAngle = Arrow_HeadAngle, float? headRadius = null)
     {
         // arrays and lists are walked as spans, with no enumerator allocated
         switch (vectors)
         {
             case Vector2[] array:
-                return AppendVectorsAbsolutelyCore(zero, array, arrowAngle);
+                return AppendVectorsAbsolutelyCore(zero, array, arrowAngle, headRadius);
 
             case List<Vector2> list:
-                return AppendVectorsAbsolutelyCore(zero, CollectionsMarshal.AsSpan(list), arrowAngle);
+                return AppendVectorsAbsolutelyCore(zero, CollectionsMarshal.AsSpan(list), arrowAngle, headRadius);
         }
 
         foreach (var vector in vectors)
-            AppendArrow(zero, zero + vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
+            AppendArrow(zero, zero + vector, VectorHeadRadius(vector, headRadius), arrowAngle);
 
         return this;
     }
 
     /// <summary>Append arrows as vectors from determined point.</summary>
+    /// <param name="zero"> Start of every vector. </param>
+    /// <param name="vectors"> Vectors drawn as arrows. </param>
+    /// <param name="arrowAngle"> Angle between a vector and each side of its head, in radians. </param>
+    /// <param name="headRadius"> Length of each arrow head; when not given, a quarter of the vector, from 14 to 20. </param>
     public Multiline AppendVectorsAbsolutely(Vector2 zero, Vector2[] vectors,
-        float arrowAngle = Arrow_HeadAngle) =>
-        AppendVectorsAbsolutelyCore(zero, vectors, arrowAngle);
+        float arrowAngle = Arrow_HeadAngle, float? headRadius = null) =>
+        AppendVectorsAbsolutelyCore(zero, vectors, arrowAngle, headRadius);
 
     /// <summary>Append arrows as vectors from determined point.</summary>
+    /// <param name="zero"> Start of every vector. </param>
+    /// <param name="vectors"> Vectors drawn as arrows. </param>
+    /// <param name="arrowAngle"> Angle between a vector and each side of its head, in radians. </param>
+    /// <param name="headRadius"> Length of each arrow head; when not given, a quarter of the vector, from 14 to 20. </param>
     public Multiline AppendVectorsAbsolutely(Vector2 zero, ReadOnlySpan<Vector2> vectors,
-        float arrowAngle = Arrow_HeadAngle) =>
-        AppendVectorsAbsolutelyCore(zero, vectors, arrowAngle);
+        float arrowAngle = Arrow_HeadAngle, float? headRadius = null) =>
+        AppendVectorsAbsolutelyCore(zero, vectors, arrowAngle, headRadius);
 
-    private Multiline AppendVectorsAbsolutelyCore(Vector2 zero, ReadOnlySpan<Vector2> vectors, float arrowAngle)
+    private Multiline AppendVectorsAbsolutelyCore(Vector2 zero, ReadOnlySpan<Vector2> vectors, float arrowAngle, float? headRadius)
     {
         foreach (var vector in vectors)
-            AppendArrow(zero, zero + vector, Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
+            AppendArrow(zero, zero + vector, VectorHeadRadius(vector, headRadius), arrowAngle);
 
         return this;
     }
+
+    /// <summary> Length of the head of a vector arrow: the one given, or a quarter of the vector, from 14 to 20. </summary>
+    private static float VectorHeadRadius(Vector2 vector, float? headRadius) =>
+        headRadius ?? Clamp(vector.Length() / 4f, 14, 20);
 
     /// <summary>Append rectangle by center, half sizes and orientation.</summary>
     /// <param name="center"> Rectangle center. </param>

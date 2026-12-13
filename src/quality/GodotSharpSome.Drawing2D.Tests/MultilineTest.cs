@@ -104,6 +104,33 @@ public class MultilineTest
     public void AppendVectorsRelatively_TwelvePoints() =>
         Assert.Equal(12, new Multiline().AppendVectorsRelatively(Vector2.Zero, new Vector2[] { new(1, 0), new(0, 1) }).Points().Length);
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void AppendVectors_HeadRadius_SetsHeadLength(bool relatively)
+    {
+        Vector2[] vectors = [new(100, 0)];
+        var ml = new Multiline();
+        var points = (relatively
+            ? ml.AppendVectorsRelatively(Vector2.Zero, vectors, headRadius: 5)
+            : ml.AppendVectorsAbsolutely(Vector2.Zero, vectors, headRadius: 5)).Points();
+
+        // the body, then the two sides of the head, each from the top
+        Assert.Equal(5, points[2].DistanceTo(points[3]), 4);
+        Assert.Equal(5, points[4].DistanceTo(points[5]), 4);
+    }
+
+    [Theory]
+    [InlineData(40, 14)]
+    [InlineData(64, 16)]
+    [InlineData(200, 20)]
+    public void AppendVectors_NoHeadRadius_QuarterOfVectorFrom14To20(float length, float head)
+    {
+        var points = new Multiline().AppendVectorsAbsolutely(Vector2.Zero, [new Vector2(length, 0)]).Points();
+
+        Assert.Equal(head, points[2].DistanceTo(points[3]), 4);
+    }
+
     [Fact]
     public void RotateByAngles_UsesTheAngles()
     {
