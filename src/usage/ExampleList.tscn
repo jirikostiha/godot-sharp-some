@@ -58,6 +58,20 @@ text = "Animate All"
 layout_mode = 2
 text = "Invert All"
 
+[node name="Speed" type="Label" parent="VBoxContainer/Header/HeaderItems"]
+layout_mode = 2
+text = "Speed"
+
+[node name="SpeedSlider" type="HSlider" parent="VBoxContainer/Header/HeaderItems"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Animation speed"
+min_value = 0.25
+max_value = 4.0
+step = 0.25
+value = 1.0
+
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -65,6 +79,7 @@ size_flags_vertical = 3
 
 [node name="Rows" type="VBoxContainer" parent="VBoxContainer/ScrollContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Dots" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/Rows"]
 custom_minimum_size = Vector2(600, 0)
@@ -410,6 +425,7 @@ script = ExtResource("10")
 
 [connection signal="pressed" from="VBoxContainer/Header/HeaderItems/AnimateAll" to="." method="_on_AnimateAll_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HeaderItems/InvertAll" to="." method="_on_InvertAll_pressed"]
+[connection signal="value_changed" from="VBoxContainer/Header/HeaderItems/SpeedSlider" to="." method="_on_SpeedSlider_value_changed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Dots/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/Dots/Content" method="_on_Animate_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Dots/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/Dots/Content" method="_on_Invert_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Lines/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/Lines/Content" method="_on_Animate_pressed"]
