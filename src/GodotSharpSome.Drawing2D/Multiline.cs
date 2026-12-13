@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using static Godot.Mathf;
 
 /// <summary>Multiline builder.</summary>
-[DebuggerDisplay("palette:{_penPalette.Count}, segments:{Segments}, penkey:{PenKey}")]
+[DebuggerDisplay("palette:{PaletteCount}, segments:{Segments}, penkey:{PenKey}")]
 public class Multiline
 {
     /// <summary> Default angle value for arrow head. </summary>
@@ -131,6 +131,9 @@ public class Multiline
             : _points.Count >= 2
             ? (_points[_points.Count - 2], _points[_points.Count - 1])
             : throw new InvalidOperationException("There is no line to continue from.");
+
+    /// <summary> Count of pens in the palette; a multiline made with a single pen has none. </summary>
+    private int PaletteCount => _penPalette?.Count ?? 0;
 
     protected IList<(string Key, IStraightLineAppender Pen)> PenPalette =>
         _penPalette ??= new List<(string Key, IStraightLineAppender Pen)>(4);
