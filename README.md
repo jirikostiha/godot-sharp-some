@@ -23,10 +23,11 @@ Full API reference, guides, and performance benchmarks are available on the [Doc
 
 | Godot .NET.Sdk | .Net           | Branch  | Version  | Nuget (GodotSharpSome.) | Support         |
 | :------------: | :------------: | :-----: | :------: | :---------------------- | :-------------- |
-| 4.8            | net10.0        | main    | 1.0.0    | not released yet        | yes             |
+| 4.8            | net10.0        | sdk_4.8 | 1.0.0    | [Drawing2D][d2d-100]    | yes             |
 | 4.1            | net8.0         | sdk_4.1 | 0.25.0   | [Drawing2D][d2d-025]    | bug fixing only |
 | 3.3            | netstandard2.0 | sdk_3.3 | 0.19.3.1 | [Drawing2D][d2d-019]    | bug fixing only |
 
+[d2d-100]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/1.0.0
 [d2d-025]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.25.0
 [d2d-019]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.19.3.1
 
