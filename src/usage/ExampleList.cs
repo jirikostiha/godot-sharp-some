@@ -27,27 +27,10 @@ public sealed partial class ExampleList : Control
     public void _on_InvertAll_pressed()
     {
         InvertAll = !InvertAll;
-        if (!InvertAll)
-        {
-            var nodes = GetTree().GetNodesInGroup("ExampleContents").OfType<ExampleNodeBase>();
-            foreach (var node in nodes)
-            {
-                node.Color = LightBack;
-                node.LineColor = DarkStroke;
-                node.AreaColor = LightRegion;
-                node.TextColor = DarkStroke;
-            }
-        }
-        else
-        {
-            var nodes = GetTree().GetNodesInGroup("ExampleContents").OfType<ExampleNodeBase>();
-            foreach (var node in nodes)
-            {
-                node.Color = DarkBack;
-                node.LineColor = LightStroke;
-                node.AreaColor = DarkRegion;
-                node.TextColor = LightStroke;
-            }
-        }
+
+        // each node keeps its own state, so that its own invert button goes on from the shared one
+        var nodes = GetTree().GetNodesInGroup("ExampleContents").OfType<ExampleNodeBase>();
+        foreach (var node in nodes)
+            node.SetInverted(InvertAll);
     }
 }

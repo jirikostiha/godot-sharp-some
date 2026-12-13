@@ -114,9 +114,11 @@ public partial class ExampleNodeBase : ColorRect
 
     public void _on_Invert_pressed() => InvertColors();
 
-    public void InvertColors()
+    public void InvertColors() => SetInverted(!Invert);
+
+    public void SetInverted(bool invert)
     {
-        Invert = !Invert;
+        Invert = invert;
         if (!Invert)
         {
             Color = ExampleList.LightBack;
