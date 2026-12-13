@@ -51,8 +51,9 @@ public partial class Lines : ExampleNodeBase
         if (_curvePoints is null)
         {
             var curve = new Curve2D();
-            curve.AddPoint(LeftBottom(6), @out: new Vector2(0, -RowHeight));
-            curve.AddPoint(RightTop(6), @in: new Vector2(0, RowHeight));
+            // the control points lie inside the cell, so the curve does too
+            curve.AddPoint(LeftBottom(6), @out: new Vector2(0, RowHeight / 2f));
+            curve.AddPoint(RightTop(6), @in: new Vector2(0, -RowHeight / 2f));
             _curvePoints = curve.TessellateEvenLength(5, 4);
         }
 

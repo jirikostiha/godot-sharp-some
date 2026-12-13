@@ -1,6 +1,7 @@
 ﻿using Godot;
 using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace GodotSharpSome.Drawing2D.Examples;
 
@@ -65,10 +66,10 @@ public partial class Vectors : ExampleNodeBase
             LineColor, -1, false);
 
         // II
-        DrawVectorSummation(new Vector2(300, 200));
+        DrawVectorSummation(ChainOrigin(new Vector2(300, 225), CollectionsMarshal.AsSpan(_vectors)));
 
         // III
-        DrawVectorSummationOrdered(new Vector2(500, 200));
+        DrawVectorSummationOrdered(new Vector2(500, 225));
     }
 
     private void DrawVectorSummation(Vector2 origin)
@@ -83,10 +84,12 @@ public partial class Vectors : ExampleNodeBase
             LineColor2, -1, false);
     }
 
-    private void DrawVectorSummationOrdered(Vector2 origin)
+    private void DrawVectorSummationOrdered(Vector2 center)
     {
+        var ordered = OrderedVectors();
+        var origin = ChainOrigin(center, ordered);
         DrawMultiline(
-            _multiline.Clear().AppendVectorsRelatively(origin, OrderedVectors()).AsSpan(),
+            _multiline.Clear().AppendVectorsRelatively(origin, ordered).AsSpan(),
             LineColor, -1, false);
 
         var sumVector = Sum(_vectors);
@@ -101,6 +104,20 @@ public partial class Vectors : ExampleNodeBase
         Array.Sort(_orderedVectors, static (a, b) => a.Angle().CompareTo(b.Angle()));
 
         return _orderedVectors;
+    }
+
+    /// <summary> Origin of the chain of the vectors that puts the middle of its bounds on the center, so that the chain stays inside the example. </summary>
+    private static Vector2 ChainOrigin(Vector2 center, ReadOnlySpan<Vector2> vectors)
+    {
+        Vector2 end = Vector2.Zero, min = Vector2.Zero, max = Vector2.Zero;
+        foreach (var vector in vectors)
+        {
+            end += vector;
+            min = min.Min(end);
+            max = max.Max(end);
+        }
+
+        return center - (min + max) / 2;
     }
 
     private static Vector2 Sum(List<Vector2> vectors)
