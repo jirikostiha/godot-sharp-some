@@ -18,6 +18,7 @@ public partial class Lines : ExampleNodeBase
 
     public override void _Ready()
     {
+        base._Ready();
         StartTween();
     }
 

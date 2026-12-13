@@ -43,6 +43,7 @@ public partial class Crosses : ExampleNodeBase
 
     public override void _Ready()
     {
+        base._Ready();
         PathFollow = GetNode<PathFollow2D>("Path2D/PathFollow2D");
     }
 

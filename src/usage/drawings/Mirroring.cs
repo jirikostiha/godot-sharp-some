@@ -15,6 +15,7 @@ public partial class Mirroring : ExampleNodeBase
 
     public override void _Ready()
     {
+        base._Ready();
         _tween = CreateTween().SetLoops();
         _tween.TweenMethod(new Callable(this, nameof(Interpolate)), 0f, 1f, 4f);
     }
