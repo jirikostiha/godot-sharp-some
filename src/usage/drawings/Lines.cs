@@ -62,6 +62,7 @@ public partial class Lines : ExampleNodeBase
 
     // reused for the points of each line, so that drawing allocates nothing
     private readonly List<Vector2> _linePoints = new(64);
+    private readonly Vector2[] _line = new Vector2[2];
 
     private void DrawLineTypes(Vector2 origin, float ystep, float minLength, float maxLength)
     {
@@ -118,7 +119,7 @@ public partial class Lines : ExampleNodeBase
         var start = origin + Vector2.Right * 25;
 
         // create line directly by appender's static method
-        DrawMultiline(SolidLine.Line(origin, start), new Color("lightblue"), 1, true);
+        DrawMultiline(SolidLine.AppendStraightLine(_line, 0, origin, start), Colors.LightBlue, 1, true);
 
         // a multiline reused by Clear and drawn as a span allocates nothing per frame
         _multiline.Clear();
@@ -139,7 +140,7 @@ public partial class Lines : ExampleNodeBase
         var end = start + new Vector2(70, 20);
 
         DrawMultiline(
-            SolidLine.Line(start, end),
+            SolidLine.AppendStraightLine(_line, 0, start, end),
             LineColor.Lightened(0.3f), 1, true);
 
         // three lines of one color are one draw call

@@ -66,35 +66,21 @@ public partial class Vectors : ExampleNodeBase
             LineColor, 1, true);
 
         // II
-        DrawVectorSummation(ChainOrigin(new Vector2(300, 225), CollectionsMarshal.AsSpan(_vectors)));
+        DrawVectorSummation(new Vector2(300, Size.Y / 2), CollectionsMarshal.AsSpan(_vectors));
 
         // III
-        DrawVectorSummationOrdered(new Vector2(500, 225));
+        DrawVectorSummation(new Vector2(500, Size.Y / 2), OrderedVectors());
     }
 
-    private void DrawVectorSummation(Vector2 origin)
+    private void DrawVectorSummation(Vector2 center, ReadOnlySpan<Vector2> vectors)
     {
+        var origin = ChainOrigin(center, vectors, out var sum);
         DrawMultiline(
-            _multiline.Clear().AppendVectorsRelatively(origin, _vectors).AsSpan(),
+            _multiline.Clear().AppendVectorsRelatively(origin, vectors).AsSpan(),
             LineColor, 1, true);
 
-        var sumVector = Sum(_vectors);
         DrawMultiline(
-            _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
-            LineColor2, 1, true);
-    }
-
-    private void DrawVectorSummationOrdered(Vector2 center)
-    {
-        var ordered = OrderedVectors();
-        var origin = ChainOrigin(center, ordered);
-        DrawMultiline(
-            _multiline.Clear().AppendVectorsRelatively(origin, ordered).AsSpan(),
-            LineColor, 1, true);
-
-        var sumVector = Sum(_vectors);
-        DrawMultiline(
-            _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
+            _multiline.Clear().AppendArrow(origin, origin + sum).AsSpan(),
             LineColor2, 1, true);
     }
 
@@ -107,25 +93,17 @@ public partial class Vectors : ExampleNodeBase
     }
 
     /// <summary> Origin of the chain of the vectors that puts the middle of its bounds on the center, so that the chain stays inside the example. </summary>
-    private static Vector2 ChainOrigin(Vector2 center, ReadOnlySpan<Vector2> vectors)
+    private static Vector2 ChainOrigin(Vector2 center, ReadOnlySpan<Vector2> vectors, out Vector2 sum)
     {
-        Vector2 end = Vector2.Zero, min = Vector2.Zero, max = Vector2.Zero;
+        Vector2 min = Vector2.Zero, max = Vector2.Zero;
+        sum = Vector2.Zero;
         foreach (var vector in vectors)
         {
-            end += vector;
-            min = min.Min(end);
-            max = max.Max(end);
+            sum += vector;
+            min = min.Min(sum);
+            max = max.Max(sum);
         }
 
         return center - (min + max) / 2;
-    }
-
-    private static Vector2 Sum(List<Vector2> vectors)
-    {
-        var sum = Vector2.Zero;
-        foreach (var vector in vectors)
-            sum += vector;
-
-        return sum;
     }
 }

@@ -47,7 +47,7 @@ if (-not $godot -or -not (Test-Path -LiteralPath $godot)) {
 }
 
 Invoke-Tool -FilePath "dotnet" `
-    -Arguments @("build", "GodotSharpSome.Examples.csproj", "-clp:ErrorsOnly", "-v:q", "-nologo") `
+    -Arguments (@("build", "GodotSharpSome.Examples.csproj") + (Get-DotnetVerbosityArgs -NoLogo)) `
     -FailReason Build -FailMessage "The build failed."
 
 # A fresh checkout has no imported resources yet; the examples cannot start without them.
