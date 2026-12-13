@@ -24,7 +24,7 @@ public partial class Dots : ExampleNodeBase
     {
         _time += 0.02f;
 
-        _powerPointCount = _powerPointCount <= _powerSamplePointsX.Length
+        _powerPointCount = _powerPointCount < _powerSamplePointsX.Length
             ? _powerPointCount + 1
             : 0;
     }
