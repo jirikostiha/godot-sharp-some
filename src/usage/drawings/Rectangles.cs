@@ -45,13 +45,13 @@ public partial class Rectangles : ExampleNodeBase
     public override void _Draw()
     {
         // I
-        this.DrawRectangleOutline(Middle(1), _length, _width, _angle, LineColor);
+        this.DrawRectangleOutline(Middle(1), _length, _width, _angle, LineColor, antialiased: true);
 
         // II
-        this.DrawRectangleRegion(Middle(2), _length, _width, _angle, AreaColor);
+        this.DrawRectangleRegion(Middle(2), _length, _width, _angle, AreaColor, antialiased: true);
 
         // III
-        this.DrawRectangle(Middle(3), _length, _width, _angle, LineColor, AreaColor);
+        this.DrawRectangle(Middle(3), _length, _width, _angle, LineColor, AreaColor, antialiased: true);
 
         // I, II, III
         _DrawTracks(Middle(1), Middle(2), Middle(3));
@@ -64,9 +64,9 @@ public partial class Rectangles : ExampleNodeBase
         foreach (var item in _tracking)
         {
             lineColor = lineColor.Lightened(1 / (float)_tracking.Count);
-            this.DrawRectangleOutline(Middle(1), item.Length, item.Width, item.Angle, lineColor);
-            this.DrawRectangleRegion(Middle(2), item.Length, item.Width, item.Angle, areaColor);
-            this.DrawRectangle(center3, item.Length, item.Width, item.Angle, lineColor, areaColor);
+            this.DrawRectangleOutline(Middle(1), item.Length, item.Width, item.Angle, lineColor, antialiased: true);
+            this.DrawRectangleRegion(Middle(2), item.Length, item.Width, item.Angle, areaColor, antialiased: true);
+            this.DrawRectangle(center3, item.Length, item.Width, item.Angle, lineColor, areaColor, antialiased: true);
         }
     }
 }

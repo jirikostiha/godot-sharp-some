@@ -60,7 +60,7 @@ public partial class Dots : ExampleNodeBase
             .AppendDots(_powerPoints.AsSpan(0, _powerPointCount))
             .AsSpan();
 
-        DrawMultiline(points, LineColor, -1, false);
+        DrawMultiline(points, LineColor, 1, true);
     }
 
     private void DrawSin(Vector2 start)

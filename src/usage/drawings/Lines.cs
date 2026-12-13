@@ -57,7 +57,7 @@ public partial class Lines : ExampleNodeBase
             _curvePoints = curve.TessellateEvenLength(5, 4);
         }
 
-        this.DrawPolyline(_curvePoints, LineColor, 1, DashDottedLine.Default);
+        this.DrawPolyline(_curvePoints, LineColor, 1, DashDottedLine.Default, antialiased: true);
     }
 
     // reused for the points of each line, so that drawing allocates nothing
@@ -70,21 +70,21 @@ public partial class Lines : ExampleNodeBase
             _linePoints,
             origin,
             origin + (minLength + _value * (maxLength - minLength)) * Vector2.Right);
-        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, -1);
+        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, 1, true);
 
         _linePoints.Clear();
         DashedLine.AppendLine(
             _linePoints,
             origin + ystep * Vector2.Down,
             origin + ystep * Vector2.Down + (minLength + _value * (maxLength - minLength)) * Vector2.Right);
-        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, -1);
+        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, 1, true);
 
         _linePoints.Clear();
         DashDottedLine.AppendLine(
             _linePoints,
             origin + 2 * ystep * Vector2.Down,
             origin + 2 * ystep * Vector2.Down + (minLength + _value * (maxLength - minLength)) * Vector2.Right);
-        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, -1);
+        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, 1, true);
     }
 
     private Multiline _ml = new(
@@ -110,7 +110,7 @@ public partial class Lines : ExampleNodeBase
             .AppendLine(start)
             .AsSpan();
 
-        DrawMultiline(points, LineColor, -1, false);
+        DrawMultiline(points, LineColor, 1, true);
     }
 
     private void DrawLineFromRef(Vector2 origin)
@@ -118,20 +118,20 @@ public partial class Lines : ExampleNodeBase
         var start = origin + Vector2.Right * 25;
 
         // create line directly by appender's static method
-        DrawMultiline(SolidLine.Line(origin, start), new Color("lightblue"));
+        DrawMultiline(SolidLine.Line(origin, start), new Color("lightblue"), 1, true);
 
         // a multiline reused by Clear and drawn as a span allocates nothing per frame
         _multiline.Clear();
         for (int i = 0; i < 8; i++)
             _multiline.AppendLineFromRef(origin, start, i * Pi / 2f / 7, 40);
 
-        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
+        DrawMultiline(_multiline.AsSpan(), LineColor, 1, true);
 
         _multiline.Clear().AppendLine(origin + Vector2.Down * 50, origin + Vector2.Down * 50 + Vector2.Right * 25);
         for (int i = 0; i < 8; i++)
             _multiline.AppendLineFromRef((1 + i) * Pi / 12f, 15 - i);
 
-        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
+        DrawMultiline(_multiline.AsSpan(), LineColor, 1, true);
     }
 
     private void DrawParallelLine(Vector2 start)
@@ -140,7 +140,7 @@ public partial class Lines : ExampleNodeBase
 
         DrawMultiline(
             SolidLine.Line(start, end),
-            LineColor.Lightened(0.3f));
+            LineColor.Lightened(0.3f), 1, true);
 
         // three lines of one color are one draw call
         DrawMultiline(
@@ -149,7 +149,7 @@ public partial class Lines : ExampleNodeBase
             .AppendParallelLine(start, end, 20, 10, -10)
             .AppendParallelLine(start, end, 30, -10, 10)
             .AsSpan(),
-            LineColor, -1, false);
+            LineColor, 1, true);
     }
 
     private static readonly float[] ParallelDistances = { 0, 10, 20, 30, 20 };
@@ -168,7 +168,7 @@ public partial class Lines : ExampleNodeBase
                 corner1,
                 ParallelDistances)
             .AsSpan(),
-            LineColor, -1, false);
+            LineColor, 1, true);
     }
 
     public void Interpolate(float value)

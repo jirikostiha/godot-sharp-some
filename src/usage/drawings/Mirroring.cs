@@ -52,7 +52,7 @@ public partial class Mirroring : ExampleNodeBase
             .AppendLine(center + Vector2.Left * size / 2, center + Vector2.Right * size / 2)
             .AsSpan();
 
-        DrawMultiline(points, LineColor, -1, false);
+        DrawMultiline(points, LineColor, 1, true);
     }
 
     private void DrawMirroredToX(Vector2 center, float size)
@@ -69,7 +69,7 @@ public partial class Mirroring : ExampleNodeBase
             .AppendLine(center + Vector2.Up * size / 2, center + Vector2.Down * size / 2)
             .AsSpan();
 
-        DrawMultiline(points, LineColor, -1, false);
+        DrawMultiline(points, LineColor, 1, true);
     }
 
     private void DrawMirroredToLineByDirection(Vector2 center, float size)
@@ -89,12 +89,12 @@ public partial class Mirroring : ExampleNodeBase
             .AppendLine(mp1, mp2)
             .AsSpan();
 
-        DrawMultiline(points, LineColor, -1, false);
+        DrawMultiline(points, LineColor, 1, true);
     }
 
     private void DrawRotated(Vector2 center, float size)
     {
-        this.DrawCircleRegion(center, 1, Colors.Red);
+        this.DrawCircleRegion(center, 1, Colors.Red, antialiased: true);
 
         var points = _ml
             .Clear()
@@ -107,12 +107,12 @@ public partial class Mirroring : ExampleNodeBase
             .Rotate(center, Pi)
             .AsSpan();
 
-        DrawMultiline(points, LineColor, -1, false);
+        DrawMultiline(points, LineColor, 1, true);
     }
 
     private void DrawRotated5(Vector2 center, float size)
     {
-        this.DrawCircleRegion(center, 1, Colors.Red);
+        this.DrawCircleRegion(center, 1, Colors.Red, antialiased: true);
 
         var points = _ml
             .Clear()
@@ -124,7 +124,7 @@ public partial class Mirroring : ExampleNodeBase
             .Rotate(center, 2 * Pi / 5f, 4)
             .AsSpan();
 
-        DrawMultiline(points, LineColor, -1, false);
+        DrawMultiline(points, LineColor, 1, true);
     }
 
     private void Interpolate(float value) => _stateValue = value;

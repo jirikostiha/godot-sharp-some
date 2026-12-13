@@ -47,11 +47,11 @@ public partial class Connections : ExampleNodeBase
         var acenter = rotationCenter + (aa * Vector2.Left).Rotated((float)_time);
         var bcenter = rotationCenter + (bb * Vector2.Right).Rotated((float)_time);
 
-        this.DrawCircleOutline(acenter, ar, LineColor);
-        this.DrawCircleOutline(bcenter, br, LineColor);
+        this.DrawCircleOutline(acenter, ar, LineColor, antialiased: true);
+        this.DrawCircleOutline(bcenter, br, LineColor, antialiased: true);
 
         _multiline.Clear().AppendLine(acenter, ar, bcenter, br);
-        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
+        DrawMultiline(_multiline.AsSpan(), LineColor, 1, true);
     }
 
     private void DrawTriangleConnection(Vector2 a, float ar, Vector2 b, float br, Vector2 c, float cr)
@@ -60,9 +60,9 @@ public partial class Connections : ExampleNodeBase
         var aa = a + 4 * Sin((float)_time * 1.1f) * Vector2.Right;
         var bb = b + 10 * Sin((float)_time * 1.33f) * Vector2.Down;
 
-        this.DrawCircleOutline(aa, ar, LineColor);
-        this.DrawCircleOutline(bb, br, LineColor);
-        this.DrawCircleOutline(c, crr, LineColor);
+        this.DrawCircleOutline(aa, ar, LineColor, antialiased: true);
+        this.DrawCircleOutline(bb, br, LineColor, antialiased: true);
+        this.DrawCircleOutline(c, crr, LineColor, antialiased: true);
 
         _multiline.Clear();
         _multiline.AppendLine(aa, ar, c, crr);
@@ -72,7 +72,7 @@ public partial class Connections : ExampleNodeBase
         _multiline.AppendLine(bb, br, bb + new Vector2(0, -16), 0);
         _multiline.AppendLine(c, crr, c + new Vector2(0, 16), 0);
 
-        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
+        DrawMultiline(_multiline.AsSpan(), LineColor, 1, true);
     }
 
     private float _xOffset = 60;
@@ -85,11 +85,11 @@ public partial class Connections : ExampleNodeBase
         var v4 = v1 + new Vector2(3 * _xOffset, Sin((float)_time) * 15);
         var v5 = v1 + new Vector2(4 * _xOffset, 0);
 
-        this.DrawCircle(v1, _r1, LineColor, AreaColor);
-        this.DrawCircleOutline(v2, _r2, LineColor);
-        this.DrawCircleOutline(v3, _r3, LineColor);
-        this.DrawCircleOutline(v4, _r4, LineColor);
-        this.DrawCircle(v5, _r5, LineColor, AreaColor);
+        this.DrawCircle(v1, _r1, LineColor, AreaColor, antialiased: true);
+        this.DrawCircleOutline(v2, _r2, LineColor, antialiased: true);
+        this.DrawCircleOutline(v3, _r3, LineColor, antialiased: true);
+        this.DrawCircleOutline(v4, _r4, LineColor, antialiased: true);
+        this.DrawCircle(v5, _r5, LineColor, AreaColor, antialiased: true);
 
         // connections
         _multiline.Clear();
@@ -97,6 +97,6 @@ public partial class Connections : ExampleNodeBase
         _multiline.AppendLine(v2, _r2, v3, _r3);
         _multiline.AppendLine(v3, _r3, v4, _r4);
         _multiline.AppendLine(v4, _r4, v5, _r5);
-        DrawMultiline(_multiline.AsSpan(), LineColor, -1, false);
+        DrawMultiline(_multiline.AsSpan(), LineColor, 1, true);
     }
 }

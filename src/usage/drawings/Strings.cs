@@ -30,19 +30,19 @@ public partial class Strings : ExampleNodeBase
 
     private void DrawTextRotation(Vector2 center, string text)
     {
-        this.DrawCircleRegion(center, 1.5f, Colors.Red);
+        this.DrawCircleRegion(center, 1.5f, Colors.Red, antialiased: true);
         this.DrawString(Font, center, text, (float)_time * 2f, modulate: LineColor);
     }
 
     private void DrawTextOutlineRotation(Vector2 center, string text)
     {
-        this.DrawCircleRegion(center, 1.5f, Colors.Red);
+        this.DrawCircleRegion(center, 1.5f, Colors.Red, antialiased: true);
         this.DrawStringOutline(Font, center, text, (float)_time * 2f, modulate: LineColor);
     }
 
     private void DrawTextRotationCentered(Vector2 center, string text)
     {
-        this.DrawCircleRegion(center, 1.5f, Colors.Red);
+        this.DrawCircleRegion(center, 1.5f, Colors.Red, antialiased: true);
         this.DrawString(Font, center, text, (float)_time * 2f,
             verticalAlignment: VerticalAlignment.Center,
             textBoxHorizontalAlignment: HorizontalAlignment.Center,
@@ -51,7 +51,7 @@ public partial class Strings : ExampleNodeBase
 
     private void DrawTextOutlineRotationCentered(Vector2 center, string text)
     {
-        this.DrawCircleRegion(center, 1.5f, Colors.Red);
+        this.DrawCircleRegion(center, 1.5f, Colors.Red, antialiased: true);
         this.DrawStringOutline(Font, center, text, (float)_time * 2f,
             verticalAlignment: VerticalAlignment.Center,
             textBoxHorizontalAlignment: HorizontalAlignment.Center,
@@ -73,13 +73,13 @@ public partial class Strings : ExampleNodeBase
         var textCenter = v1 + ((v2 - v1) / 2f) + normalVector * hh;
 
         var dcolor = LineColor.Lightened(0.5f);
-        this.DrawLine(v1, v1 + normalVector * hh, dcolor);
-        this.DrawLine(v2, v2 + normalVector * hh, dcolor);
+        this.DrawLine(v1, v1 + normalVector * hh, dcolor, 1, true);
+        this.DrawLine(v2, v2 + normalVector * hh, dcolor, 1, true);
         this.DrawMultiline(
             _multiline.Clear().AppendDoubleArrow(v1 + normalVector * h, v2 + normalVector * h, 11, 0.18f).AsSpan(),
-            dcolor, -1, false);
+            dcolor, 1, true);
 
-        this.DrawCircleOutline(center, r, LineColor);
+        this.DrawCircleOutline(center, r, LineColor, antialiased: true);
 
         var rtext = r < 22
             ? r.ToString("0")

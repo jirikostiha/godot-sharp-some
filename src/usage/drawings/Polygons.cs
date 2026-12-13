@@ -16,13 +16,13 @@ public partial class Polygons : ExampleNodeBase
             var areaColor = AreaColor.Darkened(i * 0.1f);
 
             // I
-            this.DrawRegularConvexPolygonOutline(Middle(1), r, n, angle, LineColor);
+            this.DrawRegularConvexPolygonOutline(Middle(1), r, n, angle, LineColor, antialiased: true);
 
             // II
-            this.DrawRegularConvexPolygonRegion(Middle(2), r, n, angle, areaColor);
+            this.DrawRegularConvexPolygonRegion(Middle(2), r, n, angle, areaColor, antialiased: true);
 
             // III
-            this.DrawRegularConvexPolygon(Middle(3), r, n, angle, LineColor, areaColor);
+            this.DrawRegularConvexPolygon(Middle(3), r, n, angle, LineColor, areaColor, antialiased: true);
         }
     }
 }

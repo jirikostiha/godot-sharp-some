@@ -42,12 +42,12 @@ public partial class Triangles : ExampleNodeBase
     public override void _Draw()
     {
         // I
-        this.DrawTriangleOutline(_p1, _p2, _p3, LineColor);
+        this.DrawTriangleOutline(_p1, _p2, _p3, LineColor, antialiased: true);
 
         // II
-        this.DrawTriangleRegion(_p1 + CellWidthVector, _p2 + CellWidthVector, _p3 + CellWidthVector, _areaColor);
+        this.DrawTriangleRegion(_p1 + CellWidthVector, _p2 + CellWidthVector, _p3 + CellWidthVector, _areaColor, antialiased: true);
 
         // III
-        this.DrawTriangle(_p1 + 2 * CellWidthVector, _p2 + 2 * CellWidthVector, _p3 + 2 * CellWidthVector, LineColor, _areaColor);
+        this.DrawTriangle(_p1 + 2 * CellWidthVector, _p2 + 2 * CellWidthVector, _p3 + 2 * CellWidthVector, LineColor, _areaColor, antialiased: true);
     }
 }

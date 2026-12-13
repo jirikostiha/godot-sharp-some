@@ -27,13 +27,13 @@ public partial class Circles : ExampleNodeBase
             var radius = baseRadius - i * radiusStep;
 
             // I
-            this.DrawCircleOutline(origin, radius, LineColor.Lightened(0.08f * i));
+            this.DrawCircleOutline(origin, radius, LineColor.Lightened(0.08f * i), antialiased: true);
 
             // II
-            this.DrawCircleRegion(origin + offset, radius, AreaColor.Lightened(0.08f * i));
+            this.DrawCircleRegion(origin + offset, radius, AreaColor.Lightened(0.08f * i), antialiased: true);
 
             // III
-            this.DrawCircle(origin + 2 * offset, radius, LineColor.Lightened(0.08f * i), AreaColor.Lightened(0.08f * i));
+            this.DrawCircle(origin + 2 * offset, radius, LineColor.Lightened(0.08f * i), AreaColor.Lightened(0.08f * i), antialiased: true);
         }
     }
 
@@ -49,7 +49,7 @@ public partial class Circles : ExampleNodeBase
             var c = cmin + dist * Vector2.Right;
             var refDist = Abs(relDist - dist);
             var r = Max(3, baseRadius * (1 - refDist / (distance * 0.7f)));
-            this.DrawCircleOutline(c, (float)r, LineColor);
+            this.DrawCircleOutline(c, (float)r, LineColor, antialiased: true);
         }
     }
 }

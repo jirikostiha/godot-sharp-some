@@ -63,7 +63,7 @@ public partial class Vectors : ExampleNodeBase
         // I
         DrawMultiline(
             _multiline.Clear().AppendVectorsAbsolutely(new Vector2(100, 200), _vectors).AsSpan(),
-            LineColor, -1, false);
+            LineColor, 1, true);
 
         // II
         DrawVectorSummation(ChainOrigin(new Vector2(300, 225), CollectionsMarshal.AsSpan(_vectors)));
@@ -76,12 +76,12 @@ public partial class Vectors : ExampleNodeBase
     {
         DrawMultiline(
             _multiline.Clear().AppendVectorsRelatively(origin, _vectors).AsSpan(),
-            LineColor, -1, false);
+            LineColor, 1, true);
 
         var sumVector = Sum(_vectors);
         DrawMultiline(
             _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
-            LineColor2, -1, false);
+            LineColor2, 1, true);
     }
 
     private void DrawVectorSummationOrdered(Vector2 center)
@@ -90,12 +90,12 @@ public partial class Vectors : ExampleNodeBase
         var origin = ChainOrigin(center, ordered);
         DrawMultiline(
             _multiline.Clear().AppendVectorsRelatively(origin, ordered).AsSpan(),
-            LineColor, -1, false);
+            LineColor, 1, true);
 
         var sumVector = Sum(_vectors);
         DrawMultiline(
             _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
-            LineColor2, -1, false);
+            LineColor2, 1, true);
     }
 
     private Vector2[] OrderedVectors()

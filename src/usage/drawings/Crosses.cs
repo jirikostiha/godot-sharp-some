@@ -31,7 +31,8 @@ public partial class Crosses : ExampleNodeBase
     public Crosses()
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
     {
-        _origin1 = MiddleTop(3);
+        // raised, so that the gun, 18 long and turning round its middle, stays inside with its antialiased rim
+        _origin1 = MiddleTop(3) + new Vector2(0, -2);
         _cross1 = _target1 = Middle(3);
         _origin2 = MiddleTop(4);
         _cross2 = _target2 = Middle(4);
@@ -118,7 +119,7 @@ public partial class Crosses : ExampleNodeBase
                 pos,
                 radius: 8 + sizeCoef * 10f)
             .AsSpan(),
-            LineColor, -1, false);
+            LineColor, 1, true);
 
         // II
         DrawMultiline(
@@ -129,7 +130,7 @@ public partial class Crosses : ExampleNodeBase
                 outerRadius: 10 + sizeCoef * 8f,
                 innerRadius: 2 + sizeCoef * 4f)
             .AsSpan(),
-            LineColor, 2, false);
+            LineColor, 2, true);
     }
 
     private void DrawShooting()
@@ -144,8 +145,8 @@ public partial class Crosses : ExampleNodeBase
         //guns
         if (_shots.Count != 0)
         {
-            this.DrawRectangle(_origin1, 18, 8, _origin1.DirectionTo(_cross1).Angle(), LineColor, _color1);
-            this.DrawRectangle(_origin2, 10, 4, _origin2.DirectionTo(_cross2).Angle(), LineColor, _color2);
+            this.DrawRectangle(_origin1, 18, 8, _origin1.DirectionTo(_cross1).Angle(), LineColor, _color1, antialiased: true);
+            this.DrawRectangle(_origin2, 10, 4, _origin2.DirectionTo(_cross2).Angle(), LineColor, _color2, antialiased: true);
         }
 
         //shots
@@ -153,7 +154,7 @@ public partial class Crosses : ExampleNodeBase
             switch (shot.Type)
             {
                 case 1:
-                    this.DrawCircleRegion(shot.Position, 3, _color1);
+                    this.DrawCircleRegion(shot.Position, 3, _color1, antialiased: true);
                     break;
 
                 case 2:
@@ -178,7 +179,7 @@ public partial class Crosses : ExampleNodeBase
             }
         }
 
-        DrawMultiline(_multiline1.AsSpan(), _color1, -1, false);
-        DrawMultiline(_multiline2.AsSpan(), _color2, -1, false);
+        DrawMultiline(_multiline1.AsSpan(), _color1, 1, true);
+        DrawMultiline(_multiline2.AsSpan(), _color2, 1, true);
     }
 }
