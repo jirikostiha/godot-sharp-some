@@ -1,10 +1,10 @@
 # Godot Sharp Some - Drawing 2D
 
-Is set of general extensions for custom drawing API in Godot engine.  
+A set of general extensions for custom drawing API in Godot engine.  
 
-## CanvasItemExtensions
+## CanvasItemExtension
 
-The CanvasItemExtensions type extends CanvasItem type by drawing methods of various objects from various parameters.
+The CanvasItemExtension type extends CanvasItem type by drawing methods of various objects from various parameters.
 Generally there are three types of methods.
 
 **Outline** postfix determines only outline (or perimeter) of the shape is drawn.
@@ -48,7 +48,7 @@ public partial class ExampleC1 : ColorRect
 }
 ```
 
-### Multiline
+## Multiline
 
 The multiline class is responsible for calculating coordinates of the points.  
 

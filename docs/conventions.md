@@ -14,6 +14,7 @@ Every commit to main branch follows [Conventional Commits](https://www.conventio
   * quality - source code of tests and benchmarks
   * usage - source code of examples
 * docs - documentation
+* skills - agent skill for using the library
 * cmd - auxiliary scripts
 * .github - configuration of workflow actions
   * workflows - definition of workflows

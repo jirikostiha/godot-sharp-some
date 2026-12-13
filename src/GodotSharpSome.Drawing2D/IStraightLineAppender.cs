@@ -1,8 +1,10 @@
 ﻿namespace GodotSharpSome.Drawing2D;
 
 /// <summary>Append line segment.</summary>
-public interface IStraightLineAppender //or pen or builder
+public interface IStraightLineAppender
 {
+    /// <summary> Append a straight line from a to b. </summary>
+    /// <returns> Count of the appended segments or patterns, as the line type counts them. </returns>
     int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b);
 
     /// <summary> Append a line through the vertices, the last one joined to the first when closed. </summary>

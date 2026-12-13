@@ -35,7 +35,7 @@ All angles are in radians. Shape calls take an optional `antialiased` last.
 | Ellipse or elliptic arc points into your own buffer | `CanvasItemExtension.EllipseVertices(…, span)`, `EllipticArcVertices(…, start, end, span)` |
 | Regular polygon points | `Multiline.RegularConvexPolygonVertices(center, radius, rotationAngle, span)` |
 | Arrows, vectors, crosses, parallel lines, mixed line types in one draw call | `Multiline`, see below |
-| Mirror or rotate a point | `Vector2DExtension`: `Rotated(center, angle)`, `MirrorX`, `MirrorY`, `MirrorByPoints`, `Normal1`, `Normal2` |
+| Mirror or rotate a point | `Vector2DExtension`: `Rotated(center, angle)`, `MirrorX`, `MirrorY`, `MirrorByPoints` |
 
 Use the built-in Godot call when it already does the job (solid filled circle, axis-aligned
 `DrawRect`, solid `DrawLine`). The library adds patterns, ellipses, rotation and batching.

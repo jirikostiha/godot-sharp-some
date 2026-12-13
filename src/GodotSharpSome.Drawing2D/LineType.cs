@@ -1,5 +1,6 @@
 ﻿namespace GodotSharpSome.Drawing2D;
 
+/// <summary> Predefined line types. </summary>
 public enum LineType
 {
     /// <summary>Solid line type.</summary>

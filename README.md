@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src/GodotSharpSome.Drawing2D/icon.png" alt="Icon" width="50"/>
+  <img src="https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/src/GodotSharpSome.Drawing2D/icon.png" alt="Icon" width="50"/>
 </p>
 
 # Godot Sharp Some
@@ -23,7 +23,7 @@ Full API reference, guides, and performance benchmarks are available on the [Doc
 
 | Godot .NET.Sdk | .Net           | Branch  | Version  | Nuget (GodotSharpSome.) | Support         |
 | :------------: | :------------: | :-----: | :------: | :---------------------- | :-------------- |
-| 4.8            | net10.0        | main    | 0.26.0   | not released yet        | yes             |
+| 4.8            | net10.0        | main    | 1.0.0    | not released yet        | yes             |
 | 4.1            | net8.0         | sdk_4.1 | 0.25.0   | [Drawing2D][d2d-025]    | bug fixing only |
 | 3.3            | netstandard2.0 | sdk_3.3 | 0.19.3.1 | [Drawing2D][d2d-019]    | bug fixing only |
 
@@ -34,13 +34,13 @@ Full API reference, guides, and performance benchmarks are available on the [Doc
 
 Includes CanvasItem extensions for drawing various plane shapes and Multiline class extending possibilities of drawing API.
 Shapes can be antialiased and the point collections can be handled as spans, without copies and allocations.  
-List of [features](./docs/features.md).
+List of [features](https://github.com/jirikostiha/godot-sharp-some/blob/main/docs/features.md).
 
-![pic](./docs/images/dots_and_lines_animation.gif)
-![pic](./docs/images/primitives_animation.gif)
+![pic](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/dots_and_lines_animation.gif)
+![pic](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/primitives_animation.gif)
 
-Would you like to know [more about Drawing2D](./src/GodotSharpSome.Drawing2D/readme.md)
-and [see usage examples](./src/usage/)?
+Would you like to know [more about Drawing2D](https://github.com/jirikostiha/godot-sharp-some/blob/main/src/GodotSharpSome.Drawing2D/readme.md)
+and [see usage examples](https://github.com/jirikostiha/godot-sharp-some/tree/main/src/usage)?
 
 ## Setup
 
@@ -65,7 +65,7 @@ Godot project's `.csproj` file should look like this:
 
 ## AI agents
 
-The [agent skill](skills/godot-sharp-some/SKILL.md) teaches an AI coding agent to use the library well.
+The [agent skill](https://github.com/jirikostiha/godot-sharp-some/blob/main/skills/godot-sharp-some/SKILL.md) teaches an AI coding agent to use the library well.
 Copy it into the skills folder of the project, or let the agent read it from the link.
 
 ## Contributing
@@ -76,8 +76,8 @@ For new idea create an [issue](https://github.com/jirikostiha/godot-sharp-some/i
 For bug report create an [issue](https://github.com/jirikostiha/godot-sharp-some/issues/new/choose).  
 For contribution create a [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).  
 
-[Conventions](./docs/conventions.md)  
+[Conventions](https://github.com/jirikostiha/godot-sharp-some/blob/main/docs/conventions.md)  
 
 ## License
 
-Project is under [MIT](./LICENSE) license.
+Project is under [MIT](https://github.com/jirikostiha/godot-sharp-some/blob/main/LICENSE) license.

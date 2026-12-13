@@ -314,7 +314,7 @@ public class Multiline
         return this;
     }
 
-    /// <summary> Append a continuation line parallel to line from given points. </summary>
+    /// <summary> Append parallel lines of the reference line given by two points, the first on it, each next one by the distance further. </summary>
     public Multiline AppendParallelLines(Vector2 refStart, Vector2 refEnd, float distance, int count)
     {
         var dir = refStart.DirectionTo(refEnd);
@@ -833,7 +833,6 @@ public class Multiline
     }
 
     /// <summary>Remove last line (two points) from collection of points.</summary>
-    /// <returns></returns>
     public Multiline RemoveLast()
     {
         _lastLine = null;

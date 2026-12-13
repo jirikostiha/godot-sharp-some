@@ -441,21 +441,21 @@ public static class CanvasItemExtension
         return canvas;
     }
 
-    /// <summary>Draw text with rotation angle vertical and horizontal alignment of text.</summary>
+    /// <summary>Draw text rotated by the angle, with vertical and horizontal alignment of its box.</summary>
     /// <param name="canvas"> Target of the drawing. </param>
     /// <param name="font"> Text font. </param>
-    /// <param name="position"> position of text. </param>
+    /// <param name="position"> Position of the text box. </param>
     /// <param name="text"> Text to draw. </param>
     /// <param name="angle"> Text rotation. </param>
     /// <param name="textBoxHorizontalAlignment"> Horizontal alignment of the text. It is different from original implementation.
     /// This alignment is alignment of text box and text box is always fit to width of text, means width in native method is set to -1. </param>
     /// <param name="verticalAlignment"> Vertical alignment of the text. Note: VerticalAlignment.Fill has no effect. </param>
     /// <param name="fontSize"> Text font size. </param>
-    /// <param name="modulate"></param>
-    /// <param name="justificationFlags"></param>
-    /// <param name="direction"></param>
-    /// <param name="orientation"></param>
-    /// <returns></returns>
+    /// <param name="modulate"> Color of the text; white when not given. </param>
+    /// <param name="justificationFlags"> Justification of the text. </param>
+    /// <param name="direction"> Direction of the text. </param>
+    /// <param name="orientation"> Orientation of the text. </param>
+    /// <returns> The canvas item, to chain drawing calls. </returns>
     public static CanvasItem DrawString(this CanvasItem canvas, Font font, Vector2 position, string text, float angle,
         HorizontalAlignment textBoxHorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment verticalAlignment = VerticalAlignment.Bottom,
         int fontSize = 16, Color? modulate = null,
@@ -481,22 +481,22 @@ public static class CanvasItemExtension
         return canvas;
     }
 
-    /// <summary>Draw text with rotation angle vertical and horizontal alignment of text.</summary>
+    /// <summary>Draw text rotated by the angle, with vertical and horizontal alignment of its box.</summary>
     /// <param name="canvas"> Target of the drawing. </param>
     /// <param name="font"> Text font. </param>
-    /// <param name="position"> position of text. </param>
+    /// <param name="position"> Position of the text box. </param>
     /// <param name="text"> Text to draw. </param>
     /// <param name="angle"> Text rotation. </param>
     /// <param name="textBoxHorizontalAlignment"> Horizontal alignment of the text. It is different from original implementation.
     /// This alignment is alignment of text box and text box is always fit to width of text, means width in native method is set to -1. </param>
     /// <param name="verticalAlignment"> Vertical alignment of the text. Note: VerticalAlignment.Fill has no effect. </param>
     /// <param name="fontSize"> Text font size. </param>
-    /// <param name="size"></param>
-    /// <param name="modulate"></param>
-    /// <param name="justificationFlags"></param>
-    /// <param name="direction"></param>
-    /// <param name="orientation"></param>
-    /// <returns></returns>
+    /// <param name="size"> Width of the outline. </param>
+    /// <param name="modulate"> Color of the text; white when not given. </param>
+    /// <param name="justificationFlags"> Justification of the text. </param>
+    /// <param name="direction"> Direction of the text. </param>
+    /// <param name="orientation"> Orientation of the text. </param>
+    /// <returns> The canvas item, to chain drawing calls. </returns>
     public static CanvasItem DrawStringOutline(this CanvasItem canvas, Font font, Vector2 position, string text, float angle,
         HorizontalAlignment textBoxHorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment verticalAlignment = VerticalAlignment.Bottom,
         int fontSize = 16, int size = 1, Color? modulate = null,
