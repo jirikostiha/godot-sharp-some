@@ -27,14 +27,10 @@ Dots, parallel lines, vectors and rotation angles are taken as arrays or spans, 
 
 ## Visual Previews
 
-### Primitives & Shapes
+### Shapes & Connections
 
-![Primitives](images/primitives_animation.gif)
+![Shapes and connections](images/primitives_animation.gif)
 
-### Dots & Lines
+### Dots, Mirroring, Strings & Vectors
 
-![Dots and Lines](images/dots_and_lines_animation.gif)
-
-### Vectors & Connections
-
-![Vectors](images/vectors_animation.gif)
+![Dots, mirroring, strings and vectors](images/dots_and_lines_animation.gif)

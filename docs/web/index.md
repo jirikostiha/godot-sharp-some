@@ -47,4 +47,5 @@ Your project's `.csproj` should target `net10.0` with `Godot.NET.Sdk`:
 
 ## Visual Overview
 
-![Dots and Lines](../images/dots_and_lines_animation.gif)
+![Shapes and connections](../images/primitives_animation.gif)
+![Dots, mirroring, strings and vectors](../images/dots_and_lines_animation.gif)

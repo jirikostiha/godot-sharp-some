@@ -36,8 +36,8 @@ Includes CanvasItem extensions for drawing various plane shapes and Multiline cl
 Shapes can be antialiased and the point collections can be handled as spans, without copies and allocations.  
 List of [features](https://github.com/jirikostiha/godot-sharp-some/blob/main/docs/features.md).
 
-![pic](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/dots_and_lines_animation.gif)
-![pic](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/primitives_animation.gif)
+![Shapes and connections](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/primitives_animation.gif)
+![Dots, mirroring, strings and vectors](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/dots_and_lines_animation.gif)
 
 Would you like to know [more about Drawing2D](https://github.com/jirikostiha/godot-sharp-some/blob/main/src/GodotSharpSome.Drawing2D/readme.md)
 and [see usage examples](https://github.com/jirikostiha/godot-sharp-some/tree/main/src/usage)?

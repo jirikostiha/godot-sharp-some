@@ -14,22 +14,6 @@
     {
       "enabled": true,
       "operation": "update",
-      "preview_id": "2035",
-      "type": "image",
-      "link": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/dots_and_lines_animation.gif",
-      "thumbnail": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/dots_and_lines_animation.gif"
-    },
-    {
-      "enabled": true,
-      "operation": "update",
-      "preview_id": "2036",
-      "type": "image",
-      "link": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/connections_animation.gif",
-      "thumbnail": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/connections_animation.gif"
-    },
-    {
-      "enabled": true,
-      "operation": "update",
       "preview_id": "2037",
       "type": "image",
       "link": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/primitives_animation.gif",
@@ -38,10 +22,10 @@
     {
       "enabled": true,
       "operation": "update",
-      "preview_id": "2038",
+      "preview_id": "2035",
       "type": "image",
-      "link": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/candlesticks_animation.gif",
-      "thumbnail": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/candlesticks_animation.gif"
+      "link": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/dots_and_lines_animation.gif",
+      "thumbnail": "https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/{{env.DOWNLOAD_COMMIT}}/docs/images/dots_and_lines_animation.gif"
     }
   ]
 }
