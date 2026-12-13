@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797170874692,
+  "lastUpdate": 1797204236545,
   "repoUrl": "https://github.com/jirikostiha/godot-sharp-some",
   "entries": {
     "Benchmark.Net": [
@@ -258,6 +258,60 @@ window.BENCHMARK_DATA = {
             "value": 37.764831968716216,
             "unit": "ns",
             "range": "± 0.05471876107248399"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "df1ab8564f142a5c3ad049599044db1fba6fc4b6",
+          "message": "docs: wordlist - current API names\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\n(cherry picked from commit b839acabd3c52bd8e95079d4cbcdde50fe29fdbc)",
+          "timestamp": "2026-12-14T00:12:17+01:00",
+          "tree_id": "910d60c062829ab0e83121a54bdaa85703370642",
+          "url": "https://github.com/jirikostiha/godot-sharp-some/commit/df1ab8564f142a5c3ad049599044db1fba6fc4b6"
+        },
+        "date": 1797204236318,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.MultilineBenchmarks.CreateDefault",
+            "value": 12.412239841620128,
+            "unit": "ns",
+            "range": "± 0.22495539522559121"
+          },
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.MultilineBenchmarks.CreateDefaultWithList",
+            "value": 8.546966520945231,
+            "unit": "ns",
+            "range": "± 0.06045867948202077"
+          },
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.MultilineBenchmarks.CreateDefaultWithListAndPalette",
+            "value": 10.539806046088536,
+            "unit": "ns",
+            "range": "± 0.04874183196390938"
+          },
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.MultilineBenchmarks.CreateDefaultFourLineTypes",
+            "value": 25.347915075719357,
+            "unit": "ns",
+            "range": "± 0.5353963959454582"
+          },
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.MultilineBenchmarks.CreateCustomFourLineTypes",
+            "value": 78.61196428078871,
+            "unit": "ns",
+            "range": "± 0.607605898194477"
           }
         ]
       }
