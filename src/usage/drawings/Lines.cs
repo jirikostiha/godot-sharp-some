@@ -1,6 +1,6 @@
 ﻿using Godot;
 using System.Collections.Generic;
-using System.Linq;
+using System.Runtime.InteropServices;
 using static Godot.Mathf;
 
 namespace GodotSharpSome.Drawing2D.Examples;
@@ -58,31 +58,31 @@ public partial class Lines : ExampleNodeBase
         this.DrawPolyline(_curvePoints, LineColor, 1, DashDottedLine.Default);
     }
 
+    // reused for the points of each line, so that drawing allocates nothing
+    private readonly List<Vector2> _linePoints = new(64);
+
     private void DrawLineTypes(Vector2 origin, float ystep, float minLength, float maxLength)
     {
-        DrawMultiline(
-            DottedLine.AppendLine(
-                new List<Vector2>(30),
-                origin,
-                origin + (minLength + _value * (maxLength - minLength)) * Vector2.Right)
-            .ToArray(),
-            LineColor);
+        _linePoints.Clear();
+        DottedLine.AppendLine(
+            _linePoints,
+            origin,
+            origin + (minLength + _value * (maxLength - minLength)) * Vector2.Right);
+        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, -1);
 
-        DrawMultiline(
-            DashedLine.AppendLine(
-                new List<Vector2>(),
-                origin + ystep * Vector2.Down,
-                origin + ystep * Vector2.Down + (minLength + _value * (maxLength - minLength)) * Vector2.Right)
-            .ToArray(),
-            LineColor);
+        _linePoints.Clear();
+        DashedLine.AppendLine(
+            _linePoints,
+            origin + ystep * Vector2.Down,
+            origin + ystep * Vector2.Down + (minLength + _value * (maxLength - minLength)) * Vector2.Right);
+        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, -1);
 
-        DrawMultiline(
-            DashDottedLine.AppendLine(
-                new List<Vector2>(30),
-                origin + 2 * ystep * Vector2.Down,
-                origin + 2 * ystep * Vector2.Down + (minLength + _value * (maxLength - minLength)) * Vector2.Right)
-            .ToArray(),
-            LineColor);
+        _linePoints.Clear();
+        DashDottedLine.AppendLine(
+            _linePoints,
+            origin + 2 * ystep * Vector2.Down,
+            origin + 2 * ystep * Vector2.Down + (minLength + _value * (maxLength - minLength)) * Vector2.Right);
+        DrawMultiline(CollectionsMarshal.AsSpan(_linePoints), LineColor, -1);
     }
 
     private Multiline _ml = new(

@@ -1,6 +1,6 @@
 ﻿using Godot;
+using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace GodotSharpSome.Drawing2D.Examples;
 
@@ -12,6 +12,9 @@ public partial class Vectors : ExampleNodeBase
 
     private readonly List<Vector2> _vectors;
     private readonly List<Vector2> _targetVectors;
+
+    // buffer of the vectors ordered by angle, so that drawing allocates nothing
+    private readonly Vector2[] _orderedVectors;
 
     public Vectors()
     {
@@ -26,6 +29,7 @@ public partial class Vectors : ExampleNodeBase
             new Vector2(-20, -50),
         };
 
+        _orderedVectors = new Vector2[_vectors.Count];
         _targetVectors = new List<Vector2>(_vectors.Count / 2);
         for (int i = 0; i < _vectors.Count / 2; i++)
             _targetVectors.Add(_vectors[i]);
@@ -73,7 +77,7 @@ public partial class Vectors : ExampleNodeBase
             _multiline.Clear().AppendVectorsRelatively(origin, _vectors).AsSpan(),
             LineColor, -1, false);
 
-        var sumVector = _vectors.Aggregate((a, b) => a + b);
+        var sumVector = Sum(_vectors);
         DrawMultiline(
             _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
             LineColor2, -1, false);
@@ -82,12 +86,29 @@ public partial class Vectors : ExampleNodeBase
     private void DrawVectorSummationOrdered(Vector2 origin)
     {
         DrawMultiline(
-            _multiline.Clear().AppendVectorsRelatively(origin, _vectors.OrderBy(x => x.Angle()).ToArray()).AsSpan(),
+            _multiline.Clear().AppendVectorsRelatively(origin, OrderedVectors()).AsSpan(),
             LineColor, -1, false);
 
-        var sumVector = _vectors.Aggregate((a, b) => a + b);
+        var sumVector = Sum(_vectors);
         DrawMultiline(
             _multiline.Clear().AppendArrow(origin, origin + sumVector).AsSpan(),
             LineColor2, -1, false);
+    }
+
+    private Vector2[] OrderedVectors()
+    {
+        _vectors.CopyTo(_orderedVectors);
+        Array.Sort(_orderedVectors, static (a, b) => a.Angle().CompareTo(b.Angle()));
+
+        return _orderedVectors;
+    }
+
+    private static Vector2 Sum(List<Vector2> vectors)
+    {
+        var sum = Vector2.Zero;
+        foreach (var vector in vectors)
+            sum += vector;
+
+        return sum;
     }
 }

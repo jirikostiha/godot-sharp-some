@@ -1,4 +1,5 @@
 ﻿using Godot;
+using System;
 using System.Linq;
 using static Godot.Mathf;
 
@@ -15,9 +16,15 @@ public partial class Dots : ExampleNodeBase
     private int[] _powerSamplePointsX = Enumerable.Range(-25, 51).ToArray();
     private int _powerPointCount;
 
+    // buffers filled on each draw, so that drawing allocates nothing
+    private readonly Vector2[] _powerPoints;
+    private readonly Vector2[] _sinPoints;
+
     public Dots()
     {
         _powerPointCount = _powerSamplePointsX.Length;
+        _powerPoints = new Vector2[_powerSamplePointsX.Length];
+        _sinPoints = new Vector2[_sinSamplePointsX.Length];
     }
 
     protected override void NextState(double delta)
@@ -40,14 +47,17 @@ public partial class Dots : ExampleNodeBase
 
     private void DrawPower(Vector2 origin)
     {
-        var functionPoints = _powerSamplePointsX.Take(_powerPointCount).Select(x => origin +
-            new Vector2(x, (x / 10f) * (x / 10f) * 10));
+        for (int i = 0; i < _powerPointCount; i++)
+        {
+            var x = _powerSamplePointsX[i];
+            _powerPoints[i] = origin + new Vector2(x, (x / 10f) * (x / 10f) * 10);
+        }
 
         var points = _multiline
             .Clear()
             .AppendLine(origin + new Vector2(0, -4), origin + new Vector2(0, 70))
             .AppendLine(origin + new Vector2(-30, 0), origin + new Vector2(30, 0))
-            .AppendDots(functionPoints)
+            .AppendDots(_powerPoints.AsSpan(0, _powerPointCount))
             .AsSpan();
 
         DrawMultiline(points, LineColor, -1, false);
@@ -55,7 +65,12 @@ public partial class Dots : ExampleNodeBase
 
     private void DrawSin(Vector2 start)
     {
-        var points = _sinSamplePointsX.Select(x => start + new Vector2(x, 40 * Sin(_time + 0.1f * x)));
-        this.DrawDots(points.ToArray(), LineColor);
+        for (int i = 0; i < _sinSamplePointsX.Length; i++)
+        {
+            var x = _sinSamplePointsX[i];
+            _sinPoints[i] = start + new Vector2(x, 40 * Sin(_time + 0.1f * x));
+        }
+
+        this.DrawDots(_sinPoints, LineColor);
     }
 }
