@@ -519,7 +519,7 @@ public class Multiline
 
         var offset = zero;
         foreach (var vector in vectors)
-            AppendArrow(offset, offset += vector, VectorHeadRadius(vector, headRadius), arrowAngle);
+            offset = AppendVector(offset, vector, arrowAngle, headRadius);
 
         return this;
     }
@@ -546,7 +546,7 @@ public class Multiline
     {
         var offset = zero;
         foreach (var vector in vectors)
-            AppendArrow(offset, offset += vector, VectorHeadRadius(vector, headRadius), arrowAngle);
+            offset = AppendVector(offset, vector, arrowAngle, headRadius);
 
         return this;
     }
@@ -570,7 +570,7 @@ public class Multiline
         }
 
         foreach (var vector in vectors)
-            AppendArrow(zero, zero + vector, VectorHeadRadius(vector, headRadius), arrowAngle);
+            _ = AppendVector(zero, vector, arrowAngle, headRadius);
 
         return this;
     }
@@ -596,14 +596,20 @@ public class Multiline
     private Multiline AppendVectorsAbsolutelyCore(Vector2 zero, ReadOnlySpan<Vector2> vectors, float arrowAngle, float? headRadius)
     {
         foreach (var vector in vectors)
-            AppendArrow(zero, zero + vector, VectorHeadRadius(vector, headRadius), arrowAngle);
+            _ = AppendVector(zero, vector, arrowAngle, headRadius);
 
         return this;
     }
 
-    /// <summary> Length of the head of a vector arrow: the one given, or a quarter of the vector, from 14 to 20. </summary>
-    private static float VectorHeadRadius(Vector2 vector, float? headRadius) =>
-        headRadius ?? Clamp(vector.Length() / 4f, 14, 20);
+    /// <summary> Append the vector as an arrow from the start, its head as given or a quarter of the vector, from 14 to 20 long. </summary>
+    /// <returns> End of the vector. </returns>
+    private Vector2 AppendVector(Vector2 start, Vector2 vector, float arrowAngle, float? headRadius)
+    {
+        var end = start + vector;
+        AppendArrow(start, end, headRadius ?? Clamp(vector.Length() / 4f, 14, 20), arrowAngle);
+
+        return end;
+    }
 
     /// <summary>Append rectangle by center, half sizes and orientation.</summary>
     /// <param name="center"> Rectangle center. </param>
