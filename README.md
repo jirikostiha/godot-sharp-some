@@ -1,8 +1,4 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/src/GodotSharpSome.Drawing2D/icon.png" alt="Icon" width="50"/>
-</p>
-
-# Godot Sharp Some
+# ![Icon](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/src/GodotSharpSome.Drawing2D/icon-48.png) Godot Sharp Some
 
 [![NuGet Downloads](https://img.shields.io/nuget/dt/GodotSharpSome.Drawing2D.svg)](https://www.nuget.org/packages/GodotSharpSome.Drawing2D/)
 ![GitHub repo size](https://img.shields.io/github/repo-size/jirikostiha/godot-sharp-some)
