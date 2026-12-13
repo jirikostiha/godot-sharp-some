@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1796849771955,
+  "lastUpdate": 1797170874692,
   "repoUrl": "https://github.com/jirikostiha/godot-sharp-some",
   "entries": {
     "Benchmark.Net": [
@@ -210,6 +210,54 @@ window.BENCHMARK_DATA = {
             "value": 37.46276292204857,
             "unit": "ns",
             "range": "± 0.01606333641857742"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "committer": {
+            "email": "ijkdata@gmail.com",
+            "name": "Jiri Kostiha",
+            "username": "jirikostiha"
+          },
+          "distinct": true,
+          "id": "f132c5205f4ab9a9de9011a330d6b47800b4983f",
+          "message": "ci: asset template - images from download commit\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-13T12:36:25+01:00",
+          "tree_id": "3f437422636010a81d93df2849fb0beb705ae421",
+          "url": "https://github.com/jirikostiha/godot-sharp-some/commit/f132c5205f4ab9a9de9011a330d6b47800b4983f"
+        },
+        "date": 1797170874235,
+        "tool": "benchmarkdotnet",
+        "benches": [
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.DashedLineBenchmark.CreateDefault",
+            "value": 5.517823235193888,
+            "unit": "ns",
+            "range": "± 0.1136047678872562"
+          },
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.DashedLineBenchmark.CreateCustom",
+            "value": 6.31964967825583,
+            "unit": "ns",
+            "range": "± 0.1318544951396627"
+          },
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.DashedLineBenchmark.CreateDefaultWithListAndPalette",
+            "value": 37.3966333647569,
+            "unit": "ns",
+            "range": "± 0.06635841981103466"
+          },
+          {
+            "name": "GodotSharpSome.Drawing2D.Benchmarks.DashedLineBenchmark.CreateDefaultFourLineTypes",
+            "value": 37.764831968716216,
+            "unit": "ns",
+            "range": "± 0.05471876107248399"
           }
         ]
       }
