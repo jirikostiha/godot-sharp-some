@@ -19,27 +19,16 @@ A set of extensions for the custom drawing API in [Godot engine](https://github.
 
 Full API reference, guides, and performance benchmarks are available on the [Documentation Website](https://jirikostiha.github.io/godot-sharp-some/).
 
-## AI agents
-
-The [agent skill](skills/godot-sharp-some/SKILL.md) teaches an AI coding agent to use the library well.
-Copy it into the skills folder of the project (here for Claude Code), or let the agent read it from the link.
-
-```sh
-curl -o .claude/skills/godot-sharp-some/SKILL.md --create-dirs https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/skills/godot-sharp-some/SKILL.md
-```
-
-The NuGet package carries the skill too; `dotnet-package-skills install` copies it into `.agents/skills`.
-
 ## Versions
 
-| Godot .NET.Sdk | .Net           | Branch  | Version | Nuget (GodotSharpSome.) | Support         |
-| :------------: | :------------: | :-----: | :-----: | :---------------------- | :-------------- |
-| 4.7            | net8.0         | main    | 0.25.0  | not released yet        | yes             |
-| 4.1            | net8.0         | sdk_4.1 | 0.23.0  | [Drawing2D][d2d-023]    | bug fixing only |
-| 3.3            | netstandard2.0 | sdk_3.3 | 0.19.1  | [Drawing2D][d2d-019]    | bug fixing only |
+| Godot .NET.Sdk | .Net           | Branch  | Version  | Nuget (GodotSharpSome.) | Support         |
+| :------------: | :------------: | :-----: | :------: | :---------------------- | :-------------- |
+| 4.7            | net8.0         | main    | 0.26.0   | not released yet        | yes             |
+| 4.1            | net8.0         | sdk_4.1 | 0.25.0   | [Drawing2D][d2d-025]    | bug fixing only |
+| 3.3            | netstandard2.0 | sdk_3.3 | 0.19.3.1 | [Drawing2D][d2d-019]    | bug fixing only |
 
-[d2d-023]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.23.0
-[d2d-019]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.19.1
+[d2d-025]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.25.0
+[d2d-019]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.19.3.1
 
 ## Features
 
@@ -73,6 +62,11 @@ Godot project's `.csproj` file should look like this:
 ```
 
 'X.X.X' is required version.
+
+## AI agents
+
+The [agent skill](skills/godot-sharp-some/SKILL.md) teaches an AI coding agent to use the library well.
+Copy it into the skills folder of the project, or let the agent read it from the link.
 
 ## Contributing
 
