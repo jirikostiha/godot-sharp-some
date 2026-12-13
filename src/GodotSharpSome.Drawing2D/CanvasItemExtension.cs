@@ -456,6 +456,7 @@ public static class CanvasItemExtension
     /// <param name="direction"> Direction of the text. </param>
     /// <param name="orientation"> Orientation of the text. </param>
     /// <returns> The canvas item, to chain drawing calls. </returns>
+    /// <remarks> A rotated text resets the draw transform of the canvas item to identity. </remarks>
     public static CanvasItem DrawString(this CanvasItem canvas, Font font, Vector2 position, string text, float angle,
         HorizontalAlignment textBoxHorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment verticalAlignment = VerticalAlignment.Bottom,
         int fontSize = 16, Color? modulate = null,
@@ -497,6 +498,7 @@ public static class CanvasItemExtension
     /// <param name="direction"> Direction of the text. </param>
     /// <param name="orientation"> Orientation of the text. </param>
     /// <returns> The canvas item, to chain drawing calls. </returns>
+    /// <remarks> A rotated text resets the draw transform of the canvas item to identity. </remarks>
     public static CanvasItem DrawStringOutline(this CanvasItem canvas, Font font, Vector2 position, string text, float angle,
         HorizontalAlignment textBoxHorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment verticalAlignment = VerticalAlignment.Bottom,
         int fontSize = 16, int size = 1, Color? modulate = null,
