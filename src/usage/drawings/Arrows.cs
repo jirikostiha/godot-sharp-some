@@ -8,7 +8,8 @@ public partial class Arrows : ExampleNodeBase
     private double _time;
     private int _iteration;
     private float _headRadius = 15;
-    private float _arrowAngle = Pi * 0.1f;
+    // a head three times as long as wide, the drafting convention
+    private float _arrowAngle = Atan(1f / 6f);
 
     /// <summary> One multiline reused for every drawing, so that a frame allocates no multiline and no point array. </summary>
     private readonly Multiline _multiline = new(16);
