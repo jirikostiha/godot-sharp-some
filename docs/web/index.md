@@ -20,12 +20,12 @@ Add the NuGet package to your Godot C# project:
 dotnet add package GodotSharpSome.Drawing2D
 ```
 
-Your project's `.csproj` should target `net8.0` with `Godot.NET.Sdk`:
+Your project's `.csproj` should target `net10.0` with `Godot.NET.Sdk`:
 
 ```xml
-<Project Sdk="Godot.NET.Sdk/4.7.2">
+<Project Sdk="Godot.NET.Sdk/4.8.0">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
   </PropertyGroup>
   <ItemGroup>

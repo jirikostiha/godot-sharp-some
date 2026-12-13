@@ -2,7 +2,7 @@
   "title": "Godot Sharp Some - Drawing 2D",
   "description": "Is set of extensions for custom drawing API in Godot engine. It simplifies script drawing.",
   "category_id": "6",
-  "godot_version": "4.7",
+  "godot_version": "4.8",
   "version_string": "{{env.VERSION}}",
   "cost": "MIT",
   "download_provider": "GitHub",
