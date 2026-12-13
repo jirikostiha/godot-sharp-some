@@ -1,8 +1,8 @@
-# Godot Sharp Some
-
-<div align="center">
+<p align="center">
   <img src="src/GodotSharpSome.Drawing2D/icon.png" alt="Icon" width="50"/>
-</div>
+</p>
+
+# Godot Sharp Some
 
 [![NuGet Downloads](https://img.shields.io/nuget/dt/GodotSharpSome.Drawing2D.svg)](https://www.nuget.org/packages/GodotSharpSome.Drawing2D/)
 ![GitHub repo size](https://img.shields.io/github/repo-size/jirikostiha/godot-sharp-some)
