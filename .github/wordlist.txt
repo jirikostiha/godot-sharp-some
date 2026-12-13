@@ -10,13 +10,12 @@ NuGet
 nuget
 postfix
 CanvasItem
-CanvasItemExtensions
+CanvasItemExtension
 Multiline
 DrawMultiline
 antialiased
 antialiasing
 CanvasItem
-CanvasItemExtensions
 GodotSharpSome
 Sdk
 netstandard
@@ -26,3 +25,5 @@ TestResults
 artf
 LINQ
 Claude
+Polyline
+RegularConvexPolygon
