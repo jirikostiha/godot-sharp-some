@@ -8,14 +8,14 @@ Builds the examples and starts them in Godot.
 Godot .NET is taken from the GODOT variable, from PATH, or from the default install folder; without
 GODOT the newest version found wins. The examples need the Godot version their project targets.
 
-run.cmd in the repository root calls this script.
+run-example.cmd in the repository root calls this script.
 
 .EXAMPLE
-.\Run.ps1
+.\Run-Example.ps1
 Builds the examples and starts them.
 #>
 <#---
-name: Run
+name: Run-Example
 kind: cmd
 description: Builds the examples and starts them in Godot.
 version: 1.0.0

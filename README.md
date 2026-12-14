@@ -14,6 +14,7 @@ A set of extensions for the custom drawing API in [Godot engine](https://github.
 ## Documentation
 
 Full API reference, guides, and performance benchmarks are available on the [Documentation Website](https://jirikostiha.github.io/godot-sharp-some/).
+Run `run-example.cmd` to build and start the examples in Godot.
 
 ## Versions
 
