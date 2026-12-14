@@ -27,3 +27,5 @@ LINQ
 Claude
 Polyline
 RegularConvexPolygon
+GSSR
+prerelease
