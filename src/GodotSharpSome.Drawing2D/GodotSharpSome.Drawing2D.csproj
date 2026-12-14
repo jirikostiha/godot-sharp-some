@@ -41,14 +41,16 @@
     </None>
   </ItemGroup>
 
-  <!-- The package readme is the repository README with its images pinned to the packed commit, so that
-       a published version keeps showing the images it was released with, whatever main shows later. -->
+  <!-- The package readme is the repository README with its links into the repository pinned to the packed
+       commit, so that a published version keeps showing what it was released with, whatever main shows later. -->
   <Target Name="PackReadmePinnedToCommit" BeforeTargets="_GetPackageFiles" DependsOnTargets="InitializeSourceControlInformation">
-    <Error Condition="'$(SourceRevisionId)' == ''" Text="The commit of the packed sources is unknown; the readme images cannot be pinned to it." />
+    <Error Condition="'$(SourceRevisionId)' == ''" Text="The commit of the packed sources is unknown; the readme links cannot be pinned to it." />
     <PropertyGroup>
       <_PinnedReadme>$(IntermediateOutputPath)readme.md</_PinnedReadme>
       <_ReadmeText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\README.md'))</_ReadmeText>
-      <_ReadmeText>$(_ReadmeText.Replace('raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/', 'raw.githubusercontent.com/jirikostiha/godot-sharp-some/$(SourceRevisionId)/'))</_ReadmeText>
+      <_RepositoryPath>$(RepositoryUrl.Replace('https://github.com/', ''))</_RepositoryPath>
+      <_ReadmeText>$(_ReadmeText.Replace('https://raw.githubusercontent.com/$(_RepositoryPath)/main/', 'https://raw.githubusercontent.com/$(_RepositoryPath)/$(SourceRevisionId)/'))</_ReadmeText>
+      <_ReadmeText>$(_ReadmeText.Replace('$(RepositoryUrl)/blob/main/', '$(RepositoryUrl)/blob/$(SourceRevisionId)/'))</_ReadmeText>
     </PropertyGroup>
     <WriteLinesToFile File="$(_PinnedReadme)" Lines="$([MSBuild]::Escape($(_ReadmeText)))" Overwrite="true" WriteOnlyWhenDifferent="true" />
     <ItemGroup>
