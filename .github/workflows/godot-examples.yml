@@ -1,0 +1,59 @@
+name: Godot Examples
+
+# Builds the examples and imports them with headless Godot .NET, so that a change that breaks the
+# Godot project, not only its C# build, is found.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "!src/**.sln"
+      - ".github/workflows/godot-examples.yml"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  PROJECT_PATH: src/usage
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: jirikostiha/ci/.github/actions/setup-dotnet@v1
+        with:
+          dotnet-version: "10.0.x"
+
+      # The Godot.NET.Sdk version in the examples project is the one definition of the engine version.
+      - name: Install Godot .NET
+        run: |
+          version=$(sed -n 's|.*Godot\.NET\.Sdk/\([0-9.]*\)".*|\1|p' "$PROJECT_PATH/GodotSharpSome.Examples.csproj")
+          # Godot names a release without its zero patch part: Sdk 4.8.0 is 4.8-stable
+          version=${version%.0}
+          name="Godot_v${version}-stable_mono_linux"
+          curl -fsSL -o "$RUNNER_TEMP/godot.zip" "https://github.com/godotengine/godot-builds/releases/download/${version}-stable/${name}_x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          echo "GODOT=$RUNNER_TEMP/${name}_x86_64/${name}.x86_64" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: dotnet build "$PROJECT_PATH/GodotSharpSome.Examples.csproj" -clp:ErrorsOnly
+
+      - name: Import
+        # Godot ends the import with exit code 0 even when a script or resource fails to load,
+        # so the log decides
+        run: |
+          # the log is colored, so the escape codes go before the search
+          if "$GODOT" --headless --path "$PROJECT_PATH" --import 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tee /dev/stderr | grep -E "^(SCRIPT )?ERROR" > /dev/null; then
+            echo "::error::Godot reported errors while importing the examples."
+            exit 1
+          fi

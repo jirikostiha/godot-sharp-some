@@ -12,6 +12,7 @@
     <File Path="../.github/workflows/clean-history.yml" />
     <File Path="../.github/workflows/code-analysis.yml" />
     <File Path="../.github/workflows/github-release.yml" />
+    <File Path="../.github/workflows/godot-examples.yml" />
     <File Path="../.github/workflows/lint-code.yml" />
     <File Path="../.github/workflows/lint-commit.yml" />
     <File Path="../.github/workflows/lint-config.yml" />
