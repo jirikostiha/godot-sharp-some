@@ -6,12 +6,10 @@ on:
     branches: [main]
     paths:
       - "src/GodotSharpSome.Drawing2D/**"
-      - "!src/**.sln"
   pull_request:
     branches: [main]
     paths:
       - "src/GodotSharpSome.Drawing2D/**"
-      - "!src/**.sln"
   schedule:
     - cron: "40 14 * * 6"
 

@@ -27,7 +27,7 @@ jobs:
       contents: read
       checks: write
     with:
-      solution: "./src/godot sharp some.sln"
+      solution: "./src/godot sharp some.slnx"
       configuration: Release
       ref: ${{ inputs.tag || github.ref }}
       artifacts: true
