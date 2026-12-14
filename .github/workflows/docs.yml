@@ -15,11 +15,6 @@ on:
         description: "Tag to deploy"
         required: true
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 jobs:
   docs:
     # one Pages deployment at a time; a queued one waits rather than cancelling the running one
