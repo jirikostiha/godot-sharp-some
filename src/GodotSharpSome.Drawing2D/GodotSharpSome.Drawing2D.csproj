@@ -30,11 +30,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\..\README.md">
-      <Link>readme.md</Link>
-      <Pack>true</Pack>
-      <PackagePath>readme.md</PackagePath>
-    </None>
     <None Include="icon.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
@@ -45,5 +40,20 @@
       <PackagePath>skills\godot-sharp-some\</PackagePath>
     </None>
   </ItemGroup>
+
+  <!-- The package readme is the repository README with its images pinned to the packed commit, so that
+       a published version keeps showing the images it was released with, whatever main shows later. -->
+  <Target Name="PackReadmePinnedToCommit" BeforeTargets="_GetPackageFiles" DependsOnTargets="InitializeSourceControlInformation">
+    <Error Condition="'$(SourceRevisionId)' == ''" Text="The commit of the packed sources is unknown; the readme images cannot be pinned to it." />
+    <PropertyGroup>
+      <_PinnedReadme>$(IntermediateOutputPath)readme.md</_PinnedReadme>
+      <_ReadmeText>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)..\..\README.md'))</_ReadmeText>
+      <_ReadmeText>$(_ReadmeText.Replace('raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/', 'raw.githubusercontent.com/jirikostiha/godot-sharp-some/$(SourceRevisionId)/'))</_ReadmeText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_PinnedReadme)" Lines="$([MSBuild]::Escape($(_ReadmeText)))" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <None Include="$(_PinnedReadme)" Pack="true" PackagePath="readme.md" />
+    </ItemGroup>
+  </Target>
 
 </Project>
