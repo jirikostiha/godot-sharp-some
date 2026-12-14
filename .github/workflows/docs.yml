@@ -1,13 +1,19 @@
 name: Documentation
 
-on:
-  release:
-    types: [published]
-  workflow_dispatch:
+# Builds and deploys the documentation of a tag to GitHub Pages. Called by github-release.yml, or
+# dispatched alone to redeploy an existing tag.
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+on:
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to deploy"
+        required: true
 
 permissions:
   contents: read
@@ -16,8 +22,15 @@ permissions:
 
 jobs:
   docs:
+    # one Pages deployment at a time; a queued one waits rather than cancelling the running one
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
     uses: jirikostiha/ci/.github/workflows/docs.yml@v1
     permissions:
       contents: read
       pages: write
       id-token: write
+    with:
+      version: ${{ inputs.tag }}
+      ref: ${{ inputs.tag }}
