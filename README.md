@@ -2,12 +2,12 @@
 
 [![NuGet Downloads](https://img.shields.io/nuget/dt/GodotSharpSome.Drawing2D.svg)](https://www.nuget.org/packages/GodotSharpSome.Drawing2D/)
 ![GitHub repo size](https://img.shields.io/github/repo-size/jirikostiha/godot-sharp-some)
-![GitHub code size](https://img.shields.io/github/languages/code-size/jirikostiha/godot-sharp-some)  
+![GitHub code size](https://img.shields.io/github/languages/code-size/jirikostiha/godot-sharp-some)
+[![Documentation](https://img.shields.io/badge/docs-DocFX-blue.svg)](https://jirikostiha.github.io/godot-sharp-some/)  
 [![Build](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/build.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/build.yml)
 [![Code Analysis](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/code-analysis.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/code-analysis.yml)
 [![Code Lint](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-code.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-code.yml)
 [![Documentation Lint](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-docs.yml/badge.svg)](https://github.com/jirikostiha/godot-sharp-some/actions/workflows/lint-docs.yml)
-[![Documentation](https://img.shields.io/badge/docs-DocFX-blue.svg)](https://jirikostiha.github.io/godot-sharp-some/)
 
 A set of extensions for the custom drawing API in [Godot engine](https://github.com/godotengine/godot). It simplifies script drawing.
 
@@ -18,12 +18,15 @@ Run `run-example.cmd` to build and start the examples in Godot.
 
 ## Versions
 
-| Godot .NET.Sdk | .Net           | Branch  | Version  | Nuget (GodotSharpSome.) | Support         |
-| :------------: | :------------: | :-----: | :------: | :---------------------- | :-------------- |
-| 4.8            | net10.0        | sdk_4.8 | 1.0.0    | [Drawing2D][d2d-100]    | yes             |
-| 4.1            | net8.0         | sdk_4.1 | 0.25.0   | [Drawing2D][d2d-025]    | bug fixing only |
-| 3.3            | netstandard2.0 | sdk_3.3 | 0.19.3.1 | [Drawing2D][d2d-019]    | bug fixing only |
+| Godot .NET.Sdk | .Net           | Branch  | Version  | Nuget (GodotSharpSome.) | Asset Library (GodotSharpSome.) |
+| :------------: | :------------: | :-----: | :------: | :---------------------- | :------------------------------ |
+| 4.8            | net10.0        | sdk_4.8 | 1.0.0    | [Drawing2D][d2d-100]    | [Drawing2D][al-100]             |
+| 4.1            | net8.0         | sdk_4.1 | 0.25.0   | [Drawing2D][d2d-025]    | [Drawing2D][al-025]             |
+| 3.3            | netstandard2.0 | sdk_3.3 | 0.19.3.1 | [Drawing2D][d2d-019]    | [Drawing2D][al-019]             |
 
+[al-100]: https://godotengine.org/asset-library/asset/1748
+[al-025]: https://godotengine.org/asset-library/asset/2017
+[al-019]: https://godotengine.org/asset-library/asset/1643
 [d2d-100]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/1.0.0
 [d2d-025]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.25.0
 [d2d-019]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.19.3.1
