@@ -47,6 +47,10 @@ Drawn on any canvas item by `ChartVisualizer`, or as the controls `Chart` and `C
 Linear, radius, diameter and angular dimensions with measured values, leaders and center marks, by `TechDrawingBuilder`.  
 Sheet frame with named zones and a title block, by `SheetVisualizer`.
 
+## Graphs
+
+Layered networks, such as neural ones, with values in the nodes, by `LayeredNetworkVisualizer` or as the control `LayeredNetwork<TNode>`.
+
 ---
 
 ## Visual Previews

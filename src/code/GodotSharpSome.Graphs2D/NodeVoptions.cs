@@ -1,17 +1,14 @@
-﻿namespace GodotSharpSome.Graphs2D;
+namespace GodotSharpSome.Graphs2D;
 
-using GodotSharpSome.Drawing2D;
-using Godot;
-
+/// <summary> Node visualization options. </summary>
 public record NodeVOptions
 {
+    /// <summary> Line around the node. </summary>
     public LineVOptions Outline { get; set; } = new();
 
-    public float MaxNodeRadius { get; set; } = 25;
+    /// <summary> Fill of the node. </summary>
+    public Color FillColor { get; set; } = Colors.LightGray;
 
-    public Color FillColor { get; set; }
-
-    public Font? Font { get; set; }
-
-    public Color ValueColor { get; set; } = Colors.Black;
+    /// <summary> Text of the value in the node. </summary>
+    public TextVOptions Text { get; set; } = new() { Color = Colors.Black };
 }

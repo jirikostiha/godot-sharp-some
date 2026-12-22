@@ -47,6 +47,9 @@
     <Project Path="code/GodotSharpSome.TechnicalDrawing2D/GodotSharpSome.TechnicalDrawing2D.csproj">
       <BuildType Solution="Release|*" Project="ExportRelease" />
     </Project>
+    <Project Path="code/GodotSharpSome.Graphs2D/GodotSharpSome.Graphs2D.csproj">
+      <BuildType Solution="Release|*" Project="ExportRelease" />
+    </Project>
   </Folder>
   <Folder Name="/docs/">
     <File Path="../docs/conventions.md" />
@@ -79,6 +82,10 @@
       <BuildType Solution="ExportRelease|*" Project="Release" />
     </Project>
     <Project Path="quality/GodotSharpSome.TechnicalDrawing2D__Tests/GodotSharpSome.TechnicalDrawing2D__Tests.csproj">
+      <BuildType Solution="ExportDebug|*" Project="Debug" />
+      <BuildType Solution="ExportRelease|*" Project="Release" />
+    </Project>
+    <Project Path="quality/GodotSharpSome.Graphs2D__Tests/GodotSharpSome.Graphs2D__Tests.csproj">
       <BuildType Solution="ExportDebug|*" Project="Debug" />
       <BuildType Solution="ExportRelease|*" Project="Release" />
     </Project>

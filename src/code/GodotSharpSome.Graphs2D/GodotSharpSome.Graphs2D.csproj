@@ -1,28 +1,14 @@
-<Project Sdk="Godot.NET.Sdk/4.1.2">
-
-  <Import Project="$(RepoRoot)product.props" />
-  <Import Project="$(RepoRoot)product_version.props" />
-  <Import Project="$(RepoRoot)participants.props" />
+<Project Sdk="Godot.NET.Sdk/4.8.0">
 
   <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <EnableDynamicLoading>true</EnableDynamicLoading>
-    <LangVersion>latest</LangVersion>
-    <AnalysisLevel>latest-recommended</AnalysisLevel>
-    <Nullable>enable</Nullable>
-    <NoWarn>CS1591</NoWarn>
-    <SignAssembly>True</SignAssembly>
-
-    <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-
-    <Title>Godot Sharp 2D Drawing Graphs Extensions</Title>
-    <Description>Set of graphs drawing extensions for Godot engine.</Description>
-    <PackageTags> godot; drawing; graph, csharp; 2D; game-dev</PackageTags>
-    <PackageProjectUrl>https://github.com/jirikostiha/godot-sharp-some</PackageProjectUrl>
-    <!--<PackageIcon>icon.png</PackageIcon>-->
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Title>Godot Sharp 2D Graphs</Title>
+    <Description>Drawing of graphs and layered networks for Godot engine.</Description>
+    <PackageTags>godot; drawing; graphs; networks; csharp; 2D; game-dev</PackageTags>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="readme.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\GodotSharpSome.Drawing2D\GodotSharpSome.Drawing2D.csproj" />

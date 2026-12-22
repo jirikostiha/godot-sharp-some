@@ -1,54 +1,43 @@
-﻿namespace GodotSharpSome.Graphs2D;
+namespace GodotSharpSome.Graphs2D;
 
-using System.Collections.Generic;
-using Godot;
-using GodotSharpSome.Drawing2D;
-
+/// <summary> Control with a layered network. </summary>
+/// <typeparam name="TNode"> Type of the nodes; their text is written in them. </typeparam>
 public partial class LayeredNetwork<TNode> : ColorRect
 {
-    private LayeredNetworkVisualizer _vizer;
+    private readonly LayeredNetworkVisualizer _visualizer;
+    private IReadOnlyList<TNode[]> _layers = [];
 
     public LayeredNetwork()
     {
-        _vizer = new LayeredNetworkVisualizer(this)
-        {
-            Position = Vector2.Zero,
-            Size = Size,
-            ConnectionVOptions = new(),
-        };
-
-        _vizer.NodeVizer.VOptions = new();
-        _vizer.InputNodeVizer.VOptions = new();
-        _vizer.OutputNodeVizer.VOptions = new();
-
-        Resized += SetDrawingSize;
+        _visualizer = new LayeredNetworkVisualizer(this);
     }
 
-    public IList<TNode[]> Layers { get; set; } = new List<TNode[]>();
+    /// <summary> Nodes of the layers, from the input to the output; call <see cref="CanvasItem.QueueRedraw"/> after a change of their values. </summary>
+    public IReadOnlyList<TNode[]> Layers { get => _layers; set { _layers = value; QueueRedraw(); } }
 
-    public ConnectionVoptions ConnectionVoptions { get => _vizer.ConnectionVOptions; set => _vizer.ConnectionVOptions = value; }
+    /// <inheritdoc cref="LayeredNetworkVisualizer.ConnectionVOptions"/>
+    public LineVOptions ConnectionVOptions { get => _visualizer.ConnectionVOptions; set { _visualizer.ConnectionVOptions = value; QueueRedraw(); } }
 
-    public NodeVOptions InputNodeVOptions { get => _vizer.InputNodeVizer.VOptions; set => _vizer.InputNodeVizer.VOptions = value; }
-    public NodeVOptions NodeVOptions { get => _vizer.NodeVizer.VOptions; set => _vizer.NodeVizer.VOptions = value; }
-    public NodeVOptions OutputNodeVOptions { get => _vizer.OutputNodeVizer.VOptions; set => _vizer.OutputNodeVizer.VOptions = value; }
+    /// <inheritdoc cref="LayeredNetworkVisualizer.InputNodeVOptions"/>
+    public NodeVOptions InputNodeVOptions { get => _visualizer.InputNodeVOptions; set { _visualizer.InputNodeVOptions = value; QueueRedraw(); } }
 
-    #region export
-    [Export] public Color NodeFillColor { get => _vizer.NodeVizer.VOptions.FillColor; set => _vizer.InputNodeVizer.VOptions.FillColor = value; }
-    [Export] public Color NodeValueColor { get => _vizer.NodeVizer.VOptions.ValueColor; set => _vizer.InputNodeVizer.VOptions.ValueColor = value; }
-    [Export] public float MaxNodeRadius { get => _vizer.NodeVizer.VOptions.MaxNodeRadius; set => _vizer.InputNodeVizer.VOptions.MaxNodeRadius = value; }
+    /// <inheritdoc cref="LayeredNetworkVisualizer.NodeVOptions"/>
+    public NodeVOptions NodeVOptions { get => _visualizer.NodeVOptions; set { _visualizer.NodeVOptions = value; QueueRedraw(); } }
 
-    [Export] public LineType ConnectionLine { get => _vizer.ConnectionVOptions.Line.LineType; set => _vizer.ConnectionVOptions.Line.LineType = value; }
-    [Export] public Color ConnectionColor { get => _vizer.ConnectionVOptions.Line.Color; set => _vizer.ConnectionVOptions.Line.Color = value; }
-    [Export] public float ConnectionWidth { get => _vizer.ConnectionVOptions.Line.Width; set => _vizer.ConnectionVOptions.Line.Width = value; }
-    #endregion
+    /// <inheritdoc cref="LayeredNetworkVisualizer.OutputNodeVOptions"/>
+    public NodeVOptions OutputNodeVOptions { get => _visualizer.OutputNodeVOptions; set { _visualizer.OutputNodeVOptions = value; QueueRedraw(); } }
+
+    [Export] public float MaxNodeRadius { get => _visualizer.MaxNodeRadius; set { _visualizer.MaxNodeRadius = value; QueueRedraw(); } }
+    [Export] public Color InputNodeColor { get => InputNodeVOptions.FillColor; set { InputNodeVOptions.FillColor = value; QueueRedraw(); } }
+    [Export] public Color NodeColor { get => NodeVOptions.FillColor; set { NodeVOptions.FillColor = value; QueueRedraw(); } }
+    [Export] public Color OutputNodeColor { get => OutputNodeVOptions.FillColor; set { OutputNodeVOptions.FillColor = value; QueueRedraw(); } }
+    [Export] public LineType ConnectionLine { get => ConnectionVOptions.LineType; set { ConnectionVOptions.LineType = value; QueueRedraw(); } }
+    [Export] public Color ConnectionColor { get => ConnectionVOptions.Color; set { ConnectionVOptions.Color = value; QueueRedraw(); } }
+    [Export] public float ConnectionWidth { get => ConnectionVOptions.Width; set { ConnectionVOptions.Width = value; QueueRedraw(); } }
 
     public override void _Draw()
     {
-        _vizer.Draw(Layers);
-    }
-
-    private void SetDrawingSize()
-    {
-        _vizer.Size = Size;
+        _visualizer.Area = new Rect2(Vector2.Zero, Size);
+        _visualizer.Draw(_layers);
     }
 }
