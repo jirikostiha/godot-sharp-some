@@ -39,20 +39,20 @@ dotnet_naming_symbols.constants.applicable_kinds = field
 dotnet_naming_symbols.constants.required_modifiers = const
 dotnet_naming_rule.constants_pascal_case.symbols = constants
 dotnet_naming_rule.constants_pascal_case.style = pascal_case
-dotnet_naming_rule.constants_pascal_case.severity = suggestion
+dotnet_naming_rule.constants_pascal_case.severity = warning
 
 dotnet_naming_symbols.static_fields.applicable_kinds = field
 dotnet_naming_symbols.static_fields.applicable_accessibilities = private,internal
 dotnet_naming_symbols.static_fields.required_modifiers = static
 dotnet_naming_rule.static_fields_s_camel_case.symbols = static_fields
 dotnet_naming_rule.static_fields_s_camel_case.style = s_camel_case
-dotnet_naming_rule.static_fields_s_camel_case.severity = suggestion
+dotnet_naming_rule.static_fields_s_camel_case.severity = warning
 
 dotnet_naming_symbols.private_fields.applicable_kinds = field
 dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 dotnet_naming_rule.private_fields_underscore_camel_case.symbols = private_fields
 dotnet_naming_rule.private_fields_underscore_camel_case.style = underscore_camel_case
-dotnet_naming_rule.private_fields_underscore_camel_case.severity = suggestion
+dotnet_naming_rule.private_fields_underscore_camel_case.severity = warning
 
 [**/*Tests*/**/*.cs]
 dotnet_diagnostic.IDE0059.severity = suggestion
