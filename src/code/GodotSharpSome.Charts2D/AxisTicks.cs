@@ -37,8 +37,14 @@ public static class AxisTicks
     {
         var decimals = Math.Max(0, -(int)Math.Floor(Math.Log10(step) + 1e-9));
 
-        return decimals > 6 || Math.Abs(value) >= 1e7
-            ? value.ToString("0.###E+0", CultureInfo.InvariantCulture)
-            : value.ToString("F" + decimals, CultureInfo.InvariantCulture);
+        if (decimals <= 6 && Math.Abs(value) < 1e7)
+        {
+            return value.ToString("F" + decimals, CultureInfo.InvariantCulture);
+        }
+
+        // digits from the first one of the value to that of the step; a double has no more than 15
+        var digits = Math.Clamp(Math.Floor(Math.Log10(Math.Abs(value)) + 1e-9) - Math.Floor(Math.Log10(step) + 1e-9), 0, 15);
+
+        return value.ToString($"0.{new string('#', (int)digits)}E+0", CultureInfo.InvariantCulture);
     }
 }

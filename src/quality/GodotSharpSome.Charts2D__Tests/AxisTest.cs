@@ -71,6 +71,8 @@ public class AxisTest
     [InlineData(1, 0.05, "1.00")]
     [InlineData(-200, 100, "-200")]
     [InlineData(20000000, 10000000, "2E+7")]
+    [InlineData(12340100, 100, "1.23401E+7")]
+    [InlineData(0, 1e-8, "0E+0")]
     public void Format(double value, double step, string expected) =>
         Assert.Equal(expected, AxisTicks.Format(value, step));
 }
