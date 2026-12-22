@@ -7,10 +7,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="readme.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\GodotSharpSome.Grids2D\GodotSharpSome.Grids2D.csproj" />
   </ItemGroup>
 
