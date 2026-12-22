@@ -54,7 +54,7 @@
   <Folder Name="/solution items/">
     <File Path="../.gitattributes" />
     <File Path="../.gitignore" />
-    <File Path="../license" />
+    <File Path="../LICENSE" />
     <File Path="../participants.props" />
     <File Path="../product.props" />
     <File Path="../product_version.props" />
