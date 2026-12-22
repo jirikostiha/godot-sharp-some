@@ -10,6 +10,7 @@ public partial class GridParts : ExampleNodeBase
 {
     private readonly GridLayout _layout = new();
     private readonly GridVisualizer _visualizer;
+    private readonly LineVOptions _highlight = new() { Color = Colors.DarkOrange, Width = 3 };
     private readonly Multiline _multiline = Multiline.FourLineTypes();
     private readonly IrregularGrid _control = new() { VOptions = GridVOptions.CreateCheckPattern(Colors.Wheat, Colors.DarkOrange) };
 
@@ -46,6 +47,7 @@ public partial class GridParts : ExampleNodeBase
 
         // II
         _visualizer.DrawLines(_layout.SetWeighted(CellArea(2), [weight, 2, 1], [2, weight]));
+        _visualizer.DrawLine(LeftMiddle(2), RightMiddle(2), _highlight);
 
         // III, IV
         _multiline.Clear().SetPen(nameof(LineType.Dashed));

@@ -26,12 +26,12 @@ public partial class Tables : ExampleNodeBase
         _plain = new TableVisualizer(this) { Position = LeftBottom(1) };
         _plain.SetRows(s_rows);
 
-        _header = new TableVisualizer(this) { Position = LeftBottom(3) };
+        _header = new TableVisualizer(this) { Position = LeftBottom(4) };
         _header.VOptions.HeaderLine = new() { Width = 3 };
         _header.VOptions.Columns = [new(), new() { MinWidth = 90 }];
         _header.SetItems(s_rows, [new("Rank", r => r[0]), new("Name", r => r[1])]);
 
-        _striped = new TableVisualizer(this) { Position = LeftBottom(5) };
+        _striped = new TableVisualizer(this) { Position = LeftBottom(6) };
         _striped.VOptions.Grid = GridVOptions.CreateRowPattern(default, new Color(Colors.LightSeaGreen, 0.3f));
         _striped.VOptions.Grid.YLine.Color = Colors.Transparent;
         _striped.VOptions.HeaderColor = new Color(Colors.Orange, 0.5f);
