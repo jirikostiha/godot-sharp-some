@@ -24,8 +24,8 @@ public sealed partial class ExampleList : Control
     {
         _baseTicks = Engine.PhysicsTicksPerSecond;
 
-        // a button per row hides its drawing, so that the rows below move up
-        foreach (var row in GetNode("VBoxContainer/ScrollContainer/Rows").GetChildren())
+        // a button per row hides its drawing, so that the rows below move up; the other children are headings of libraries
+        foreach (var row in GetNode("VBoxContainer/ScrollContainer/Rows").GetChildren().OfType<VBoxContainer>())
         {
             var content = row.GetNode<Control>("Content");
             var hide = new Button { Text = "Hide" };

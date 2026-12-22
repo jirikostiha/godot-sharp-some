@@ -1,21 +1,21 @@
 [gd_scene load_steps=18 format=3 uid="uid://sihgimi7npo3"]
 
 [ext_resource type="Script" path="res://ExampleList.cs" id="1"]
-[ext_resource type="Script" path="res://drawings/Rectangles.cs" id="2"]
-[ext_resource type="Script" path="res://drawings/Vectors.cs" id="3"]
-[ext_resource type="Script" path="res://drawings/Arrows.cs" id="4"]
-[ext_resource type="Script" path="res://drawings/Mirroring.cs" id="5_8s8xu"]
-[ext_resource type="Script" path="res://drawings/Crosses.cs" id="6"]
-[ext_resource type="Script" path="res://drawings/Dots.cs" id="7"]
-[ext_resource type="Script" path="res://drawings/Strings.cs" id="7_7db07"]
-[ext_resource type="Script" path="res://drawings/Polygons.cs" id="8"]
-[ext_resource type="Script" path="res://drawings/Triangles.cs" id="9"]
-[ext_resource type="Script" path="res://drawings/Connections.cs" id="10"]
-[ext_resource type="Script" path="res://drawings/Circles.cs" id="11"]
+[ext_resource type="Script" path="res://Drawing2D/Rectangles.cs" id="2"]
+[ext_resource type="Script" path="res://Drawing2D/Vectors.cs" id="3"]
+[ext_resource type="Script" path="res://Drawing2D/Arrows.cs" id="4"]
+[ext_resource type="Script" path="res://Drawing2D/Mirroring.cs" id="5_8s8xu"]
+[ext_resource type="Script" path="res://Drawing2D/Crosses.cs" id="6"]
+[ext_resource type="Script" path="res://Drawing2D/Dots.cs" id="7"]
+[ext_resource type="Script" path="res://Drawing2D/Strings.cs" id="7_7db07"]
+[ext_resource type="Script" path="res://Drawing2D/Polygons.cs" id="8"]
+[ext_resource type="Script" path="res://Drawing2D/Triangles.cs" id="9"]
+[ext_resource type="Script" path="res://Drawing2D/Connections.cs" id="10"]
+[ext_resource type="Script" path="res://Drawing2D/Circles.cs" id="11"]
 [ext_resource type="Script" path="res://Fps.gd" id="13"]
-[ext_resource type="Script" path="res://drawings/Ellipses.cs" id="15"]
-[ext_resource type="Script" path="res://drawings/Lines.cs" id="16"]
-[ext_resource type="Script" path="res://drawings/Shapes.cs" id="17_shapes"]
+[ext_resource type="Script" path="res://Drawing2D/Ellipses.cs" id="15"]
+[ext_resource type="Script" path="res://Drawing2D/Lines.cs" id="16"]
+[ext_resource type="Script" path="res://Drawing2D/Shapes.cs" id="17_shapes"]
 
 [sub_resource type="Curve2D" id="1"]
 _data = {
@@ -81,6 +81,11 @@ size_flags_vertical = 3
 [node name="Rows" type="VBoxContainer" parent="VBoxContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="Drawing2DHeading" type="Label" parent="VBoxContainer/ScrollContainer/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Drawing2D"
 
 [node name="Dots" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/Rows"]
 custom_minimum_size = Vector2(600, 0)
