@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://sihgimi7npo3"]
+[gd_scene load_steps=18 format=3 uid="uid://sihgimi7npo3"]
 
 [ext_resource type="Script" path="res://ExampleList.cs" id="1"]
 [ext_resource type="Script" path="res://drawings/Rectangles.cs" id="2"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://Fps.gd" id="13"]
 [ext_resource type="Script" path="res://drawings/Ellipses.cs" id="15"]
 [ext_resource type="Script" path="res://drawings/Lines.cs" id="16"]
+[ext_resource type="Script" path="res://drawings/Shapes.cs" id="17_shapes"]
 
 [sub_resource type="Curve2D" id="1"]
 _data = {
@@ -132,6 +133,32 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 color = Color(0.45098, 0.427451, 0.427451, 1)
 script = ExtResource("16")
+
+[node name="Shapes" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/Rows"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/Rows/Shapes"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="VBoxContainer/ScrollContainer/Rows/Shapes/HBoxContainer"]
+layout_mode = 2
+text = "Shapes"
+
+[node name="Animate" type="Button" parent="VBoxContainer/ScrollContainer/Rows/Shapes/HBoxContainer"]
+layout_mode = 2
+tooltip_text = "Toggle animation"
+text = "Animate"
+
+[node name="Invert" type="Button" parent="VBoxContainer/ScrollContainer/Rows/Shapes/HBoxContainer"]
+layout_mode = 2
+text = "Invert"
+
+[node name="Content" type="ColorRect" parent="VBoxContainer/ScrollContainer/Rows/Shapes" groups=["ExampleContents"]]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+color = Color(0.45098, 0.427451, 0.427451, 1)
+script = ExtResource("17_shapes")
 
 [node name="Mirroring" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/Rows"]
 custom_minimum_size = Vector2(600, 0)
@@ -430,6 +457,8 @@ script = ExtResource("10")
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Dots/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/Dots/Content" method="_on_Invert_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Lines/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/Lines/Content" method="_on_Animate_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Lines/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/Lines/Content" method="_on_Invert_pressed"]
+[connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Shapes/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/Shapes/Content" method="_on_Animate_pressed"]
+[connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Shapes/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/Shapes/Content" method="_on_Invert_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Mirroring/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/Mirroring/Content" method="_on_Animate_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Mirroring/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/Mirroring/Content" method="_on_Invert_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/Crosses/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/Crosses/Content" method="_on_Animate_pressed"]

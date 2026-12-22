@@ -39,6 +39,10 @@ public partial class Arrows : ExampleNodeBase
         DrawMultiline(
             _multiline.Clear().AppendDoubleArrow(LeftBottom(3), RightTop(3), _headRadius, _arrowAngle).AsSpan(),
             LineColor, 1, true);
+
+        DrawMultiline(
+            _multiline.Clear().AppendArrowHead(Vector2.Right.Rotated((float)_time), Middle(4), _headRadius, _arrowAngle).AsSpan(),
+            LineColor, 1, true);
     }
 
     private void DrawTextRotation(Vector2 center, string text)

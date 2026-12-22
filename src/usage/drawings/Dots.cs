@@ -43,6 +43,10 @@ public partial class Dots : ExampleNodeBase
 
         // II
         DrawSin(LeftMiddle(2));
+
+        // VI
+        for (int i = 1; i <= 8; i++)
+            this.DrawDot(Middle(6) + new Vector2(5 * i, 0).Rotated(4 * _time / i), LineColor);
     }
 
     private void DrawPower(Vector2 origin)
