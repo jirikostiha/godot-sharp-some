@@ -1,39 +1,66 @@
-﻿using System.Collections.Generic;
-using System.Linq;
 using Godot;
-using GodotSharpSome.Tables;
+using GodotSharpSome.Drawing2D.Examples;
+using GodotSharpSome.Grids2D;
+
+namespace GodotSharpSome.Tables.Examples;
 
 public partial class Tables : ExampleNodeBase
 {
-    private TableVisualizer _vizer;
+    private static readonly string[][] s_rows =
+    [
+        ["1", "Melvil", "2h", "250"],
+        ["2", "Overlord", "2h:30m", "210"],
+        ["3", "Kira", "3h:10m", "95"],
+        ["4", "Lukas", "3h:50m", "8"],
+    ];
 
-    public Tables()
+    private TableVisualizer? _plain;
+    private TableVisualizer? _header;
+    private TableVisualizer? _striped;
+
+    public override void _Ready()
     {
-        _vizer = new TableVisualizer(this);
+        base._Ready();
+
+        // measured once here, only drawn in _Draw
+        _plain = new TableVisualizer(this) { Position = LeftBottom(1) };
+        _plain.SetRows(s_rows);
+
+        _header = new TableVisualizer(this) { Position = LeftBottom(3) };
+        _header.VOptions.HeaderLine = new() { Width = 3 };
+        _header.VOptions.Columns = [new(), new() { MinWidth = 90 }];
+        _header.SetItems(s_rows, [new("Rank", r => r[0]), new("Name", r => r[1])]);
+
+        _striped = new TableVisualizer(this) { Position = LeftBottom(5) };
+        _striped.VOptions.Grid = GridVOptions.CreateRowPattern(default, new Color(Colors.LightSeaGreen, 0.3f));
+        _striped.VOptions.Grid.YLine.Color = Colors.Transparent;
+        _striped.VOptions.HeaderColor = new Color(Colors.Orange, 0.5f);
+        _striped.VOptions.Columns =
+        [
+            new() { Alignment = HorizontalAlignment.Center },
+            new(),
+            new() { Alignment = HorizontalAlignment.Right },
+        ];
+        _striped.SetItems(s_rows, [new("Rank", r => r[0]), new("Name", r => r[1]), new("Time", r => r[2])]);
     }
 
     public override void _Draw()
     {
-        _vizer.DrawTable(GetRowData2().ToArray(), ThemeDB.FallbackFont, LineColor, LeftBottom(1));
-
-        _vizer.DrawTable(Enumerable.Repeat(GetHeader2(), 1).Union(GetRowData2()).ToArray(), ThemeDB.FallbackFont, LineColor, LeftBottom(1));
-
-        _vizer.DrawTable(GetRowData3().ToArray(), ThemeDB.FallbackFont, LineColor, new Vector2(140, 10));
-
-        _vizer.DrawTable(GetRowData4().ToArray(), ThemeDB.FallbackFont, LineColor, new Vector2(300, 10));
+        DrawTable(_plain);
+        DrawTable(_header);
+        DrawTable(_striped);
     }
 
-    private (string C1, string C2) GetHeader2() => ("Rank", "Name");
-
-    private IEnumerable<(string C1, string C2)> GetRowData2() => GetRowData4().Select(x => (x.C1, x.C2));
-
-    private IEnumerable<(string C1, string C2, string C3)> GetRowData3() => GetRowData4().Select(x => (x.C1, x.C2, x.C3));
-
-    private IEnumerable<(string C1, string C2, string C3, string C4)> GetRowData4()
+    private void DrawTable(TableVisualizer? table)
     {
-        yield return ("1", "Melvil", "2h", "250");
-        yield return ("2", "Overlord", "2h:30m", "210");
-        yield return ("3", "Kira", "3h:10m", "95");
-        yield return ("4", "Lukas", "3h:50m", "8");
+        if (table is null)
+        {
+            return;
+        }
+
+        table.VOptions.HeaderText.Color = TextColor;
+        table.VOptions.BodyText.Color = TextColor;
+        table.VOptions.Grid.XLine.Color = LineColor;
+        table.Draw();
     }
 }

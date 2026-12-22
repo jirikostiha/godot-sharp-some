@@ -5,6 +5,6 @@
     <IsPackable>false</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\code\GodotSharpSome.Grids2D\GodotSharpSome.Grids2D.csproj" />
+    <ProjectReference Include="..\code\GodotSharpSome.Tables\GodotSharpSome.Tables.csproj" />
   </ItemGroup>
 </Project>
