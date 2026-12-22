@@ -40,6 +40,18 @@ public class CoordinateSystemLayoutTest
             Assert.True(pair.First.Position + pair.First.TextWidth / 2 < pair.Second.Position - pair.Second.TextWidth / 2));
     }
 
+    [Fact]
+    public void Arrange_LongLastText_InArea()
+    {
+        var area = new Rect2(0, 0, 300, 200);
+
+        var layout = Arrange(area, Options(1000000, 1));
+
+        var last = layout.XTicks[^1];
+        Assert.True(last.TextWidth / 2 > CoordinateSystemLayout.ArrowLength);
+        Assert.True(last.Position + last.TextWidth / 2 <= area.End.X + 0.01f);
+    }
+
     [Theory]
     [InlineData(0)]
     [InlineData(5)]

@@ -60,6 +60,15 @@ public sealed class CoordinateSystemLayout
         X = new AxisScale(xAxis.Min, xAxis.Max, left, right);
         FillTicks(_xTicks, xAxis, X, xText, isVertical: false);
 
+        // the text of a tick at the end of the axis is centered on it, so half of it may reach behind the arrow
+        var halfText = LongestText(_xTicks) / 2;
+        if (halfText > ArrowLength)
+        {
+            right = Math.Max(left, area.End.X - halfText);
+            X = new AxisScale(xAxis.Min, xAxis.Max, left, right);
+            FillTicks(_xTicks, xAxis, X, xText, isVertical: false);
+        }
+
         Plot = new Rect2(left, top, right - left, bottom - top);
 
         FillLines(_xLines, _xTicks);
