@@ -17,12 +17,12 @@ public static class CanvasItemExtension
 
     /// <summary> Reused list of points of the outlines, so that drawing them allocates no list and no array. </summary>
     [ThreadStatic]
-    private static List<Vector2>? t_scratchPoints;
+    private static List<Vector2>? s_scratchPoints;
 
     /// <summary> Empty list for points of one outline; the points are drawn before the list is used again. </summary>
     private static List<Vector2> ScratchPoints(int capacity)
     {
-        var points = t_scratchPoints ??= new List<Vector2>(capacity);
+        var points = s_scratchPoints ??= new List<Vector2>(capacity);
         points.Clear();
         points.EnsureCapacity(capacity);
 
