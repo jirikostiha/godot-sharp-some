@@ -80,15 +80,27 @@ public class TechDrawingBuilder
     }
 
     /// <summary> Draw everything appended. </summary>
-    public void Draw(CanvasItem canvas)
+    /// <param name="canvas"> Target of the drawing. </param>
+    /// <param name="transform"> Transform of the drawing, such as a pan and zoom; none when null. Set it here, not by
+    /// <see cref="CanvasItem.DrawSetTransform"/>, which is replaced. It stays set for what is drawn next. </param>
+    public void Draw(CanvasItem canvas, Transform2D? transform = null)
     {
+        var drawing = transform ?? Transform2D.Identity;
+        canvas.DrawSetTransformMatrix(drawing);
+
         if (Multiline.Segments > 0)
         {
             canvas.DrawMultiline(Multiline, Line.Color, Line.Width);
         }
 
         foreach (var (text, place) in _texts)
-            canvas.DrawString(Text.FontOrFallback, place.Position, text, place.Angle, place.Horizontal, place.Vertical, Text.FontSize, Text.Color);
+        {
+            // the rotation is in the transform, as a rotated text would reset it
+            canvas.DrawSetTransformMatrix(drawing * new Transform2D(place.Angle, place.Position));
+            canvas.DrawString(Text.FontOrFallback, Vector2.Zero, text, 0, place.Horizontal, place.Vertical, Text.FontSize, Text.Color);
+        }
+
+        canvas.DrawSetTransformMatrix(drawing);
     }
 
     private Multiline Solid() => Multiline.SetPen((int)LineType.Solid);
