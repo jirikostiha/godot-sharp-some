@@ -37,7 +37,7 @@ public partial class Dimensions : ExampleNodeBase
             .AppendLinearDimension(rightTop - new Vector2(16, 0), rightTop, 20)
             .AppendLinearDimension(rightBottom, rightTop, -25)
             .AppendLeader(rightBottom - new Vector2(60, 0), rightBottom + new Vector2(-30, 40), "ground")
-            .AppendAngularDimension(s_vertex, 80, WedgeAngle, 0)
+            .AppendAngularDimension(s_vertex, 120, WedgeAngle, 0)
             .AppendRadiusDimension(s_vertex, WedgeLength, WedgeAngle / 4);
     }
 
