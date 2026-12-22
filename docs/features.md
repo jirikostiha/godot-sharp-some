@@ -30,6 +30,12 @@ Orthogonal grids with cells of the same size, or columns and rows sized by weigh
 Lines of predefined types, cells filled by row, column or check pattern, search of the cell under a point.
 Drawn on any canvas item by `GridVisualizer`, or as the controls `OrthogonalGrid` and `IrregularGrid`.
 
+## Tables
+
+Tables of texts with columns as wide as their longest text, from rows of texts or from items by `TableColumn<T>`.  
+Header, alignment and minimum width of columns, and the lines and cell patterns of grids.
+Drawn on any canvas item by `TableVisualizer`, or as the control `DrawnTable`.
+
 ---
 
 ## Visual Previews

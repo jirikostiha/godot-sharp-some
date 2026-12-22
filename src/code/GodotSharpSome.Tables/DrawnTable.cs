@@ -1,39 +1,61 @@
-﻿namespace GodotSharpSome.Tables
+namespace GodotSharpSome.Tables;
+
+/// <summary> Control with a table of texts; its minimum size is that of the table. </summary>
+public partial class DrawnTable : ColorRect
 {
-    using System;
-    using System.Collections.Generic;
-    using Godot;
-    using GodotSharpSome.Grids2D;
+    private readonly TableVisualizer _visualizer;
 
-    /// <summary>
-    ///
-    /// </summary>
-    public partial class DrawnTable : ColorRect
+    public DrawnTable()
+        : this(new TableVOptions())
+    { }
+
+    public DrawnTable(TableVOptions voptions)
     {
-        private TableVisualizer _vizer;
+        _visualizer = new TableVisualizer(this, voptions);
+    }
 
-        public DrawnTable()
-            : this(new TableVOptions())
-        { }
-
-        public DrawnTable(TableVOptions options)
+    /// <summary> Visualization options; call <see cref="Refresh"/> after a change of their values. </summary>
+    public TableVOptions VOptions
+    {
+        get => _visualizer.VOptions;
+        set
         {
-            _vizer = new TableVisualizer(this);
+            _visualizer.VOptions = value;
+            Refresh();
         }
+    }
 
-        public TableVOptions VOptions { get => _vizer.VOptions; }
+    /// <summary> Geometry of the table in the coordinates of the control; the header is its first row. </summary>
+    public GridLayout Layout => _visualizer.Layout;
 
-        public IList<string[]> Data { get; set; }
+    /// <inheritdoc cref="TableVisualizer.SetRows(IReadOnlyList{string[]}, IReadOnlyList{string})"/>
+    public void SetRows(IReadOnlyList<string?[]> rows, IReadOnlyList<string?>? header = null)
+    {
+        _visualizer.SetRows(rows, header);
+        UpdateSize();
+    }
 
-        #region export
-        //[Export] public string XName { get => _options.XAxis.Name ?? string.Empty; set => _options.XAxis.Name = value; }
-        #endregion
+    /// <inheritdoc cref="TableVisualizer.SetItems{T}(IReadOnlyList{T}, IReadOnlyList{TableColumn{T}})"/>
+    public void SetItems<T>(IReadOnlyList<T> items, IReadOnlyList<TableColumn<T>> columns)
+    {
+        _visualizer.SetItems(items, columns);
+        UpdateSize();
+    }
 
-        public override void _Draw()
-        {
-            _vizer.Draw(Data);
+    /// <summary> Measure and draw the table again. </summary>
+    public void Refresh()
+    {
+        _visualizer.Measure();
+        UpdateSize();
+    }
 
-            base._Draw();
-        }
+    public override Vector2 _GetMinimumSize() => _visualizer.Size;
+
+    public override void _Draw() => _visualizer.Draw();
+
+    private void UpdateSize()
+    {
+        UpdateMinimumSize();
+        QueueRedraw();
     }
 }

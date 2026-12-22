@@ -1,226 +1,132 @@
-﻿namespace GodotSharpSome.Tables
+using System.Runtime.InteropServices;
+
+namespace GodotSharpSome.Tables;
+
+/// <summary> Draws a table of texts on a canvas item, its columns as wide as their longest text. </summary>
+/// <remarks> Set the rows when the data change and draw as often as needed: the texts are formatted and measured only when set. </remarks>
+public class TableVisualizer
 {
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Linq;
-    using Godot;
-    using GodotSharpSome.Drawing2D;
-    using GodotSharpSome.Grids2D;
+    private readonly GridVisualizer _gridVisualizer;
+    private readonly GridLayout _layout = new();
+    private readonly TableContent _content = new();
+    private readonly List<float> _widths = [];
+    private readonly List<float> _heights = [];
+    private Vector2 _position;
 
-    public class TableVisualizer
+    public TableVisualizer(CanvasItem canvas, TableVOptions? voptions = null)
     {
-        private OrthogonalGridVisualizer _gridVizer;
-
-        public TableVisualizer(Control canvas)
-        {
-            Canvas = canvas;
-            _gridVizer = new OrthogonalGridVisualizer(canvas);
-        }
-
-        protected CanvasItem Canvas { get; set; }
-
-        public TableVOptions VOptions { get; set; } = new();
-
-        public Vector2 Position { get; set; }
-
-        public void Draw(IList<(string C1, string C2)> rows)
-        {
-            _gridVizer.Draw(new () { XCount = 2, YCount = rows.Count });
-        }
-
-        public void Draw(IList<string[]> rows)
-        {
-            var margin = VOptions.TextMargin;
-            var font = VOptions.BodyFont;
-            var textHeight = font.GetStringSize("A").Y;
-            var rowHeight = textHeight + 2 * VOptions.TextMargin;
-            var maxTextWidth = 50;
-            var cellWidth = maxTextWidth + 2 * margin;
-            //var maxTextWidths = (
-            //    rows.Max(r => font.GetStringSize(r.C1).X),
-            //    rows.Max(r => font.GetStringSize(r.C2).X));
-            //var cellWidths = (maxTextWidths.Item1 + 2 * margin, maxTextWidths.Item2 + 2 * margin);
-
-            _gridVizer.Draw(null);
-
-            for (int i = 0; i < rows.Count; i++)
-            {
-                for (int j = 0; j < rows[i].Length; j++)
-                {
-                    Canvas.DrawString(font,
-                        new Vector2(Position.X + margin + cellWidth, Position.Y + margin + textHeight + i * rowHeight),
-                        rows[i][j], HorizontalAlignment.Left, -1, 16, Color.FromHtml("gray"));
-                }
-            }
-        }
-
-        public void DrawTable(IList<(string C1, string C2)> rows)
-        {
-            var margin = VOptions.TextMargin;
-            var font = VOptions.BodyFont;
-            var textHeight = font.GetStringSize("A").Y;
-            var rowHeight = textHeight + 2 * margin;
-            var maxTextWidth = 50;
-            var cellWidth = maxTextWidth + 2 * margin;
-
-            var maxTextWidths = (
-                rows.Max(r => font.GetStringSize(r.C1).X),
-                rows.Max(r => font.GetStringSize(r.C2).X));
-            var cellWidths = (maxTextWidths.Item1 + 2 * margin, maxTextWidths.Item2 + 2 * margin);
-
-            var mb = new Multiline(2 * (rows.Count + 1) + 2 * 3);
-
-            AppendTableLines(mb, rowHeight, rows.Count, new[] { 0f, cellWidths.Item1, cellWidths.Item2 }, origin);
-
-            Canvas.DrawMultiline(mb.Points(), foreColor);
-
-            for (int i = 0; i < rows.Count; i++)
-            {
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C1, 0, foreColor);
-
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin + cellWidths.Item1, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C2, 0, foreColor);
-            }
-        }
-
-        public void DrawTable(IList<(string C1, string C2, string C3)> rows, Font font, Color foreColor, Vector2 origin = default)
-        {
-            var margin = VOptions.TextMargin;
-            var textHeight = font.GetStringSize("A").Y;
-            var rowHeight = textHeight + 2 * margin;
-            var maxTextWidths = (
-                rows.Max(r => font.GetStringSize(r.C1).X),
-                rows.Max(r => font.GetStringSize(r.C2).X),
-                rows.Max(r => font.GetStringSize(r.C3).X));
-            var cellWidths = (maxTextWidths.Item1 + 2 * margin, maxTextWidths.Item2 + 2 * margin, maxTextWidths.Item3 + 2 * margin);
-
-            var mb = new Multiline(2 * (rows.Count + 1) + 2 * 4);
-
-            AppendTableLines(mb, rowHeight, rows.Count, new[] { 0f, cellWidths.Item1, cellWidths.Item2, cellWidths.Item3 }, origin);
-
-            Canvas.DrawMultiline(mb.Points(), foreColor);
-
-            for (int i = 0; i < rows.Count; i++)
-            {
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C1, 0, foreColor);
-
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin + cellWidths.Item1, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C2, 0, foreColor);
-
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin + cellWidths.Item1 + cellWidths.Item2, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C3, 0, foreColor);
-            }
-        }
-
-        public void DrawTable(IList<(string C1, string C2, string C3, string C4)> rows, Font font, Color foreColor, Vector2 origin = default)
-        {
-            var margin = VOptions.TextMargin;
-            var textHeight = font.GetStringSize("A").Y;
-            var rowHeight = textHeight + 2 * margin;
-            var maxTextWidths = (
-                rows.Max(r => font.GetStringSize(r.C1).X),
-                rows.Max(r => font.GetStringSize(r.C2).X),
-                rows.Max(r => font.GetStringSize(r.C3).X),
-                rows.Max(r => font.GetStringSize(r.C4).X));
-            var cellWidths = (maxTextWidths.Item1 + 2 * margin, maxTextWidths.Item2 + 2 * margin, maxTextWidths.Item3 + 2 * margin, maxTextWidths.Item4 + 2 * margin);
-
-            var mb = new Multiline(2 * (rows.Count + 1) + 2 * 4);
-
-            AppendTableLines(mb, rowHeight, rows.Count, new[] { 0f, cellWidths.Item1, cellWidths.Item2, cellWidths.Item3, cellWidths.Item4 }, origin);
-
-            Canvas.DrawMultiline(mb.Points(), foreColor);
-
-            for (int i = 0; i < rows.Count; i++)
-            {
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C1, 0, foreColor);
-
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin + cellWidths.Item1, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C2, 0, foreColor);
-
-                Canvas.DrawString(font,
-                    new Vector2(origin.X + margin + cellWidths.Item1 + cellWidths.Item2, origin.Y + margin + textHeight + i * rowHeight),
-                    rows[i].C3, 0, foreColor);
-
-                Canvas.DrawString(font,
-                   new Vector2(origin.X + margin + cellWidths.Item1 + cellWidths.Item2 + cellWidths.Item3, origin.Y + margin + textHeight + i * rowHeight),
-                   rows[i].C4, 0, foreColor);
-            }
-        }
-
-        protected static Multiline AppendTableLines(Multiline mb, float rowHeight, int rowCount, IList<float> cellWidths, Vector2 origin = default)
-        {
-            // horizontal lines
-            mb.AppendParallelLines(
-                origin,
-                new Vector2(origin.X + cellWidths.Sum(), origin.Y),
-                rowHeight,
-                rowCount + 1);
-
-            // vertical lines
-            mb.AppendParallelLines(
-                new Vector2(origin.X, origin.Y + rowHeight * rowCount),
-                origin,
-                cellWidths);
-
-            return mb;
-        }
-
-        //draw row content
-
-        //public static void DrawTableContent(CanvasItem canvas, IList<(string C1, string C2)> rows, Font font, Color foreColor, Vector2 origin = default)
-        //{
-        //}
-
-        //public static void DrawTable<T>(CanvasItem canvas, T dataObject, Func<T, int, int, string> dataSelector, Font font, Color lineColor, Vector2 origin = default)
-        //{
-        //    var rowHeight = font.GetHeight();
-        //    //var rowWidths = dataSelector(dataObject, );
-        //}
-
-        /// <summary>
-        /// Draw a table.
-        /// </summary>
-        //public static void DrawTable(CanvasItem canvas, Vector2 topLeft, IList<string> header, IList<IList<string>> data, Font font, Color lineColor)
-        //{
-        //    var points = new List<Vector2>((6 + data.Count + data[0].Count) * 2);
-
-        //    var rowWidth = 200;
-        //    var cellWidth = rowWidth / header.Count;
-        //    var topRight = topLeft + Vector2.Right * rowWidth;
-        //    var rowHeight = 20;
-        //    var bodyTopLeft = topLeft + Vector2.Down * (rowHeight + 2);
-        //    var bodyTopRight = bodyTopLeft + Vector2.Right * rowWidth;
-        //    var tableHeight = rowHeight * (data.Count + 1) + 2;
-
-        //    // header
-        //    Multiline.AppendRectangle(points, topLeft, topRight, -rowHeight);
-
-        //    // body
-        //    for (int row = 0; row <= data.Count; row++)
-        //    {
-        //        var left = bodyTopLeft + row * rowHeight * Vector2.Down;
-        //        Multiline.AppendLine(points, left, left + rowWidth * Vector2.Right);
-        //    }
-
-        //    for (int col = 0; col < header.Count; col++)
-        //    {
-        //        var top = topLeft + col * cellWidth * Vector2.Right;
-        //        Multiline.AppendLine(points, top, top + tableHeight * Vector2.Down);
-        //    }
-        //    Multiline.AppendLine(points, topRight, topRight + tableHeight * Vector2.Down);
-
-        //    canvas.DrawMultiline(points.ToArray(), lineColor);
-        //}
+        Canvas = canvas;
+        VOptions = voptions ?? new TableVOptions();
+        _gridVisualizer = new GridVisualizer(canvas, VOptions.Grid);
     }
+
+    protected CanvasItem Canvas { get; }
+
+    /// <summary> Visualization options; call <see cref="Measure"/> after a change of a font, margin or column. </summary>
+    public TableVOptions VOptions { get; set; }
+
+    /// <summary> Corner of the table with the lowest x and y. </summary>
+    public Vector2 Position
+    {
+        get => _position;
+        set
+        {
+            _position = value;
+            Place();
+        }
+    }
+
+    /// <summary> Size of the table. </summary>
+    public Vector2 Size => _layout.Area.Size;
+
+    /// <summary> Geometry of the table; the header is its first row. </summary>
+    public GridLayout Layout => _layout;
+
+    /// <summary> Set the texts. </summary>
+    /// <param name="rows"> Rows of the body; a shorter one ends with empty cells. </param>
+    /// <param name="header"> Names of the columns. </param>
+    public void SetRows(IReadOnlyList<string?[]> rows, IReadOnlyList<string?>? header = null)
+    {
+        _content.Set(rows, header);
+        Measure();
+    }
+
+    /// <summary> Set the texts from items, one per row. </summary>
+    public void SetItems<T>(IReadOnlyList<T> items, IReadOnlyList<TableColumn<T>> columns)
+    {
+        _content.Set(items, columns);
+        Measure();
+    }
+
+    /// <summary> Measure the texts again. </summary>
+    public void Measure()
+    {
+        var margin = VOptions.TextMargin;
+        _content.MeasureColumns(_widths, WidthBy(VOptions.HeaderText), WidthBy(VOptions.BodyText), margin, VOptions.Columns);
+
+        var bodyHeight = HeightOf(VOptions.BodyText);
+        _heights.Clear();
+        for (int row = 0; row < _content.Rows; row++)
+            _heights.Add(row == 0 && _content.HasHeader ? HeightOf(VOptions.HeaderText) : bodyHeight);
+
+        Place();
+
+        static Func<string, float> WidthBy(TextVOptions text)
+        {
+            var (font, size) = (text.FontOrFallback, text.FontSize);
+
+            return value => font.GetStringSize(value, fontSize: size).X;
+        }
+
+        float HeightOf(TextVOptions text) => text.FontOrFallback.GetHeight(text.FontSize) + 2 * margin;
+    }
+
+    /// <summary> Draw the table. </summary>
+    public void Draw()
+    {
+        if (_content.Rows == 0)
+        {
+            return;
+        }
+
+        _gridVisualizer.VOptions = VOptions.Grid;
+        _gridVisualizer.DrawCells(_layout);
+        if (_content.HasHeader && VOptions.HeaderColor.A > 0)
+        {
+            Canvas.DrawRect(_layout.Cells(0, 0, _layout.Columns, 1), VOptions.HeaderColor);
+        }
+
+        _gridVisualizer.DrawLines(_layout);
+        if (_content.HasHeader && VOptions.HeaderLine is { } line)
+        {
+            var area = _layout.Cells(0, 0, _layout.Columns, 1);
+            _gridVisualizer.DrawLine(area.Position with { Y = area.End.Y }, area.End, line);
+        }
+
+        for (int row = 0; row < _content.Rows; row++)
+            DrawTexts(row, row == 0 && _content.HasHeader ? VOptions.HeaderText : VOptions.BodyText);
+    }
+
+    private void DrawTexts(int row, TextVOptions voptions)
+    {
+        var (font, fontSize, color) = (voptions.FontOrFallback, voptions.FontSize, voptions.Color);
+        var margin = VOptions.TextMargin;
+        var baseline = margin + font.GetAscent(fontSize);
+        for (int column = 0; column < _content.Columns; column++)
+        {
+            var text = _content[column, row];
+            if (text.Length == 0)
+            {
+                continue;
+            }
+
+            var cell = _layout.Cell(column, row);
+            var alignment = column < VOptions.Columns.Count ? VOptions.Columns[column].Alignment : HorizontalAlignment.Left;
+            var shift = _content.AlignmentShift(column, row, cell.Size.X - 2 * margin, alignment);
+            Canvas.DrawString(font, cell.Position + new Vector2(margin + shift, baseline), text, fontSize: fontSize, modulate: color);
+        }
+    }
+
+    private void Place() =>
+        _layout.SetSizes(_position, CollectionsMarshal.AsSpan(_widths), CollectionsMarshal.AsSpan(_heights));
 }

@@ -38,6 +38,9 @@
     <Project Path="code/GodotSharpSome.Grids2D/GodotSharpSome.Grids2D.csproj">
       <BuildType Solution="Release|*" Project="ExportRelease" />
     </Project>
+    <Project Path="code/GodotSharpSome.Tables/GodotSharpSome.Tables.csproj">
+      <BuildType Solution="Release|*" Project="ExportRelease" />
+    </Project>
   </Folder>
   <Folder Name="/docs/">
     <File Path="../docs/conventions.md" />
@@ -58,6 +61,10 @@
       <BuildType Solution="ExportRelease|*" Project="Release" />
     </Project>
     <Project Path="quality/GodotSharpSome.Grids2D__Tests/GodotSharpSome.Grids2D__Tests.csproj">
+      <BuildType Solution="ExportDebug|*" Project="Debug" />
+      <BuildType Solution="ExportRelease|*" Project="Release" />
+    </Project>
+    <Project Path="quality/GodotSharpSome.Tables__Tests/GodotSharpSome.Tables__Tests.csproj">
       <BuildType Solution="ExportDebug|*" Project="Debug" />
       <BuildType Solution="ExportRelease|*" Project="Release" />
     </Project>

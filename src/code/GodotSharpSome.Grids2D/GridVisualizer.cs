@@ -61,6 +61,13 @@ public class GridVisualizer
         Flush(yLine);
     }
 
+    /// <summary> Draw a single line, such as one that stands out of the grid. </summary>
+    public void DrawLine(Vector2 start, Vector2 end, LineVOptions line)
+    {
+        _multiline.Clear().SetPen((int)line.LineType).AppendLine(start, end);
+        Flush(line);
+    }
+
     private void Flush(LineVOptions line)
     {
         if (_multiline.Segments > 0 && line.Color.A > 0)
