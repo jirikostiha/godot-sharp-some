@@ -42,7 +42,7 @@ internal ref struct PointSink
     public void AddDot(Vector2 position)
     {
         _target[_count++] = position;
-        _target[_count++] = position + SolidLine.DotOffset;
+        _target[_count++] = position + SolidLine.s_dotOffset;
     }
 
     /// <summary> Leave the list with the points appended, and no more. </summary>

@@ -8,7 +8,7 @@ namespace GodotSharpSome.Drawing2D;
 public sealed class SolidLine : IStraightLineAppender
 {
     /// <summary> Offset of the end of a dot from its position; a dot is a line one pixel long. </summary>
-    internal static readonly Vector2 DotOffset = Vector2.Down;
+    internal static readonly Vector2 s_dotOffset = Vector2.Down;
 
     public static readonly SolidLine Default = new();
 
@@ -39,7 +39,7 @@ public sealed class SolidLine : IStraightLineAppender
     public static IList<Vector2> AppendDot(IList<Vector2> points, Vector2 position)
     {
         points.Add(position);
-        points.Add(position + DotOffset);
+        points.Add(position + s_dotOffset);
 
         return points;
     }
@@ -59,7 +59,7 @@ public sealed class SolidLine : IStraightLineAppender
         foreach (var position in positions)
         {
             points.Add(position);
-            points.Add(position + DotOffset);
+            points.Add(position + s_dotOffset);
         }
 
         return points;
@@ -81,7 +81,7 @@ public sealed class SolidLine : IStraightLineAppender
             for (int i = 0; i < positions.Length; i++)
             {
                 target[2 * i] = positions[i];
-                target[2 * i + 1] = positions[i] + DotOffset;
+                target[2 * i + 1] = positions[i] + s_dotOffset;
             }
 
             return points;
@@ -90,7 +90,7 @@ public sealed class SolidLine : IStraightLineAppender
         foreach (var position in positions)
         {
             points.Add(position);
-            points.Add(position + DotOffset);
+            points.Add(position + s_dotOffset);
         }
 
         return points;
@@ -98,7 +98,7 @@ public sealed class SolidLine : IStraightLineAppender
 
     public static Vector2[] Dot(Vector2 position)
     {
-        return new Vector2[2] { position, position + DotOffset };
+        return new Vector2[2] { position, position + s_dotOffset };
     }
 
     public static Vector2[] Dots(IList<Vector2> positions)
@@ -117,7 +117,7 @@ public sealed class SolidLine : IStraightLineAppender
         for (int i = 0; i < positions.Count; i++)
         {
             points[2 * i] = positions[i];
-            points[2 * i + 1] = positions[i] + DotOffset;
+            points[2 * i + 1] = positions[i] + s_dotOffset;
         }
         return points;
     }
@@ -132,7 +132,7 @@ public sealed class SolidLine : IStraightLineAppender
         for (int i = 0; i < positions.Length; i++)
         {
             points[2 * i] = positions[i];
-            points[2 * i + 1] = positions[i] + DotOffset;
+            points[2 * i + 1] = positions[i] + s_dotOffset;
         }
         return points;
     }

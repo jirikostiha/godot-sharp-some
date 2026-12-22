@@ -50,14 +50,14 @@ public class PatternLineTest
         Assert.Equal(10, pattern.Lengths[0]);
     }
 
-    private static readonly Vector2[] Square = [new(0, 0), new(10, 0), new(10, 10), new(0, 10)];
+    private static readonly Vector2[] s_square = [new(0, 0), new(10, 0), new(10, 10), new(0, 10)];
 
     [Fact]
     public void Offset_Closed_PatternShifted()
     {
         var points = new List<Vector2>();
 
-        new PatternLine(5, 5).WithOffset(2).AppendPolyline(points, Square, closed: true);
+        new PatternLine(5, 5).WithOffset(2).AppendPolyline(points, s_square, closed: true);
 
         Assert.Equal(8, points.Count);
         Assert.Equal([new(2, 0), new(7, 0)], points.GetRange(0, 2));
@@ -68,7 +68,7 @@ public class PatternLineTest
     {
         var points = new List<Vector2>();
 
-        new PatternLine(5, 5).WithOffset(7).AppendPolyline(points, Square, closed: true);
+        new PatternLine(5, 5).WithOffset(7).AppendPolyline(points, s_square, closed: true);
 
         Assert.Equal([new(0, 0), new(2, 0)], points.GetRange(0, 2));
         Assert.Equal([new(0, 3), new(0, 0)], points.GetRange(points.Count - 2, 2));
@@ -80,8 +80,8 @@ public class PatternLineTest
         var shifted = new List<Vector2>();
         var plain = new List<Vector2>();
 
-        new PatternLine(5, 5).WithOffset(-20).AppendPolyline(shifted, Square, closed: true);
-        new PatternLine(5, 5).AppendPolyline(plain, Square, closed: true);
+        new PatternLine(5, 5).WithOffset(-20).AppendPolyline(shifted, s_square, closed: true);
+        new PatternLine(5, 5).AppendPolyline(plain, s_square, closed: true);
 
         Assert.Equal(plain, shifted);
     }

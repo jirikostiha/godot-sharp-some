@@ -220,7 +220,7 @@ public class Multiline
     /// <summary>Append single dot to position vector.</summary>
     public Multiline AppendDot(Vector2 position)
     {
-        AddLine(position, position + SolidLine.DotOffset);
+        AddLine(position, position + SolidLine.s_dotOffset);
 
         return this;
     }

@@ -2,7 +2,7 @@ namespace GodotSharpSome.Drawing2D.Tests;
 
 public class PolylineTest
 {
-    private static readonly Vector2[] Square = [new(0, 0), new(10, 0), new(10, 10), new(0, 10)];
+    private static readonly Vector2[] s_square = [new(0, 0), new(10, 0), new(10, 10), new(0, 10)];
 
     [Fact]
     public void Dashed_Open_DashRunsOnAcrossCorner()
@@ -19,7 +19,7 @@ public class PolylineTest
     {
         var points = new List<Vector2>();
 
-        var count = new DashedLine(spaceLength: 5, dashLength: 15).AppendPolyline(points, Square, closed: true);
+        var count = new DashedLine(spaceLength: 5, dashLength: 15).AppendPolyline(points, s_square, closed: true);
 
         Assert.Equal(2, count);
         Assert.Equal(
@@ -44,7 +44,7 @@ public class PolylineTest
     {
         var points = new List<Vector2>();
 
-        var count = new DottedLine(spaceLength: 3).AppendPolyline(points, Square, closed: true);
+        var count = new DottedLine(spaceLength: 3).AppendPolyline(points, s_square, closed: true);
 
         Assert.Equal(10, count);
         Assert.Equal(20, points.Count);
@@ -58,7 +58,7 @@ public class PolylineTest
     {
         var points = new List<Vector2>();
 
-        var count = new DashDottedLine(spaceLength: 2, dashLength: 6).AppendPolyline(points, Square, closed: true);
+        var count = new DashDottedLine(spaceLength: 2, dashLength: 6).AppendPolyline(points, s_square, closed: true);
 
         Assert.Equal(4, count);
         Assert.Equal(16, points.Count);
@@ -81,7 +81,7 @@ public class PolylineTest
     {
         var points = new List<Vector2>();
 
-        var count = SolidLine.Default.AppendPolyline(points, Square[..3], closed: true);
+        var count = SolidLine.Default.AppendPolyline(points, s_square[..3], closed: true);
 
         Assert.Equal(3, count);
         Assert.Equal([new(0, 0), new(10, 0), new(10, 0), new(10, 10), new(10, 10), new(0, 0)], points);

@@ -5,7 +5,7 @@ namespace GodotSharpSome.Drawing2D.Tests;
 /// <summary> Transformed copies match the per-point vector extensions, for a list and for any other collection. </summary>
 public class MultilineTransformTest
 {
-    private static readonly Vector2[] Source =
+    private static readonly Vector2[] s_source =
     {
         new(0, 0), new(3, 1),
         new(-2, 5), new(4, -7),
@@ -14,16 +14,16 @@ public class MultilineTransformTest
     public static TheoryData<bool> Collections => new() { true, false };
 
     private static IList<Vector2> NewPoints(bool list) =>
-        list ? new List<Vector2>(Source) : new Collection<Vector2>(Source.ToList());
+        list ? new List<Vector2>(s_source) : new Collection<Vector2>(s_source.ToList());
 
     private static void AssertCopies(Vector2[] points, Func<Vector2, Vector2> expected)
     {
-        Assert.Equal(Source.Length * 2, points.Length);
-        for (int i = 0; i < Source.Length; i++)
+        Assert.Equal(s_source.Length * 2, points.Length);
+        for (int i = 0; i < s_source.Length; i++)
         {
-            Assert.Equal(Source[i], points[i]);
-            Assert.Equal(expected(Source[i]).X, points[Source.Length + i].X, 4);
-            Assert.Equal(expected(Source[i]).Y, points[Source.Length + i].Y, 4);
+            Assert.Equal(s_source[i], points[i]);
+            Assert.Equal(expected(s_source[i]).X, points[s_source.Length + i].X, 4);
+            Assert.Equal(expected(s_source[i]).Y, points[s_source.Length + i].Y, 4);
         }
     }
 
@@ -44,14 +44,14 @@ public class MultilineTransformTest
         var center = new Vector2(1, 2);
         var points = new Multiline(NewPoints(list)).Rotate(center, 0.5f, 3).Points();
 
-        Assert.Equal(Source.Length * 4, points.Length);
+        Assert.Equal(s_source.Length * 4, points.Length);
         for (int r = 1; r <= 3; r++)
         {
-            for (int i = 0; i < Source.Length; i++)
+            for (int i = 0; i < s_source.Length; i++)
             {
-                var expected = Source[i].Rotated(center, 0.5f * r);
-                Assert.Equal(expected.X, points[r * Source.Length + i].X, 4);
-                Assert.Equal(expected.Y, points[r * Source.Length + i].Y, 4);
+                var expected = s_source[i].Rotated(center, 0.5f * r);
+                Assert.Equal(expected.X, points[r * s_source.Length + i].X, 4);
+                Assert.Equal(expected.Y, points[r * s_source.Length + i].Y, 4);
             }
         }
     }

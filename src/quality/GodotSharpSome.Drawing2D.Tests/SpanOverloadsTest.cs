@@ -2,15 +2,15 @@ namespace GodotSharpSome.Drawing2D.Tests;
 
 public class SpanOverloadsTest
 {
-    private static readonly Vector2[] Positions = { new(1, 2), new(3, 4), new(5, 6) };
+    private static readonly Vector2[] s_positions = { new(1, 2), new(3, 4), new(5, 6) };
 
     [Fact]
     public void MultilineAppendDots_SpanArrayListEnumerable_SameResult()
     {
-        var fromSpan = new Multiline().AppendDots(new ReadOnlySpan<Vector2>(Positions)).Points();
-        var fromArray = new Multiline().AppendDots(new List<Vector2>(Positions).AsReadOnly()).Points();
-        var fromList = new Multiline().AppendDots(new List<Vector2>(Positions)).Points();
-        var fromEnumerable = new Multiline().AppendDots(Positions.Select(x => x)).Points();
+        var fromSpan = new Multiline().AppendDots(new ReadOnlySpan<Vector2>(s_positions)).Points();
+        var fromArray = new Multiline().AppendDots(new List<Vector2>(s_positions).AsReadOnly()).Points();
+        var fromList = new Multiline().AppendDots(new List<Vector2>(s_positions)).Points();
+        var fromEnumerable = new Multiline().AppendDots(s_positions.Select(x => x)).Points();
 
         Assert.Equal(6, fromSpan.Length);
         Assert.Equal(fromSpan, fromArray);
@@ -24,12 +24,12 @@ public class SpanOverloadsTest
         var list = new List<Vector2> { Vector2.Zero, Vector2.One };
         var other = new System.Collections.ObjectModel.Collection<Vector2> { Vector2.Zero, Vector2.One };
 
-        SolidLine.AppendDots(list, Positions);
-        SolidLine.AppendDots(other, Positions);
+        SolidLine.AppendDots(list, s_positions);
+        SolidLine.AppendDots(other, s_positions);
 
         Assert.Equal(8, list.Count);
         Assert.Equal(list, other);
-        Assert.Equal(new Vector2(3, 4) + SolidLine.DotOffset, list[5]);
+        Assert.Equal(new Vector2(3, 4) + SolidLine.s_dotOffset, list[5]);
     }
 
     [Fact]
@@ -38,8 +38,8 @@ public class SpanOverloadsTest
         var fromSpan = new List<Vector2>();
         var fromEnumerable = new List<Vector2>();
 
-        SolidLine.AppendDots(fromSpan, Positions);
-        SolidLine.AppendDots(fromEnumerable, new List<Vector2>(Positions).AsReadOnly());
+        SolidLine.AppendDots(fromSpan, s_positions);
+        SolidLine.AppendDots(fromEnumerable, new List<Vector2>(s_positions).AsReadOnly());
 
         Assert.Equal(fromSpan, fromEnumerable);
     }
@@ -101,27 +101,27 @@ public class SpanOverloadsTest
     [Fact]
     public void AppendVectors_ArrayListSpanEnumerable_SameResult()
     {
-        var relative = new Multiline().AppendVectorsRelatively(Vector2.Zero, new ReadOnlySpan<Vector2>(Positions)).Points();
-        var absolute = new Multiline().AppendVectorsAbsolutely(Vector2.Zero, new ReadOnlySpan<Vector2>(Positions)).Points();
+        var relative = new Multiline().AppendVectorsRelatively(Vector2.Zero, new ReadOnlySpan<Vector2>(s_positions)).Points();
+        var absolute = new Multiline().AppendVectorsAbsolutely(Vector2.Zero, new ReadOnlySpan<Vector2>(s_positions)).Points();
 
         Assert.Equal(18, relative.Length);
-        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, Positions).Points());
-        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, new List<Vector2>(Positions)).Points());
-        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, Positions.Select(x => x)).Points());
-        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, Positions).Points());
-        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, new List<Vector2>(Positions)).Points());
-        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, Positions.Select(x => x)).Points());
+        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, s_positions).Points());
+        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, new List<Vector2>(s_positions)).Points());
+        Assert.Equal(relative, new Multiline().AppendVectorsRelatively(Vector2.Zero, s_positions.Select(x => x)).Points());
+        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, s_positions).Points());
+        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, new List<Vector2>(s_positions)).Points());
+        Assert.Equal(absolute, new Multiline().AppendVectorsAbsolutely(Vector2.Zero, s_positions.Select(x => x)).Points());
     }
 
     [Fact]
     public void SolidLineDots_ArrayListSpanCollection_SameResult()
     {
-        var fromSpan = SolidLine.Dots(new ReadOnlySpan<Vector2>(Positions));
+        var fromSpan = SolidLine.Dots(new ReadOnlySpan<Vector2>(s_positions));
 
         Assert.Equal(6, fromSpan.Length);
-        Assert.Equal(fromSpan, SolidLine.Dots(Positions));
-        Assert.Equal(fromSpan, SolidLine.Dots(new List<Vector2>(Positions)));
-        Assert.Equal(fromSpan, SolidLine.Dots(new System.Collections.ObjectModel.Collection<Vector2>(Positions)));
+        Assert.Equal(fromSpan, SolidLine.Dots(s_positions));
+        Assert.Equal(fromSpan, SolidLine.Dots(new List<Vector2>(s_positions)));
+        Assert.Equal(fromSpan, SolidLine.Dots(new System.Collections.ObjectModel.Collection<Vector2>(s_positions)));
     }
 
     [Fact]

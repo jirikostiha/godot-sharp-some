@@ -17,12 +17,12 @@ public static class CanvasItemExtension
 
     /// <summary> Reused list of points of the outlines, so that drawing them allocates no list and no array. </summary>
     [ThreadStatic]
-    private static List<Vector2>? _scratchPoints;
+    private static List<Vector2>? t_scratchPoints;
 
     /// <summary> Empty list for points of one outline; the points are drawn before the list is used again. </summary>
     private static List<Vector2> ScratchPoints(int capacity)
     {
-        var points = _scratchPoints ??= new List<Vector2>(capacity);
+        var points = t_scratchPoints ??= new List<Vector2>(capacity);
         points.Clear();
         points.EnsureCapacity(capacity);
 
@@ -54,7 +54,7 @@ public static class CanvasItemExtension
         // width -1 draws primitive lines, the cheapest; a dot one pixel long needs no thickness
         Span<Vector2> points = stackalloc Vector2[2];
         points[0] = position;
-        points[1] = position + SolidLine.DotOffset;
+        points[1] = position + SolidLine.s_dotOffset;
         canvas.DrawMultiline(points, color, -1);
 
         return canvas;

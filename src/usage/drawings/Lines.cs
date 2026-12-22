@@ -153,7 +153,7 @@ public partial class Lines : ExampleNodeBase
             LineColor, 1, true);
     }
 
-    private static readonly float[] ParallelDistances = { 0, 10, 20, 30, 20 };
+    private static readonly float[] s_parallelDistances = { 0, 10, 20, 30, 20 };
 
     private void DrawParallelLines(Vector2 corner1, Vector2 corner2)
     {
@@ -167,7 +167,7 @@ public partial class Lines : ExampleNodeBase
             .AppendParallelLines(
                 corner1 + new Vector2(0, corner2.Y - corner1.Y),
                 corner1,
-                ParallelDistances)
+                s_parallelDistances)
             .AsSpan(),
             LineColor, 1, true);
     }
