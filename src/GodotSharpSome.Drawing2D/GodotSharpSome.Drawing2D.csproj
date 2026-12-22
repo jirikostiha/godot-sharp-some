@@ -9,7 +9,6 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <LangVersion>13</LangVersion>
-    <Nullable>enable</Nullable>
     <NoWarn>CS1591</NoWarn>
     <SignAssembly>True</SignAssembly>
 
@@ -26,7 +25,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="GodotSharpSome.Drawing2D__Tests" />
+    <InternalsVisibleTo Include="$(MSBuildProjectName)__Tests" />
   </ItemGroup>
 
   <ItemGroup>

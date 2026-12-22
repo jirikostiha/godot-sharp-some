@@ -1,6 +1,7 @@
 <Project>
 
   <PropertyGroup>
+    <Nullable>enable</Nullable>
     <RepoRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..'))</RepoRoot>
     <!-- Output paths -->
     <BaseOutputPath>$(RepoRoot)artf\$(MSBuildProjectName)\bin\</BaseOutputPath>
