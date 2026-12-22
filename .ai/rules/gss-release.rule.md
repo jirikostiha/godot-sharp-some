@@ -53,5 +53,5 @@ The release is done only when every check passes:
   and the icon through `{{env.DOWNLOAD_COMMIT}}` (DOC-08).
 - Previews are updated by their `preview_id`; a missing id fails the publish, so an old preview is deleted
   by hand on the asset's page.
-- The NuGet readme is the README with repository links pinned to the packed commit by the
-  `PackReadmePinnedToCommit` target in the library project (DOC-08).
+- The NuGet readme is the project's `readme.md` with repository links pinned to the packed commit by the
+  `PackReadmePinnedToCommit` target in `src/code/Directory.Build.targets` (DOC-08).
