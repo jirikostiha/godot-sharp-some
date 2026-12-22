@@ -179,7 +179,8 @@ graphify-out/graph.json merge=graphify
 
 # Godot Asset Library: the download holds only the library folder, with its own license and readme.
 /**                                    export-ignore
-/src                                   !export-ignore
-/src/GodotSharpSome.Drawing2D          !export-ignore
-/src/GodotSharpSome.Drawing2D/**       !export-ignore
-/src/GodotSharpSome.Drawing2D/*.csproj export-ignore
+/src                                    !export-ignore
+/src/code                               !export-ignore
+/src/code/GodotSharpSome.Drawing2D      !export-ignore
+/src/code/GodotSharpSome.Drawing2D/**   !export-ignore
+/src/code/GodotSharpSome.Drawing2D/*.csproj export-ignore

@@ -5,11 +5,11 @@ on:
   push:
     branches: [main]
     paths:
-      - "src/GodotSharpSome.Drawing2D/**"
+      - "src/code/GodotSharpSome.Drawing2D/**"
   pull_request:
     branches: [main]
     paths:
-      - "src/GodotSharpSome.Drawing2D/**"
+      - "src/code/GodotSharpSome.Drawing2D/**"
   schedule:
     - cron: "40 14 * * 6"
 

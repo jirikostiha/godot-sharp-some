@@ -11,6 +11,7 @@ Every commit to main branch follows [Conventional Commits](https://www.conventio
 ## Folder structure
 
 * src - source code
+  * code - source code of the libraries
   * quality - source code of tests and benchmarks
   * usage - source code of examples
 * docs - documentation

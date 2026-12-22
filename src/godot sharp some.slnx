@@ -31,6 +31,11 @@
     <File Path="../.github/ISSUE_TEMPLATE/bug_report.md" />
     <File Path="../.github/ISSUE_TEMPLATE/feature_request.md" />
   </Folder>
+  <Folder Name="/code/">
+    <Project Path="code/GodotSharpSome.Drawing2D/GodotSharpSome.Drawing2D.csproj">
+      <BuildType Solution="Release|*" Project="ExportRelease" />
+    </Project>
+  </Folder>
   <Folder Name="/docs/">
     <File Path="../docs/conventions.md" />
     <File Path="../docs/features.md" />
@@ -62,7 +67,4 @@
       <BuildType Solution="Release|*" Project="ExportRelease" />
     </Project>
   </Folder>
-  <Project Path="GodotSharpSome.Drawing2D/GodotSharpSome.Drawing2D.csproj">
-    <BuildType Solution="Release|*" Project="ExportRelease" />
-  </Project>
 </Solution>

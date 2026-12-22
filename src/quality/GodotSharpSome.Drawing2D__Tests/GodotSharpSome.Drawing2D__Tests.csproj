@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\GodotSharpSome.Drawing2D\GodotSharpSome.Drawing2D.csproj" />
+    <ProjectReference Include="..\..\code\GodotSharpSome.Drawing2D\GodotSharpSome.Drawing2D.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-# ![Icon](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/src/GodotSharpSome.Drawing2D/icon-48.png) Godot Sharp Some
+# ![Icon](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/src/code/GodotSharpSome.Drawing2D/icon-48.png) Godot Sharp Some
 
 [![NuGet Downloads](https://img.shields.io/nuget/dt/GodotSharpSome.Drawing2D.svg)](https://www.nuget.org/packages/GodotSharpSome.Drawing2D/)
 ![GitHub repo size](https://img.shields.io/github/repo-size/jirikostiha/godot-sharp-some)
@@ -40,7 +40,7 @@ List of [features](https://github.com/jirikostiha/godot-sharp-some/blob/main/doc
 ![Shapes and connections](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/primitives_animation.gif)
 ![Dots, mirroring, strings and vectors](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/dots_and_lines_animation.gif)
 
-Would you like to know [more about Drawing2D](https://github.com/jirikostiha/godot-sharp-some/blob/main/src/GodotSharpSome.Drawing2D/readme.md)
+Would you like to know [more about Drawing2D](https://github.com/jirikostiha/godot-sharp-some/blob/main/src/code/GodotSharpSome.Drawing2D/readme.md)
 and [see usage examples](https://github.com/jirikostiha/godot-sharp-some/tree/main/src/usage)?
 
 ## Setup

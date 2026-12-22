@@ -4,7 +4,7 @@
     {
       "src": [
         {
-          "src": "../../src/GodotSharpSome.Drawing2D",
+          "src": "../../src/code/GodotSharpSome.Drawing2D",
           "files": [
             "GodotSharpSome.Drawing2D.csproj"
           ]
@@ -42,7 +42,7 @@
     ],
     "resource": [
       {
-        "src": "../../src/GodotSharpSome.Drawing2D",
+        "src": "../../src/code/GodotSharpSome.Drawing2D",
         "files": [
           "icon.png"
         ]
