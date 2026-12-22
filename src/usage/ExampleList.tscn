@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://sihgimi7npo3"]
+[gd_scene load_steps=28 format=3 uid="uid://sihgimi7npo3"]
 
 [ext_resource type="Script" path="res://ExampleList.cs" id="1"]
 [ext_resource type="Script" path="res://Drawing2D/Rectangles.cs" id="2"]
@@ -25,6 +25,7 @@
 [ext_resource type="Script" path="res://Charts2D/LineCharts.cs" id="s_linecharts"]
 [ext_resource type="Script" path="res://Charts2D/ChartControls.cs" id="s_chartcontrols"]
 [ext_resource type="Script" path="res://Charts2D/CandlestickCharts.cs" id="s_candlestickcharts"]
+[ext_resource type="Script" path="res://TechnicalDrawing2D/Dimensions.cs" id="s_dimensions"]
 
 [sub_resource type="Curve2D" id="1"]
 _data = {
@@ -686,6 +687,27 @@ text = "Invert"
 custom_minimum_size = Vector2(100, 250)
 layout_mode = 2
 script = ExtResource("s_candlestickcharts")
+
+[node name="TechnicalDrawing2DHeading" type="Label" parent="VBoxContainer/ScrollContainer/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "TechnicalDrawing2D"
+
+[node name="Dimensions" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/Rows"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/Rows/Dimensions"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="VBoxContainer/ScrollContainer/Rows/Dimensions/HBoxContainer"]
+layout_mode = 2
+text = "Dimensions"
+
+[node name="Content" type="ColorRect" parent="VBoxContainer/ScrollContainer/Rows/Dimensions"]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+size_flags_horizontal = 0
+script = ExtResource("s_dimensions")
 
 [connection signal="pressed" from="VBoxContainer/Header/HeaderItems/AnimateAll" to="." method="_on_AnimateAll_pressed"]
 [connection signal="pressed" from="VBoxContainer/Header/HeaderItems/InvertAll" to="." method="_on_InvertAll_pressed"]

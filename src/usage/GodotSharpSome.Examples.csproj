@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\code\GodotSharpSome.Charts2D\GodotSharpSome.Charts2D.csproj" />
+    <ProjectReference Include="..\code\GodotSharpSome.TechnicalDrawing2D\GodotSharpSome.TechnicalDrawing2D.csproj" />
   </ItemGroup>
 </Project>
