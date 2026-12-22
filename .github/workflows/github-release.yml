@@ -48,7 +48,7 @@ jobs:
       deployments: write
     with:
       ref: ${{ inputs.tag || github.ref_name }}
-      project: src/quality/GodotSharpSome.Drawing2D.Benchmarks
+      project: src/quality/GodotSharpSome.Drawing2D__Benchmarks
       # runtime of the net10.0 benchmarks; the SDK is the one in global.json
       dotnet-version: "10.0.x"
 

@@ -37,11 +37,11 @@
     <File Path="../README.md" />
   </Folder>
   <Folder Name="/quality/">
-    <Project Path="quality/GodotSharpSome.Drawing2D.Benchmarks/GodotSharpSome.Drawing2D.Benchmarks.csproj">
+    <Project Path="quality/GodotSharpSome.Drawing2D__Benchmarks/GodotSharpSome.Drawing2D__Benchmarks.csproj">
       <BuildType Solution="ExportDebug|*" Project="Debug" />
       <BuildType Solution="ExportRelease|*" Project="Release" />
     </Project>
-    <Project Path="quality/GodotSharpSome.Drawing2D.Tests/GodotSharpSome.Drawing2D.Tests.csproj">
+    <Project Path="quality/GodotSharpSome.Drawing2D__Tests/GodotSharpSome.Drawing2D__Tests.csproj">
       <BuildType Solution="ExportDebug|*" Project="Debug" />
       <BuildType Solution="ExportRelease|*" Project="Release" />
     </Project>

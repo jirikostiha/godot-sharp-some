@@ -26,7 +26,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="GodotSharpSome.Drawing2D.Tests" />
+    <InternalsVisibleTo Include="GodotSharpSome.Drawing2D__Tests" />
   </ItemGroup>
 
   <ItemGroup>
