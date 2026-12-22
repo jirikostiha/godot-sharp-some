@@ -1,17 +1,17 @@
-﻿namespace GodotSharpSome.Charts2D
+namespace GodotSharpSome.Charts2D;
+
+/// <summary> Data drawn in a chart. </summary>
+public abstract class Series
 {
-    using System;
-    using System.Collections.Generic;
+    /// <summary> Name in the legend; a series with no name is not there. </summary>
+    public string? Name { get; set; }
 
-    public abstract record Series<T> : SeriesInfo
-    {
-        protected Series(Func<T, float>? xValueGetter = null)
-        {
-            XValueGetter = xValueGetter;
-        }
+    /// <summary> Color of the lines and points. </summary>
+    public Color Color { get; set; } = Colors.Gray;
 
-        protected Func<T, float>? XValueGetter { get; set; }
+    /// <summary> Number of the items. </summary>
+    public abstract int Count { get; }
 
-        public IList<T> Data { get; set; } = new List<T>();
-    }
+    /// <summary> Lowest and highest values of an item. </summary>
+    internal abstract (Vector2 Min, Vector2 Max) RangeOf(int index);
 }

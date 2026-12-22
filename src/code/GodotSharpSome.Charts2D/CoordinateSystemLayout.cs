@@ -1,0 +1,124 @@
+using System.Runtime.InteropServices;
+
+namespace GodotSharpSome.Charts2D;
+
+/// <summary> Geometry of a coordinate system: the plot between the axes, their scales and ticks. </summary>
+public sealed class CoordinateSystemLayout
+{
+    internal const float TickLength = 4;
+
+    /// <summary> Length of the axes behind the plot, with the arrow heads. </summary>
+    internal const float ArrowLength = 16;
+
+    /// <summary> Space between texts, and between a text and a tick. </summary>
+    internal const float TextGap = 3;
+
+    private readonly List<double> _values = [];
+    private readonly List<AxisTick> _xTicks = [];
+    private readonly List<AxisTick> _yTicks = [];
+    private readonly List<float> _xLines = [];
+    private readonly List<float> _yLines = [];
+
+    /// <summary> Area between the axes, where the values are drawn. </summary>
+    public Rect2 Plot { get; private set; }
+
+    /// <summary> Scale of the horizontal axis. </summary>
+    public AxisScale X { get; private set; }
+
+    /// <summary> Scale of the vertical axis, which points up. </summary>
+    public AxisScale Y { get; private set; }
+
+    /// <summary> Ticks of the horizontal axis, from left to right. </summary>
+    public IReadOnlyList<AxisTick> XTicks => _xTicks;
+
+    /// <summary> Ticks of the vertical axis, from bottom to top. </summary>
+    public IReadOnlyList<AxisTick> YTicks => _yTicks;
+
+    /// <summary> Lines across the plot at the ticks. </summary>
+    public GridLayout Grid { get; } = new();
+
+    /// <summary> Canvas position of a point given by its values. </summary>
+    public Vector2 Map(Vector2 point) => new(X.Map(point.X), Y.Map(point.Y));
+
+    /// <summary> Values at a canvas position, such as that of the mouse. </summary>
+    public Vector2 Unmap(Vector2 position) => new(X.Unmap(position.X), Y.Unmap(position.Y));
+
+    /// <summary> Fit the axes with their texts into the area. </summary>
+    internal void Arrange(Rect2 area, CoordinateSystemOptions options, TextMeasure xText, TextMeasure yText)
+    {
+        var (xAxis, yAxis) = (options.XAxis, options.YAxis);
+
+        // the height needs only the heights of the texts, the width then the texts of the vertical axis
+        var top = area.Position.Y + ArrowLength + (yAxis.Title.Length > 0 ? yText.Height : 0);
+        var bottom = Math.Max(top, area.End.Y - TickLength
+            - (xAxis.MaxTickParts > 0 ? xText.Height : 0) - (xAxis.Title.Length > 0 ? xText.Height : 0));
+        Y = new AxisScale(yAxis.Min, yAxis.Max, bottom, top);
+        FillTicks(_yTicks, yAxis, Y, yText, isVertical: true);
+
+        var left = area.Position.X + TickLength + TextGap + LongestText(_yTicks);
+        var right = Math.Max(left, area.End.X - ArrowLength);
+        X = new AxisScale(xAxis.Min, xAxis.Max, left, right);
+        FillTicks(_xTicks, xAxis, X, xText, isVertical: false);
+
+        Plot = new Rect2(left, top, right - left, bottom - top);
+
+        FillLines(_xLines, _xTicks);
+        FillLines(_yLines, _yTicks);
+        // the values go up, the lines of a grid down
+        _yLines.Reverse();
+        Grid.SetLines(Plot, CollectionsMarshal.AsSpan(_xLines), CollectionsMarshal.AsSpan(_yLines));
+    }
+
+    private void FillTicks(List<AxisTick> ticks, AxisOptions axis, AxisScale scale, TextMeasure text, bool isVertical)
+    {
+        ticks.Clear();
+        if (!AxisScale.IsValid(axis.Min, axis.Max))
+        {
+            return;
+        }
+
+        var previousStep = 0d;
+        for (int parts = axis.MaxTickParts; parts > 0; parts--)
+        {
+            var step = AxisTicks.Step((double)axis.Max - axis.Min, parts);
+            if (step == previousStep)
+            {
+                continue;
+            }
+
+            previousStep = step;
+            AxisTicks.Fill(_values, axis.Min, axis.Max, step);
+            ticks.Clear();
+            foreach (var value in _values)
+            {
+                var label = AxisTicks.Format(value, step);
+                ticks.Add(new AxisTick(scale.Map((float)value), label, text.Width(label)));
+            }
+
+            var textLength = isVertical ? text.Height : LongestText(ticks);
+            if ((float)step * scale.UnitLength >= textLength + TextGap)
+            {
+                return;
+            }
+        }
+
+        // not even two ticks have room for their texts
+        ticks.Clear();
+    }
+
+    private static float LongestText(List<AxisTick> ticks)
+    {
+        var width = 0f;
+        foreach (var tick in ticks)
+            width = Math.Max(width, tick.TextWidth);
+
+        return width;
+    }
+
+    private static void FillLines(List<float> lines, List<AxisTick> ticks)
+    {
+        lines.Clear();
+        foreach (var tick in ticks)
+            lines.Add(tick.Position);
+    }
+}

@@ -36,6 +36,12 @@ Tables of texts with columns as wide as their longest text, from rows of texts o
 Header, alignment and minimum width of columns, and the lines and cell patterns of grids.
 Drawn on any canvas item by `TableVisualizer`, or as the control `DrawnTable`.
 
+## Charts
+
+Coordinate systems with ticks at round values, names and units of axes, and lines across the plot.  
+Line series and candlesticks over your own items, cut at the border of the plot, with a legend and ranges fitted to the data.
+Drawn on any canvas item by `ChartVisualizer`, or as the controls `Chart` and `CoordinateSystem`.
+
 ---
 
 ## Visual Previews

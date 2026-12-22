@@ -1,85 +1,64 @@
-﻿namespace GodotSharpSome.Charts2D
+namespace GodotSharpSome.Charts2D;
+
+/// <summary> Candlesticks. </summary>
+public abstract class CandleSeriesBase : Series
 {
-    using Godot;
-    using System;
-    using System.Collections.Generic;
+    /// <summary> Fill of the rising candles. </summary>
+    public Color RisingColor { get; set; } = Colors.SeaGreen;
 
-    public interface ICandleSeries
+    /// <summary> Fill of the falling candles. </summary>
+    public Color FallingColor { get; set; } = Colors.IndianRed;
+
+    /// <summary> Cross the body by a line in the direction of the values instead of the fill, to tell the candles apart in one color. </summary>
+    public bool IsCrossed { get; set; }
+
+    /// <summary> Width of the body in the values of the horizontal axis. </summary>
+    public float BodyWidth { get; set; } = 0.6f;
+
+    /// <summary> Candle at the index with its horizontal value. </summary>
+    public abstract (float X, Candle Candle) this[int index] { get; }
+
+    internal override (Vector2 Min, Vector2 Max) RangeOf(int index)
     {
-        IEnumerable<(float X, Candle Candle)> Candles { get; }
+        var (x, candle) = this[index];
+
+        return (new Vector2(x - BodyWidth / 2, candle.Low), new Vector2(x + BodyWidth / 2, candle.High));
     }
+}
 
-    public record CandleSeries<T> : Series<T>, ICandleSeries
+/// <summary> Candlesticks one unit of the horizontal axis apart. </summary>
+public class CandleSeries : CandleSeriesBase
+{
+    /// <summary> Candles from the first one, at zero. </summary>
+    public IReadOnlyList<Candle> Data { get; set; } = [];
+
+    public override int Count => Data.Count;
+
+    public override (float X, Candle Candle) this[int index] => (index, Data[index]);
+}
+
+/// <summary> Candlesticks of any items. </summary>
+/// <param name="x"> Gets the horizontal value; the index of the item when null. </param>
+/// <param name="candle"> Gets the candle. </param>
+public class CandleSeries<T>(Func<T, float>? x, Func<T, Candle> candle) : CandleSeriesBase
+{
+    /// <summary> Series of items one unit of the horizontal axis apart. </summary>
+    public CandleSeries(Func<T, Candle> candle)
+        : this(null, candle)
+    { }
+
+    /// <summary> Items the candles are taken from. </summary>
+    public IReadOnlyList<T> Data { get; set; } = [];
+
+    public override int Count => Data.Count;
+
+    public override (float X, Candle Candle) this[int index]
     {
-        private Func<T, float> _lowGetter;
-
-        private Func<T, float> _openGetter;
-
-        private Func<T, float> _closeGetter;
-
-        private Func<T, float> _highGetter;
-
-        public CandleSeries(Func<T, float> lowGetter, Func<T, float> highGetter, Func<T, float> openGetter, Func<T, float> closeGetter)
-            : this(null, lowGetter, highGetter, openGetter, closeGetter)
-        {}
-
-        public CandleSeries(Func<T, float>? xValueGetter, Func<T, float> lowGetter, Func<T, float> highGetter, Func<T, float> openGetter, Func<T, float> closeGetter)
-            : base(xValueGetter)
+        get
         {
-            _lowGetter = lowGetter;
-            _highGetter = highGetter;
-            _openGetter = openGetter;
-            _closeGetter = closeGetter;
-        }
+            var item = Data[index];
 
-        /// <summary>
-        /// Get scaled value
-        /// </summary>
-        public Candle this[int index]
-        {
-            get => new()
-            {
-                Low = _lowGetter(Data[index]),
-                High = _highGetter(Data[index]),
-                Open = _openGetter(Data[index]),
-                Close = _closeGetter(Data[index])
-            };
-        }
-
-        public IEnumerable<(float X, Candle Candle)> Candles
-        {
-            get
-            {
-                for (int i = 0; i < Data.Count; i++)
-                {
-                    yield return (
-                        XValueGetter is null ? i : XValueGetter(Data[i]),
-                        new Candle()
-                        {
-                            Low = _lowGetter(Data[i]),
-                            High = _highGetter(Data[i]),
-                            Open = _openGetter(Data[i]),
-                            Close = _closeGetter(Data[i])
-                        });
-                };
-            }
-        }
-    }
-
-    public record CandleSeries : Series<(float X, Candle Candle)>, ICandleSeries
-    {
-        /// <summary>
-        /// Get scaled value
-        /// </summary>
-        public Candle this[int index] => Data[index].Candle;
-
-        public IEnumerable<(float X, Candle Candle)> Candles
-        {
-            get
-            {
-                for (int i = 0; i < Data.Count; i++)
-                    yield return Data[i];
-            }
+            return (x?.Invoke(item) ?? index, candle(item));
         }
     }
 }
