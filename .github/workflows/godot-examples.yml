@@ -8,7 +8,7 @@ on:
   push:
     paths:
       - "src/**"
-      - "!src/**.sln"
+      - "!src/**.slnx"
       - ".github/workflows/godot-examples.yml"
 
 concurrency:
