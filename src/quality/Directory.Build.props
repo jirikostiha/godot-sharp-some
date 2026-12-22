@@ -21,6 +21,8 @@
     <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
     <PackageReference Include="xunit.runner.visualstudio" />
     <PackageReference Include="xunit.v3" />
+    <Using Include="Godot" />
+    <Using Include="Xunit" />
   </ItemGroup>
 
 </Project>

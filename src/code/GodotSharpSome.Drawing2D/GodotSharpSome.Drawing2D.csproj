@@ -1,41 +1,12 @@
 <Project Sdk="Godot.NET.Sdk/4.8.0">
 
-  <Import Project="$(RepoRoot)product.props" />
-  <Import Project="$(RepoRoot)product_version.props" />
-  <Import Project="$(RepoRoot)participants.props" />
-
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <EnableDynamicLoading>true</EnableDynamicLoading>
-    <AnalysisLevel>latest-recommended</AnalysisLevel>
-    <LangVersion>13</LangVersion>
-    <NoWarn>CS1591</NoWarn>
-    <SignAssembly>True</SignAssembly>
-
-    <GenerateDocumentationFile>True</GenerateDocumentationFile>
-    <IsAotCompatible>true</IsAotCompatible>
-
     <Title>Godot Sharp 2D Drawing Extensions</Title>
     <Description>Set of drawing extensions for Godot engine.</Description>
     <PackageTags> godot; drawing; csharp; 2D; game-dev</PackageTags>
-    <PackageProjectUrl>https://jirikostiha.github.io/godot-sharp-some/</PackageProjectUrl>
-    <PackageTags>godot; drawing; csharp; 2D; game-dev</PackageTags>
-    <PackageProjectUrl>https://github.com/jirikostiha/godot-sharp-some</PackageProjectUrl>
-    <PackageIcon>icon.png</PackageIcon>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageIcon>icon.png</PackageIcon>
-    <PackageReadmeFile>readme.md</PackageReadmeFile>
   </PropertyGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="$(MSBuildProjectName)__Tests" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="icon.png">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
     <None Include="$(RepoRoot)skills\godot-sharp-some\SKILL.md">
       <Link>skills\godot-sharp-some\SKILL.md</Link>
       <Pack>true</Pack>
