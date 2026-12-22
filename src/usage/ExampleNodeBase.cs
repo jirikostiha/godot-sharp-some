@@ -5,11 +5,10 @@ namespace GodotSharpSome.Drawing2D.Examples;
 
 public partial class ExampleNodeBase : ColorRect
 {
-    public ExampleNodeBase()
-    {
-        Font = default;
-    }
-
+    public Color TextColor { get; set; } = Colors.Black;
+    public Color LineColor { get; set; } = Colors.Black;
+    public Color LineColor2 { get; set; } = Colors.Orange;
+    public Color AreaColor { get; set; } = Colors.Gray;
 
     protected static int Margin { get; set; } = 10;
     protected static int RawRowHeight { get; set; } = 100;
