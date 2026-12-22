@@ -55,8 +55,10 @@ public class ExampleCoverageTest
             .ToList();
     }
 
+    /// <summary> An override goes by its base function, which is the one the compiler calls. </summary>
     private static string FullName(MethodBase method)
     {
+        method = (method as MethodInfo)?.GetBaseDefinition() ?? method;
         var type = method.DeclaringType!;
 
         return $"{(type.IsGenericType ? type.GetGenericTypeDefinition() : type).Name}.{method.Name}";

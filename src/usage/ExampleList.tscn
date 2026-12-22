@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://sihgimi7npo3"]
+[gd_scene load_steps=27 format=3 uid="uid://sihgimi7npo3"]
 
 [ext_resource type="Script" path="res://ExampleList.cs" id="1"]
 [ext_resource type="Script" path="res://Drawing2D/Rectangles.cs" id="2"]
@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://Tables/Tables.cs" id="s_tables"]
 [ext_resource type="Script" path="res://Tables/TableControl.cs" id="s_tablecontrol"]
 [ext_resource type="Script" path="res://Charts2D/LineCharts.cs" id="s_linecharts"]
+[ext_resource type="Script" path="res://Charts2D/ChartControls.cs" id="s_chartcontrols"]
 [ext_resource type="Script" path="res://Charts2D/CandlestickCharts.cs" id="s_candlestickcharts"]
 
 [sub_resource type="Curve2D" id="1"]
@@ -638,6 +639,30 @@ custom_minimum_size = Vector2(100, 250)
 layout_mode = 2
 script = ExtResource("s_linecharts")
 
+[node name="ChartControls" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/Rows"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/Rows/ChartControls"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="VBoxContainer/ScrollContainer/Rows/ChartControls/HBoxContainer"]
+layout_mode = 2
+text = "Chart controls"
+
+[node name="Animate" type="Button" parent="VBoxContainer/ScrollContainer/Rows/ChartControls/HBoxContainer"]
+layout_mode = 2
+tooltip_text = "Toggle animation"
+text = "Animate"
+
+[node name="Invert" type="Button" parent="VBoxContainer/ScrollContainer/Rows/ChartControls/HBoxContainer"]
+layout_mode = 2
+text = "Invert"
+
+[node name="Content" type="ColorRect" parent="VBoxContainer/ScrollContainer/Rows/ChartControls" groups=["ExampleContents"]]
+custom_minimum_size = Vector2(100, 250)
+layout_mode = 2
+script = ExtResource("s_chartcontrols")
+
 [node name="CandlestickCharts" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/Rows"]
 layout_mode = 2
 
@@ -705,5 +730,7 @@ script = ExtResource("s_candlestickcharts")
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/TableControl/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/TableControl/Content" method="_on_Invert_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/LineCharts/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/LineCharts/Content" method="_on_Animate_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/LineCharts/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/LineCharts/Content" method="_on_Invert_pressed"]
+[connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/ChartControls/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/ChartControls/Content" method="_on_Animate_pressed"]
+[connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/ChartControls/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/ChartControls/Content" method="_on_Invert_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/CandlestickCharts/HBoxContainer/Animate" to="VBoxContainer/ScrollContainer/Rows/CandlestickCharts/Content" method="_on_Animate_pressed"]
 [connection signal="pressed" from="VBoxContainer/ScrollContainer/Rows/CandlestickCharts/HBoxContainer/Invert" to="VBoxContainer/ScrollContainer/Rows/CandlestickCharts/Content" method="_on_Invert_pressed"]
