@@ -86,8 +86,12 @@ public sealed class CoordinateSystemLayout
             return;
         }
 
+        // parts that have no room even for the gaps are not tried, so that a large maximum costs nothing
+        var minLength = (isVertical ? text.Height : 0) + TextGap;
+        var maxParts = (int)Math.Min(axis.MaxTickParts, Math.Ceiling((double)MathF.Abs(scale.End - scale.Start) / minLength));
+
         var previousStep = 0d;
-        for (int parts = axis.MaxTickParts; parts > 0; parts--)
+        for (int parts = maxParts; parts > 0; parts--)
         {
             var step = AxisTicks.Step((double)axis.Max - axis.Min, parts);
             if (step == previousStep)

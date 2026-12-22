@@ -52,6 +52,18 @@ public class CoordinateSystemLayoutTest
         Assert.True(last.Position + last.TextWidth / 2 <= area.End.X + 0.01f);
     }
 
+    [Fact]
+    public void Arrange_HugeMaxTickParts_OnlyTicksWithRoom()
+    {
+        var options = Options(100, 1);
+        (options.XAxis.MaxTickParts, options.YAxis.MaxTickParts) = (int.MaxValue, int.MaxValue);
+
+        var layout = Arrange(new Rect2(0, 0, 300, 200), options);
+
+        Assert.InRange(layout.XTicks.Count, 2, 100);
+        Assert.InRange(layout.YTicks.Count, 2, 20);
+    }
+
     [Theory]
     [InlineData(0)]
     [InlineData(5)]
