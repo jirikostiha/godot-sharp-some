@@ -81,6 +81,16 @@ public class SeriesGeometryTest
     }
 
     [Fact]
+    public void AppendPoints_RoundedOverBorder_Kept()
+    {
+        var points = new List<Vector2>();
+
+        SeriesGeometry.AppendPoints(points, new LineSeries { Data = [new(50, 100.005f), new(50, 100.02f)] }, s_layout);
+
+        Assert.Single(points);
+    }
+
+    [Fact]
     public void AppendCandles_Rising_WicksAndBody()
     {
         var (multiline, bodies) = AppendCandles(new Candle { Open = 20, High = 40, Low = 10, Close = 30 });

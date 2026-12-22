@@ -8,6 +8,9 @@ internal sealed class SeriesGeometry
     /// <summary> Points closer to the one before are left out; dense data then cost only what can be seen. </summary>
     private const float MinDistance = 0.5f;
 
+    /// <summary> Overlap of the border by a point still inside; the mapping may round a value at the end of an axis over it. </summary>
+    private const float BorderTolerance = 0.01f;
+
     /// <summary> Part of the line inside of the plot, appended at once, so that a pattern runs on across the points. </summary>
     private readonly List<Vector2> _run = [];
 
@@ -46,11 +49,12 @@ internal sealed class SeriesGeometry
     /// <summary> Append the positions of the points inside of the plot. </summary>
     public static void AppendPoints(List<Vector2> points, LineSeriesBase series, CoordinateSystemLayout layout)
     {
+        var area = layout.Plot.Grow(BorderTolerance);
         var count = series.Count;
         for (int i = 0; i < count; i++)
         {
             var point = layout.Map(series[i]);
-            if (Contains(layout.Plot, point))
+            if (Contains(area, point))
             {
                 points.Add(point);
             }
