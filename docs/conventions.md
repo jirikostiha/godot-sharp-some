@@ -13,7 +13,7 @@ Every commit to main branch follows [Conventional Commits](https://www.conventio
 * src - source code
   * code - source code of the libraries
   * quality - source code of tests and benchmarks
-  * usage - source code of examples
+  * usage - source code of examples, a folder per library
 * docs - documentation
 * skills - agent skill for using the library
 * cmd - auxiliary scripts
