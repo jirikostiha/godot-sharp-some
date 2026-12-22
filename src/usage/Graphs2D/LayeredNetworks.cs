@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 using GodotSharpSome.Drawing2D.Examples;
@@ -39,7 +40,7 @@ public partial class LayeredNetworks : ExampleNodeBase
             foreach (var layer in layers)
             {
                 for (int i = 0; i < layer.Length; i++)
-                    layer[i] = Mathf.Snapped(Mathf.Clamp(layer[i] + NextFloat(-0.1f, 0.1f), 0, 1), 0.1f);
+                    layer[i] = MathF.Round(Mathf.Clamp(layer[i] + NextFloat(-0.1f, 0.1f), 0, 1), 1);
             }
         }
     }
@@ -51,7 +52,7 @@ public partial class LayeredNetworks : ExampleNodeBase
         {
             layers[i] = new float[layerSizes[i]];
             for (int node = 0; node < layers[i].Length; node++)
-                layers[i][node] = Mathf.Snapped(NextUin(), 0.1f);
+                layers[i][node] = MathF.Round(NextUin(), 1);
         }
 
         var visualizer = new LayeredNetworkVisualizer(this);
