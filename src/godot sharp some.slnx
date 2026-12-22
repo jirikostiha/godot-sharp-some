@@ -53,7 +53,9 @@
     <File Path="../participants.props" />
     <File Path="../product.props" />
     <File Path="../product_version.props" />
-    <File Path="directory.build.props" />
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
   </Folder>
   <Folder Name="/usage/">
     <Project Path="usage/GodotSharpSome.Examples.csproj">
