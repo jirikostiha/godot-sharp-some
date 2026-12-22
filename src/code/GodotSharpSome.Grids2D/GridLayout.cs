@@ -191,7 +191,8 @@ public sealed class GridLayout
         }
     }
 
-    private static float Total(ReadOnlySpan<float> weights, string name)
+    /// <summary> Sum of the weights; throws when they cannot divide an area. </summary>
+    internal static float Total(ReadOnlySpan<float> weights, string name)
     {
         var total = 0f;
         foreach (var weight in weights)
