@@ -6,15 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\code\GodotSharpSome.Charts2D\GodotSharpSome.Charts2D.csproj" />
-    <ProjectReference Include="..\code\GodotSharpSome.TechnicalDrawing2D\GodotSharpSome.TechnicalDrawing2D.csproj" />
-  </ItemGroup>
-  <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <EnableDynamicLoading>true</EnableDynamicLoading>
-    <LangVersion>latest</LangVersion>
-  </PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\code\GodotSharpSome.Drawing2D\GodotSharpSome.Drawing2D.csproj" />
     <ProjectReference Include="..\code\GodotSharpSome.Graphs2D\GodotSharpSome.Graphs2D.csproj" />
+    <ProjectReference Include="..\code\GodotSharpSome.TechnicalDrawing2D\GodotSharpSome.TechnicalDrawing2D.csproj" />
   </ItemGroup>
 </Project>
