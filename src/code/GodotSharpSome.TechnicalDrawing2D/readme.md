@@ -2,9 +2,23 @@
 
 Dimensions and sheets of technical drawings for Godot engine, drawn on any `CanvasItem`.
 
-- `TechDrawingBuilder` - linear, radius, diameter and angular dimensions, leaders and center marks, with measured values
-- `MultilineDimensionExtension` - only the lines of dimensions, for your own `Multiline`
-- `SheetVisualizer` - frame with named zones and a title block
+## Installation
+
+For Godot 4.8 and .NET 10:
+
+```sh
+dotnet add package GodotSharpSome.TechnicalDrawing2D
+```
+
+## Contents
+
+| Type | Use for |
+| :--- | :------ |
+| `TechDrawingBuilder` | linear, radius, diameter and angular dimensions, leaders and center marks, with measured values |
+| `MultilineDimensionExtension` | only the lines of dimensions, for your own `Multiline` |
+| `SheetVisualizer` | frame with named zones and a title block |
+
+## Usage
 
 ```csharp
 private readonly TechDrawingBuilder _dimensions = new TechDrawingBuilder { Scale = 0.5f }
@@ -13,3 +27,11 @@ private readonly TechDrawingBuilder _dimensions = new TechDrawingBuilder { Scale
 
 public override void _Draw() => _dimensions.Draw(this);
 ```
+
+## Links
+
+[Examples](https://github.com/jirikostiha/godot-sharp-some/tree/main/src/usage/TechnicalDrawing2D) ·
+[Documentation](https://jirikostiha.github.io/godot-sharp-some/) ·
+[Changelog](https://github.com/jirikostiha/godot-sharp-some/releases) ·
+[Issues](https://github.com/jirikostiha/godot-sharp-some/issues) ·
+[License](https://github.com/jirikostiha/godot-sharp-some/blob/main/LICENSE)
