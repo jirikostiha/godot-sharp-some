@@ -1,110 +1,69 @@
 using Godot;
 using GodotSharpSome.Drawing2D;
-using GodotSharpSome.Grids2D;
 
-namespace GodotSharpSome.Examples;
+namespace GodotSharpSome.Grids2D.Examples;
 
+/// <summary> Position on a draughts board, with the moves of a bridge shot. </summary>
+/// <remarks> https://bonaludo.com/2019/04/04/draughts-tutorial-p-6-bridge-shot/ </remarks>
 public partial class Checkers : OrthogonalGrid
 {
-	private Multiline _ml1 = Multiline.FourLineTypes();
-	private Multiline _ml2 = Multiline.FourLineTypes();
+    private const float FigureRadius = 0.35f;
 
-	private static float FigureRadius = 18;
+    private static readonly int[] s_player1Figures = [2, 4, 6, 10, 17, 48, 51, 57];
+    private static readonly int[] s_player2Figures = [55, 66, 71, 75, 77, 93, 95, 97];
+    private static readonly (int From, int To)[] s_player1Moves = [(57, 35), (51, 73), (73, 55), (44, 8)];
+    private static readonly (int From, int To)[] s_player2Moves = [(55, 46), (71, 62), (75, 64), (66, 44)];
 
-	public Checkers()
-	{
-		Options = new() { RowCount = 10, ColumnCount = 10 };
-		VOptions = OrthogonalGridVOptions.CreateCheckPattern(Colors.DarkGray, Colors.LightGray);
-	}
+    private readonly Multiline _multiline = new();
 
-	[Export] public Color Player1Color { get; set; } = Colors.White;
-	[Export] public Color Player2Color { get; set; } = Colors.Black;
-
-
-    public override void _Draw()
-	{
-		base._Draw();
-		DrawNumbers();
-		//https://bonaludo.com/2019/04/04/draughts-tutorial-p-6-bridge-shot/
-
-		DrawSetup();
-		DrawMoves();
-	}
-
-	private void DrawPlayer1Figure(int column, int row)
-	{
-		this.DrawCircleRegion(GetTileCenter(column, row), FigureRadius, Player1Color);
-		//this.DrawCircleRegion(GetCellCenter(column - 1, row - 1), 12, new Color(0.1f, 0.1f, 0.15f));
-	}
-
-    private void DrawPlayer2Figure(int column, int row)
-	{
-		this.DrawCircleRegion(GetTileCenter(column, row), FigureRadius, Player2Color);
-	}
-
-    private void DrawMoves()
-	{
-		_ml1.Clear();
-		_ml2.Clear();
-
-		AppendPlayer2Move(55, 46);
-		AppendPlayer1Move(57, 35);
-		AppendPlayer2Move(71, 62);
-		AppendPlayer1Move(51, 73);
-		AppendPlayer2Move(75, 64);
-		AppendPlayer1Move(73, 55);
-		AppendPlayer2Move(66, 44);
-		AppendPlayer1Move(44, 8);
-
-        DrawMultiline(_ml1.Points(), Player1Color, 3);
-        DrawMultiline(_ml2.Points(), Player2Color, 2);
-	}
-
-	private void AppendPlayer1Move(int from, int to) => _ml1.AppendArrow(GetTileCenter(from) + Vector2.One * 3, GetTileCenter(to) + Vector2.One * 3);
-	private void AppendPlayer2Move(int from, int to) => _ml2.AppendArrow(GetTileCenter(from) - Vector2.One * 3, GetTileCenter(to) - Vector2.One * 3);
-
-
-    private void DrawSetup()
+    public Checkers()
     {
-        DrawPlayer1Figure(2, 1);
-        DrawPlayer1Figure(4, 1);
-        DrawPlayer1Figure(6, 1);
-        DrawPlayer1Figure(10, 1);
-        DrawPlayer1Figure(7, 2);
-        DrawPlayer1Figure(8, 5);
-        DrawPlayer1Figure(1, 6);
-        DrawPlayer1Figure(7, 6);
-
-        DrawPlayer2Figure(5, 6);
-        DrawPlayer2Figure(6, 7);
-        DrawPlayer2Figure(1, 8);
-        DrawPlayer2Figure(5, 8);
-        DrawPlayer2Figure(7, 8);
-        DrawPlayer2Figure(3, 10);
-        DrawPlayer2Figure(5, 10);
-        DrawPlayer2Figure(7, 10);
+        Columns = 10;
+        Rows = 10;
+        VOptions = GridVOptions.CreateCheckPattern(Colors.LightGray, Colors.DarkGray);
     }
 
-    private void DrawNumbers()
-	{
-		var number = 1;
-		for (int row = 1; row <= Options.RowCount; row++)
-		{
-			for (int column = 1; column <= Options.RowCount; column++)
-			{
-				//DrawCircle(GetTileCenter(column, row), 3, Colors.Orange);
-				//DrawCircle(GetTileCenter(column, row), 3, Colors.Red);
-				DrawString(ThemeDB.FallbackFont, GetTileOrigin(column, row) + Vector2.Down * 10, number++.ToString(),
-					HorizontalAlignment.Left, -1, 12, Colors.DarkSlateGray);
-			}
-		}
-	}
+    [Export] public Color Player1Color { get; set; } = Colors.White;
+    [Export] public Color Player2Color { get; set; } = Colors.Black;
 
-	private Vector2 GetTileCenter(int column, int row) => GetCellCenter(column - 1, row - 1);
+    public override void _Draw()
+    {
+        base._Draw();
 
-	private Vector2 GetTileCenter(int tileNumber) => GetCellCenter(tileNumber - 1);
+        for (int tile = 1; tile <= Columns * Rows; tile++)
+        {
+            var (column, row) = Layout.CellOfNumber(tile - 1);
+            DrawString(ThemeDB.FallbackFont, Layout.CellOrigin(column, row) + new Vector2(2, 11), tile.ToString(),
+                fontSize: 10, modulate: Colors.DarkSlateGray);
+        }
 
-    private Vector2 GetTileOrigin(int column, int row) => GetCellOrigin(column - 1, row - 1);
+        DrawFigures(s_player1Figures, Player1Color);
+        DrawFigures(s_player2Figures, Player2Color);
+        DrawMoves(s_player1Moves, Player1Color, Vector2.One * 3);
+        DrawMoves(s_player2Moves, Player2Color, Vector2.One * -3);
+    }
 
-    private Vector2 GetTileOrigin(int tileNumber) => GetCellOrigin(tileNumber - 1);
+    private void DrawFigures(int[] tiles, Color color)
+    {
+        var radius = FigureRadius * Layout.Cell(0, 0).Size.X;
+        foreach (var tile in tiles)
+            this.DrawCircleRegion(TileCenter(tile), radius, color);
+    }
+
+    private void DrawMoves((int From, int To)[] moves, Color color, Vector2 offset)
+    {
+        _multiline.Clear();
+        foreach (var (from, to) in moves)
+            _multiline.AppendArrow(TileCenter(from) + offset, TileCenter(to) + offset);
+
+        this.DrawMultiline(_multiline, color, 3);
+    }
+
+    /// <summary> Center of a tile; the tiles are numbered from one. </summary>
+    private Vector2 TileCenter(int tile)
+    {
+        var (column, row) = Layout.CellOfNumber(tile - 1);
+
+        return Layout.CellCenter(column, row);
+    }
 }

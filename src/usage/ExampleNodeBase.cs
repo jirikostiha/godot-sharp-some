@@ -10,7 +10,6 @@ public partial class ExampleNodeBase : ColorRect
     public Color LineColor2 { get; set; } = Colors.Orange;
     public Color AreaColor { get; set; } = Colors.Gray;
 
-
     protected static int Margin { get; set; } = 10;
     protected static int RawRowHeight { get; set; } = 100;
     protected static int RowHeight => RawRowHeight - 2 * Margin;
@@ -22,8 +21,6 @@ public partial class ExampleNodeBase : ColorRect
 
     protected static Vector2 RawCellSize => new(RawCellWidth, RawRowHeight);
     protected static Vector2 CellSize => new(CellWidth, RowHeight);
-
-    protected static Vector2 DrawableCellSize => new(CellWidth - Margin, RowHeight - Margin);
 
     protected static RandomNumberGenerator Rng { get; set; } = new();
 
@@ -94,6 +91,9 @@ public partial class ExampleNodeBase : ColorRect
     public int MiddleX(int column) => Convert.ToInt32((column - 0.5) * RawCellWidth);
 
     public int MiddleY() => Convert.ToInt32(0.5 * RawRowHeight);
+
+    /// <summary> Area of a cell inside of its margins. </summary>
+    public Rect2 CellArea(int column) => new(LeftBottom(column), CellSize);
 
     public Vector2 LeftBottom(int column) => new(Left(column), Bottom());
 

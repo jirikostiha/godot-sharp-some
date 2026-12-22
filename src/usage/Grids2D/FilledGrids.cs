@@ -5,81 +5,35 @@ namespace GodotSharpSome.Grids2D.Examples;
 
 public partial class FilledGrids : ExampleNodeBase
 {
-	private OrthogonalGridVisualizer _vizer;
+    private readonly GridLayout _layout = new();
+    private readonly GridVisualizer _visualizer;
 
-	private OrthogonalGridVOptions _collumnGridVoptions;
-
-	private OrthogonalGridVOptions _rowGridVoptions;
-
-	private OrthogonalGridVOptions _checkGridVoptions;
-
-    private OrthogonalGridVOptions _checkGridOverlapedVoptions;
+    private readonly GridVOptions _columns = GridVOptions.CreateColumnPattern(Colors.Wheat, Colors.DarkOrange);
+    private readonly GridVOptions _rows = GridVOptions.CreateRowPattern(Colors.LightSeaGreen);
+    private readonly GridVOptions _check = GridVOptions.CreateCheckPattern(Colors.Gray, Colors.White);
 
     public FilledGrids()
-	{
-		_vizer = new(this)
-		{
-			Size = CellSize
-		};
-
-		_collumnGridVoptions = OrthogonalGridVOptions.CreateColumnPattern(Colors.Wheat, Colors.DarkOrange);
-		_collumnGridVoptions.XLine.Color = LineColor;
-		_collumnGridVoptions.YLine.Color = LineColor;
-
-		_rowGridVoptions = OrthogonalGridVOptions.CreateRowPattern(Colors.LightSeaGreen);
-		_rowGridVoptions.XLine.Color = LineColor;
-		_rowGridVoptions.YLine.Color = LineColor;
-
-		_checkGridVoptions = OrthogonalGridVOptions.CreateCheckPattern(Colors.Black, Colors.White);
-		_checkGridVoptions.XLine.Color = LineColor;
-		_checkGridVoptions.YLine.Color = LineColor;
-
-        _checkGridOverlapedVoptions = OrthogonalGridVOptions.CreateCheckPattern(Colors.Black, Colors.White);
-        _checkGridOverlapedVoptions.XLine.Color = LineColor;
-        _checkGridOverlapedVoptions.YLine.Color = LineColor;
-        _checkGridOverlapedVoptions.Overlap = 10;
+    {
+        _visualizer = new(this);
     }
 
-	public override void _Draw()
-	{
-		DrawCollumnGrid(LeftBottom(1));
-
-		DrawRowGrid(LeftBottom(2));
-
-		DrawCheckGrid(LeftBottom(3));
-
-		DrawCheckGridOverlaped(LeftBottom(4));
-	}
-
-	private void DrawCollumnGrid(Vector2 origin)
-	{
-		_vizer.Position = origin;
-		_vizer.VOptions = _collumnGridVoptions;
-
-		_vizer.Draw(5, 4);
-	}
-
-	private void DrawRowGrid(Vector2 origin)
-	{
-		_vizer.Position = origin;
-		_vizer.VOptions = _rowGridVoptions;
-
-		_vizer.Draw(5, 4);
-	}
-
-	private void DrawCheckGrid(Vector2 origin)
-	{
-		_vizer.Position = origin;
-		_vizer.VOptions = _checkGridVoptions;
-
-		_vizer.Draw(5, 4);
-	}
-
-    private void DrawCheckGridOverlaped(Vector2 origin)
+    public override void _Draw()
     {
-        _vizer.Position = origin;
-        _vizer.VOptions = _checkGridOverlapedVoptions;
+        DrawGrid(_columns, _layout.SetUniform(CellArea(1), 5, 4));
+        DrawGrid(_rows, _layout.SetUniform(CellArea(2), 5, 4));
+        DrawGrid(_check, _layout.SetUniform(CellArea(3), 5, 4, overlap: 10));
 
-        _vizer.Draw(5, 4);
+        // columns and rows sized by weights
+        DrawGrid(_columns, _layout.SetWeighted(CellArea(4), [8, 12, 18, 22], [10, 15, 20]));
+        DrawGrid(_rows, _layout.SetWeighted(CellArea(5), [8, 12, 18, 22], [10, 15, 20]));
+        DrawGrid(_check, _layout.SetWeighted(CellArea(6), [8, 12, 18, 22], [10, 15, 20], overlap: 10));
+    }
+
+    private void DrawGrid(GridVOptions voptions, GridLayout layout)
+    {
+        voptions.XLine.Color = LineColor;
+        voptions.YLine.Color = LineColor;
+        _visualizer.VOptions = voptions;
+        _visualizer.Draw(layout);
     }
 }
