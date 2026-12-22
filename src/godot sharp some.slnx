@@ -50,6 +50,10 @@
       <BuildType Solution="ExportDebug|*" Project="Debug" />
       <BuildType Solution="ExportRelease|*" Project="Release" />
     </Project>
+    <Project Path="quality/GodotSharpSome.Examples__Tests/GodotSharpSome.Examples__Tests.csproj">
+      <BuildType Solution="ExportDebug|*" Project="Debug" />
+      <BuildType Solution="ExportRelease|*" Project="Release" />
+    </Project>
   </Folder>
   <Folder Name="/solution items/">
     <File Path="../.gitattributes" />

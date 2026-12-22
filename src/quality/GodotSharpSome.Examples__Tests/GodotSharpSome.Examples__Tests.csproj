@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\usage\GodotSharpSome.Examples.csproj" />
+  </ItemGroup>
+
+</Project>
