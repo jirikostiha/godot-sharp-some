@@ -91,6 +91,18 @@ public class SeriesGeometryTest
     }
 
     [Fact]
+    public void AppendCandles_NoBodyWidth_WicksDrawn()
+    {
+        var multiline = Multiline.FourLineTypes();
+        var series = new CandleSeries<Candle>(_ => 50, c => c) { BodyWidth = 0, Data = [new Candle { Open = 20, High = 40, Low = 10, Close = 30 }] };
+
+        SeriesGeometry.AppendCandles(multiline, [], series, s_layout);
+
+        Assert.Contains(Map(50, 40), multiline.Points());
+        Assert.Contains(Map(50, 10), multiline.Points());
+    }
+
+    [Fact]
     public void AppendCandles_Rising_WicksAndBody()
     {
         var (multiline, bodies) = AppendCandles(new Candle { Open = 20, High = 40, Low = 10, Close = 30 });

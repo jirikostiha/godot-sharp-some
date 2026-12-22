@@ -79,7 +79,7 @@ internal sealed class SeriesGeometry
             var bottom = layout.Y.Map(Math.Min(candle.Open, candle.Close));
 
             // the comparisons are false for a value that is not a number, too
-            if (!(left < right && low >= plot.Position.Y && high <= plot.End.Y && top <= bottom))
+            if (!(left <= right && low >= plot.Position.Y && high <= plot.End.Y && top <= bottom))
             {
                 continue;
             }
