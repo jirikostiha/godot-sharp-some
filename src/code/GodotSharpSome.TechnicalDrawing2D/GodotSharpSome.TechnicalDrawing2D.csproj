@@ -1,36 +1,17 @@
-<Project Sdk="Godot.NET.Sdk/4.0.3">
+<Project Sdk="Godot.NET.Sdk/4.8.0">
 
-	<Import Project="$(RepoRoot)product.props" />
-	<Import Project="$(RepoRoot)product_version.props" />
-	<Import Project="$(RepoRoot)participants.props" />
+  <PropertyGroup>
+    <Title>Godot Sharp 2D Technical Drawing</Title>
+    <Description>Dimensions and sheets of technical drawings for Godot engine.</Description>
+    <PackageTags>godot; drawing; dimensions; technical-drawing; csharp; 2D; game-dev</PackageTags>
+  </PropertyGroup>
 
-	<PropertyGroup>
-		<TargetFramework>net6.0</TargetFramework>
-		<EnableDynamicLoading>true</EnableDynamicLoading>
-		<LangVersion>latest</LangVersion>
-		<AnalysisLevel>latest-recommended</AnalysisLevel>
-		<Nullable>enable</Nullable>
-		<NoWarn>CS1591</NoWarn>
+  <ItemGroup>
+    <None Include="readme.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
-		<GenerateDocumentationFile>True</GenerateDocumentationFile>
-		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
-
-		<Title>Godot Sharp Some - Technical Drawing 2D</Title>
-		<Description>Set of technical drawing extensions for Godot engine.</Description>
-		<PackageTags> godot; drawing; dimensions; csharp; 2D; game-dev</PackageTags>
-		<PackageProjectUrl>https://github.com/jirikostiha/godot-sharp-some</PackageProjectUrl>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-	</PropertyGroup>
-
-	<ItemGroup>
-	  <ProjectReference Include="..\GodotSharpSome.Drawing2D\GodotSharpSome.Drawing2D.csproj" />
-	</ItemGroup>
-
-	<!--<ItemGroup>
-		<None Include="icon.png">
-			<Pack>True</Pack>
-			<PackagePath>\</PackagePath>
-		</None>
-	</ItemGroup>-->
+  <ItemGroup>
+    <ProjectReference Include="..\GodotSharpSome.Tables\GodotSharpSome.Tables.csproj" />
+  </ItemGroup>
 
 </Project>

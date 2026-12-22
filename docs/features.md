@@ -42,6 +42,11 @@ Coordinate systems with ticks at round values, names and units of axes, and line
 Line series and candlesticks over your own items, cut at the border of the plot, with a legend and ranges fitted to the data.
 Drawn on any canvas item by `ChartVisualizer`, or as the controls `Chart` and `CoordinateSystem`.
 
+## Technical drawing
+
+Linear, radius, diameter and angular dimensions with measured values, leaders and center marks, by `TechDrawingBuilder`.  
+Sheet frame with named zones and a title block, by `SheetVisualizer`.
+
 ---
 
 ## Visual Previews
