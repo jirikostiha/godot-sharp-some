@@ -117,8 +117,14 @@ public static class MultilineDimensionExtension
             isRight ? HorizontalAlignment.Left : HorizontalAlignment.Right, VerticalAlignment.Center);
     }
 
-    /// <summary> Angle from the start to the end, in the direction of growing angles. </summary>
-    internal static float Sweep(float start, float end) => Mathf.PosMod(end - start, Mathf.Tau);
+    /// <summary> Angle from the start to the end, in the direction of growing angles; a full turn when they are whole turns apart. </summary>
+    internal static float Sweep(float start, float end)
+    {
+        var sweep = Mathf.PosMod(end - start, Mathf.Tau);
+
+        // the tolerance covers the rounding of a turn added to the start
+        return sweep < 1e-5f && MathF.Abs(end - start) > Mathf.Pi ? Mathf.Tau : sweep;
+    }
 
     private static bool IsInner(ArrowPlacement arrows, float length, DimensionStyle style) =>
         arrows == ArrowPlacement.Inner || (arrows == ArrowPlacement.Auto && length >= MinInnerLength * style.ArrowLength);

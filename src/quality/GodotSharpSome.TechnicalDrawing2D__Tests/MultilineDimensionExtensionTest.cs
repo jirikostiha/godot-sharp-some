@@ -105,6 +105,15 @@ public class MultilineDimensionExtensionTest
         Assert.True(points[^3].DistanceTo(middle) < points[^4].DistanceTo(middle));
     }
 
+    [Theory]
+    [InlineData(0, 0, 0)]
+    [InlineData(0, 360, 360)]
+    [InlineData(17, 377, 360)]
+    [InlineData(-90, 0, 90)]
+    [InlineData(270, 30, 120)]
+    public void Sweep(float start, float end, float expected) =>
+        Assert.Equal(expected, Mathf.RadToDeg(MultilineDimensionExtension.Sweep(Mathf.DegToRad(start), Mathf.DegToRad(end))), 0.01f);
+
     [Fact]
     public void Angular_NoRoom_ArcLongerThanAngle()
     {
