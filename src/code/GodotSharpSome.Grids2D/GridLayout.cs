@@ -1,5 +1,9 @@
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using Godot;
+using GodotSharpSome.Drawing2D;
 
 namespace GodotSharpSome.Grids2D;
 

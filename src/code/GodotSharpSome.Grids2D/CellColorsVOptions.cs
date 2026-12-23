@@ -1,3 +1,5 @@
+using Godot;
+
 namespace GodotSharpSome.Grids2D;
 
 /// <summary> Colors of the cells of a row; the first cell is odd. </summary>

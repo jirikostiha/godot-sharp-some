@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Grids2D;
 
 /// <summary> Draws a grid of any layout on a canvas item. </summary>

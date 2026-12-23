@@ -1,3 +1,6 @@
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Grids2D;
 
 /// <summary> Control filled by a grid; a derived class places its lines. </summary>

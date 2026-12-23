@@ -1,3 +1,6 @@
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Grids2D;
 
 /// <summary> Grid visualization options. </summary>

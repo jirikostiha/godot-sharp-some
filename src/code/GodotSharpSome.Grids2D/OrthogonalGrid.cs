@@ -1,3 +1,6 @@
+using System;
+using Godot;
+
 namespace GodotSharpSome.Grids2D;
 
 /// <summary> Control with a grid of cells of the same size. </summary>
