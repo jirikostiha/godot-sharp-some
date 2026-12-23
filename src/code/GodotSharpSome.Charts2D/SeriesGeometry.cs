@@ -18,6 +18,7 @@ internal sealed class SeriesGeometry
     public void AppendLine(Multiline multiline, LineSeriesBase series, CoordinateSystemLayout layout)
     {
         _run.Clear();
+        var plot = layout.Plot.Grow(BorderTolerance);
         Vector2? previous = null;
         var count = series.Count;
         for (int i = 0; i < count; i++)
@@ -37,7 +38,7 @@ internal sealed class SeriesGeometry
                     continue;
                 }
 
-                AppendSide(multiline, start, point, layout.Plot);
+                AppendSide(multiline, start, point, plot);
             }
 
             previous = point;
@@ -64,7 +65,7 @@ internal sealed class SeriesGeometry
     /// <summary> Append the lines of the candles by the current pen, and their bodies to fill. </summary>
     public static void AppendCandles(Multiline multiline, List<(Rect2 Body, bool IsRising)> bodies, CandleSeriesBase series, CoordinateSystemLayout layout)
     {
-        var plot = layout.Plot;
+        var plot = layout.Plot.Grow(BorderTolerance);
         var halfWidth = series.BodyWidth * layout.X.UnitLength / 2;
         Span<Vector2> corners = stackalloc Vector2[4];
         var count = series.Count;

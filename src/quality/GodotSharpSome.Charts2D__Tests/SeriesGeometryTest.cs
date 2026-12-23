@@ -24,6 +24,18 @@ public class SeriesGeometryTest
     }
 
     [Fact]
+    public void AppendLine_FlatRoundedOverBorder_Kept() =>
+        Assert.Equal(1, AppendLine(new(0, 100.005f), new(50, 100.005f)).Segments);
+
+    [Fact]
+    public void AppendCandles_FlatRoundedOverBorder_Kept()
+    {
+        var (_, bodies) = AppendCandles(new Candle { Open = 100.005f, High = 100.005f, Low = 100.005f, Close = 100.005f });
+
+        Assert.Single(bodies);
+    }
+
+    [Fact]
     public void AppendLine_BothEndsOutside_PartInside()
     {
         var multiline = AppendLine(new(-10, 50), new(110, 50));
@@ -184,7 +196,7 @@ public class SeriesGeometryTest
     private static void AssertPoints(Vector2[] expected, Multiline actual)
     {
         Assert.Equal(expected.Length, actual.Points().Length);
-        Assert.All(expected.Zip(actual.Points()), pair => Assert.True(pair.First.DistanceTo(pair.Second) < 0.01f, $"{pair}"));
+        Assert.All(expected.Zip(actual.Points()), pair => Assert.True(pair.First.DistanceTo(pair.Second) < 0.02f, $"{pair}"));
     }
 
     private static CoordinateSystemLayout CreateUnitLayout()
