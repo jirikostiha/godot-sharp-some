@@ -17,6 +17,8 @@ license: MIT
 
 - `Draw<Shape>(…, lineColor, regionColor)` for Circle, Ellipse, Triangle, Rectangle, RegularConvexPolygon;
   `…Outline` edge only (with `lineType:`), `…Region` fill only.
+- `DrawTiledRectangle(vertex1, vertex2, height, lineColor, new StackedBondOptions { XCount, YCount, OddColor, EvenColor })`:
+  checkerboard, tiles; `Multiline.AppendTiledRectangle` for its lines only.
 - `DrawPolyline(vertices, color, width, lineType, closed)`, `DrawDots`, `DrawString(font, position, text, angle, …)`.
 - Vertices into a span: `CanvasItemExtension.EllipseVertices`, `EllipticArcVertices`, `Multiline.RegularConvexPolygonVertices`.
 - `Vector2DExtension`: `Rotated(center, angle)`, `MirrorX`, `MirrorY`, `MirrorByPoints`.

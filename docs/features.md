@@ -7,6 +7,7 @@
 - Ellipse (outline, region, vertices) and elliptic arc (vertices)
 - Triangle (outline, region)
 - Rectangle (outline, region)
+- Tiled rectangle (stacked bond in two colors)
 - Regular convex polygon (outline, region)
 - Polyline, open or closed
 - Rotated string
@@ -17,7 +18,7 @@ All shapes and their regions can be antialiased.
 
 ## Multiline
 
-Dot(s), line, polyline, parallel lines, cross, arrow, vector, triangle, rectangle, regular convex polygon, circle, ellipse, arc, elliptic arc, mirroring, rotating.  
+Dot(s), line, polyline, parallel lines, cross, arrow, vector, triangle, rectangle, tiled rectangle, regular convex polygon, circle, ellipse, arc, elliptic arc, mirroring, rotating.  
 All with predefined or custom line types (solid, dotted, dashed, dash-dotted, or any pattern of dashes, dots and spaces by `PatternLine`).
 
 Points are drawn without a copy by `DrawMultiline(multiline, color)`.

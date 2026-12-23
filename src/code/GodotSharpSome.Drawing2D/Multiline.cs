@@ -663,6 +663,46 @@ public class Multiline
             2 * halfLength,
             vertices);
 
+    /// <summary>Append a rectangle divided into tiles, each line between them once.</summary>
+    /// <param name="vertex1"> The first vertex of the rectangle. </param>
+    /// <param name="vertex2"> The second vertex of the rectangle. </param>
+    /// <param name="height"> Distance of the other side from the side of these vertices; positive is on the left of its direction. </param>
+    /// <param name="xCount"> Number of the tiles between the vertices. </param>
+    /// <param name="yCount"> Number of the tiles along the height. </param>
+    public Multiline AppendTiledRectangle(Vector2 vertex1, Vector2 vertex2, float height, int xCount, int yCount)
+    {
+        if (xCount < 1 || yCount < 1)
+        {
+            return this;
+        }
+
+        AppendRectangle(vertex1, vertex2, height);
+
+        var (length, side) = (vertex2 - vertex1, vertex1.DirectionTo(vertex2).Orthogonal() * height);
+        for (int x = 1; x < xCount; x++)
+        {
+            var start = vertex1 + length * x / xCount;
+            AddLine(start, start + side);
+        }
+
+        for (int y = 1; y < yCount; y++)
+        {
+            var start = vertex1 + side * y / yCount;
+            AddLine(start, start + length);
+        }
+
+        return this;
+    }
+
+    /// <summary> Write the four vertices of a tile of a rectangle. </summary>
+    internal static void TileVertices(Vector2 vertex1, Vector2 vertex2, float height, int xCount, int yCount, int x, int y, Span<Vector2> vertices)
+    {
+        var step = (vertex2 - vertex1) / xCount;
+        var tileHeight = height / yCount;
+        var start = vertex1 + step * x + vertex1.DirectionTo(vertex2).Orthogonal() * tileHeight * y;
+        RectangleVertices(start, start + step, tileHeight, vertices);
+    }
+
     /// <summary>Append triangle determined by three points.</summary>
     public Multiline AppendTriangle(Vector2 a, Vector2 b, Vector2 c)
     {

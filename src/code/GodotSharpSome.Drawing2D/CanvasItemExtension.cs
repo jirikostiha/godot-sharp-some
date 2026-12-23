@@ -309,6 +309,44 @@ public static class CanvasItemExtension
         return canvas;
     }
 
+    /// <summary>Draw a rectangle divided into tiles.</summary>
+    /// <param name="canvas"> Target of the drawing. </param>
+    /// <param name="vertex1"> The first vertex of the rectangle. </param>
+    /// <param name="vertex2"> The second vertex of the rectangle. </param>
+    /// <param name="height"> Distance of the other side from the side of these vertices; positive is on the left of its direction. </param>
+    /// <param name="lineColor"> Color of the lines. </param>
+    /// <param name="tiling"> Numbers and colors of the tiles. </param>
+    /// <param name="lineWidth"> Width of the lines. </param>
+    /// <param name="antialiased"> Whether the lines are smooth. </param>
+    /// <returns> The canvas item, to chain drawing calls. </returns>
+    public static CanvasItem DrawTiledRectangle(this CanvasItem canvas, Vector2 vertex1, Vector2 vertex2, float height, Color lineColor,
+        StackedBondOptions tiling, float lineWidth = 1, bool antialiased = false)
+    {
+        if (tiling.XCount < 1 || tiling.YCount < 1)
+        {
+            return canvas;
+        }
+
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        for (int y = 0; y < tiling.YCount; y++)
+        {
+            for (int x = 0; x < tiling.XCount; x++)
+            {
+                if (((x + y) % 2 == 0 ? tiling.OddColor : tiling.EvenColor) is { } color)
+                {
+                    Multiline.TileVertices(vertex1, vertex2, height, tiling.XCount, tiling.YCount, x, y, vertices);
+                    canvas.DrawColoredPolygon(vertices, color, ReadOnlySpan<Vector2>.Empty, null);
+                }
+            }
+        }
+
+        // two points of each side and of each line between the tiles
+        var lines = new Multiline(ScratchPoints(2 * (tiling.XCount + tiling.YCount + 2)))
+            .AppendTiledRectangle(vertex1, vertex2, height, tiling.XCount, tiling.YCount);
+
+        return canvas.DrawMultiline(lines, lineColor, lineWidth, antialiased);
+    }
+
     /// <summary>Draw a perimeter of a regular convex polygon.</summary>
     public static CanvasItem DrawRegularConvexPolygonOutline(this CanvasItem canvas, Vector2 center, float radius, int verticesCount, float rotationAngle, Color lineColor,
         float lineWidth = 1, IStraightLineAppender? lineType = null, bool antialiased = false)
