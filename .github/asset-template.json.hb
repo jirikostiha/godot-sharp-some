@@ -1,6 +1,6 @@
 {
-  "title": "Godot Sharp Some",
-  "description": "C# libraries for drawing in Godot engine. Drawing2D: extensions of the custom drawing API, it simplifies script drawing. Grids2D: grids drawn on any CanvasItem or as a control. When updating from version 1.0.0, delete the folder src/GodotSharpSome.Drawing2D first: the library has moved to src/code/GodotSharpSome.Drawing2D.",
+  "title": "Godot Sharp Some - Drawing 2D",
+  "description": "A set of extensions for custom drawing API in Godot engine. It simplifies script drawing. When updating from version 1.0.0, delete the folder src/GodotSharpSome.Drawing2D first: the library has moved to src/code/GodotSharpSome.Drawing2D.",
   "category_id": "6",
   "godot_version": "4.8",
   "version_string": "{{env.VERSION}}",
