@@ -57,16 +57,16 @@ public sealed class CoordinateSystemLayout
 
         var left = area.Position.X + TickLength + TextGap + LongestText(_yTicks);
         var right = Math.Max(left, area.End.X - ArrowLength);
-        X = new AxisScale(xAxis.Min, xAxis.Max, left, right);
-        FillTicks(_xTicks, xAxis, X, xText, isVertical: false);
+        ArrangeX();
 
-        // the text of a tick at the end of the axis is centered on it, so half of it may reach behind the arrow
+        // the text of a tick at an end of the axis is centered on it, so half of it may reach out of the area
         var halfText = LongestText(_xTicks) / 2;
-        if (halfText > ArrowLength)
+        var (textLeft, textRight) = (area.Position.X + halfText, area.End.X - halfText);
+        if (textLeft > left || textRight < right)
         {
-            right = Math.Max(left, area.End.X - halfText);
-            X = new AxisScale(xAxis.Min, xAxis.Max, left, right);
-            FillTicks(_xTicks, xAxis, X, xText, isVertical: false);
+            left = Math.Max(left, textLeft);
+            right = Math.Max(left, Math.Min(right, textRight));
+            ArrangeX();
         }
 
         Plot = new Rect2(left, top, right - left, bottom - top);
@@ -76,6 +76,12 @@ public sealed class CoordinateSystemLayout
         // the values go up, the lines of a grid down
         _yLines.Reverse();
         Grid.SetLines(Plot, CollectionsMarshal.AsSpan(_xLines), CollectionsMarshal.AsSpan(_yLines));
+
+        void ArrangeX()
+        {
+            X = new AxisScale(xAxis.Min, xAxis.Max, left, right);
+            FillTicks(_xTicks, xAxis, X, xText, isVertical: false);
+        }
     }
 
     private void FillTicks(List<AxisTick> ticks, AxisOptions axis, AxisScale scale, TextMeasure text, bool isVertical)

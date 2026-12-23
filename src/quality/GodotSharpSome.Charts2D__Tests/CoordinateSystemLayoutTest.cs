@@ -53,6 +53,18 @@ public class CoordinateSystemLayoutTest
     }
 
     [Fact]
+    public void Arrange_LongFirstText_InArea()
+    {
+        var area = new Rect2(10, 0, 300, 200);
+        var options = Options(1000010, 1);
+        (options.XAxis.Min, options.YAxis.MaxTickParts) = (1000000, 0);
+
+        var first = Arrange(area, options).XTicks[0];
+
+        Assert.True(first.Position - first.TextWidth / 2 >= area.Position.X - 0.01f);
+    }
+
+    [Fact]
     public void Arrange_HugeMaxTickParts_OnlyTicksWithRoom()
     {
         var options = Options(100, 1);
