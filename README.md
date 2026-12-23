@@ -31,6 +31,15 @@ Run `run-example.cmd` to build and start the examples in Godot.
 [d2d-025]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.25.0
 [d2d-019]: https://www.nuget.org/packages/GodotSharpSome.Drawing2D/0.19.3.1
 
+## Libraries
+
+| Library | Use for |
+| :------ | :------ |
+| [Drawing2D](https://github.com/jirikostiha/godot-sharp-some/blob/main/src/code/GodotSharpSome.Drawing2D/readme.md) | shapes, arrows, dots and lines of many types |
+| [Grids2D](https://github.com/jirikostiha/godot-sharp-some/blob/main/src/code/GodotSharpSome.Grids2D/readme.md) | grids on any `CanvasItem` or as a control; needs Drawing2D |
+
+Each library is a NuGet package of its own.
+
 ## Features
 
 Includes CanvasItem extensions for drawing various plane shapes and Multiline class extending possibilities of drawing API.
@@ -40,8 +49,7 @@ List of [features](https://github.com/jirikostiha/godot-sharp-some/blob/main/doc
 ![Shapes and connections](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/primitives_animation.gif)
 ![Dots, mirroring, strings and vectors](https://raw.githubusercontent.com/jirikostiha/godot-sharp-some/main/docs/images/dots_and_lines_animation.gif)
 
-Would you like to know [more about Drawing2D](https://github.com/jirikostiha/godot-sharp-some/blob/main/src/code/GodotSharpSome.Drawing2D/readme.md)
-and [see usage examples](https://github.com/jirikostiha/godot-sharp-some/tree/main/src/usage)?
+Would you like to [see usage examples](https://github.com/jirikostiha/godot-sharp-some/tree/main/src/usage)?
 
 ## Setup
 

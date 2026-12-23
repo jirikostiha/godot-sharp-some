@@ -4,9 +4,9 @@
     {
       "src": [
         {
-          "src": "../../src/code/GodotSharpSome.Drawing2D",
+          "src": "../../src/code",
           "files": [
-            "GodotSharpSome.Drawing2D.csproj"
+            "GodotSharpSome.*/*.csproj"
           ]
         }
       ],

@@ -40,8 +40,8 @@ The release is done only when every check passes:
 
 1. The Release workflow run of the tag succeeded in every job.
 2. The GitHub release exists, neither draft nor prerelease.
-3. NuGet: `https://api.nuget.org/v3-flatcontainer/godotsharpsome.drawing2d/<version>/godotsharpsome.drawing2d.<version>.nupkg`
-   returns 200. Validation and indexing take up to an hour; a push the log reports as done is not yet a published package.
+3. NuGet, for each library of `src/code/`: `https://api.nuget.org/v3-flatcontainer/<id>/<version>/<id>.<version>.nupkg`,
+   the id in lowercase, returns 200. Validation and indexing take up to an hour; a push the log reports as done is not yet a published package.
 4. Godot Asset Library: the release **updates** asset
    [1748](https://godotengine.org/asset-library/asset/1748), for every SDK line `4.x`; never create a new asset.
    `https://godotengine.org/asset-library/api/asset/edit?asset=1748` lists the new edit with the released
@@ -49,9 +49,10 @@ The release is done only when every check passes:
 
 ## GSSR-05 · Published content
 
+- The asset holds the Drawing2D library only (`.gitattributes`); the other libraries are on NuGet only.
 - `.github/asset-template.json.hb` states the `godot_version` of the line being released and links images
   and the icon through `{{env.DOWNLOAD_COMMIT}}` (DOC-08).
 - Previews are updated by their `preview_id`; a missing id fails the publish, so an old preview is deleted
   by hand on the asset's page.
-- The NuGet readme is the README with repository links pinned to the packed commit by the
-  `PackReadmePinnedToCommit` target in the library project (DOC-08).
+- The NuGet readme is the project's `readme.md` with repository links pinned to the packed commit by the
+  `PackReadmePinnedToCommit` target in `src/code/Directory.Build.targets` (DOC-08).

@@ -177,10 +177,10 @@
 #note: The built-in macro attribute 'binary' is equivalent to: [attr]binary -diff -merge -text
 graphify-out/graph.json merge=graphify
 
-# Godot Asset Library: one download with all libraries, without the build files.
+# Godot Asset Library: the download holds the Drawing2D library only, without the build files.
 /**                             export-ignore
 /src                            !export-ignore
 /src/code                       !export-ignore
-/src/code/**                    !export-ignore
-/src/code/Directory.Build.*     export-ignore
-/src/code/*/*.csproj            export-ignore
+/src/code/GodotSharpSome.Drawing2D            !export-ignore
+/src/code/GodotSharpSome.Drawing2D/**         !export-ignore
+/src/code/GodotSharpSome.Drawing2D/*.csproj   export-ignore

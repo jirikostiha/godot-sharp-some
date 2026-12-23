@@ -92,6 +92,9 @@ public partial class ExampleNodeBase : ColorRect
 
     public int MiddleY() => Convert.ToInt32(0.5 * RawRowHeight);
 
+    /// <summary> Area of a cell inside of its margins. </summary>
+    public Rect2 CellArea(int column) => new(LeftBottom(column), CellSize);
+
     public Vector2 LeftBottom(int column) => new(Left(column), Bottom());
 
     public Vector2 LeftTop(int column) => new(Left(column), Top());

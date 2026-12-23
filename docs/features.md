@@ -24,6 +24,12 @@ All with predefined or custom line types (solid, dotted, dashed, dash-dotted, or
 Points are drawn without a copy by `DrawMultiline(multiline, color)`.
 Dots, parallel lines, vectors and rotation angles are taken as arrays or spans, with no allocation.
 
+## Grids
+
+Orthogonal grids with cells of the same size, or columns and rows sized by weights, by sizes or by given positions.  
+Lines of predefined types, cells filled by row, column or check pattern, search of the cell under a point.
+Drawn on any canvas item by `GridVisualizer`, or as the controls `OrthogonalGrid` and `IrregularGrid`.
+
 ---
 
 ## Visual Previews

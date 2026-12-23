@@ -3,11 +3,10 @@ using System.Reflection.Metadata;
 using System.Reflection.Metadata.Ecma335;
 using System.Reflection.PortableExecutable;
 using GodotSharpSome.Drawing2D.Examples;
-using Xunit;
 
 namespace GodotSharpSome.Examples.Tests;
 
-/// <summary> Every drawing function of every library has an example. </summary>
+/// <summary> Every drawing function and control of every library has an example. </summary>
 public class ExampleCoverageTest
 {
     private static readonly Assembly s_examples = typeof(ExampleNodeBase).Assembly;
@@ -21,7 +20,7 @@ public class ExampleCoverageTest
 
     [Theory]
     [MemberData(nameof(Libraries))]
-    public void DrawingFunctions_AreCalledByExamples(string library)
+    public void DrawingFunctionsAndControls_AreUsedByExamples(string library)
     {
         var functions = DrawingFunctions(Assembly.Load(library)).ToHashSet();
 
@@ -33,9 +32,11 @@ public class ExampleCoverageTest
     private static IEnumerable<string> DrawingFunctions(Assembly library) =>
         library.GetExportedTypes()
             .Where(type => !typeof(Drawing2D.IStraightLineAppender).IsAssignableFrom(type))
-            .SelectMany(type => type.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
+            .SelectMany(type => type.GetMembers(BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly))
+            .OfType<MethodBase>()
             .Where(method => method.Name.StartsWith("Draw", StringComparison.Ordinal)
-                || method.Name.StartsWith("Append", StringComparison.Ordinal))
+                || method.Name.StartsWith("Append", StringComparison.Ordinal)
+                || (method.IsConstructor && !method.DeclaringType!.IsAbstract && method.DeclaringType.IsAssignableTo(typeof(Godot.CanvasItem))))
             .Select(FullName);
 
     private static IEnumerable<string> CalledFunctions()
@@ -49,12 +50,12 @@ public class ExampleCoverageTest
         return Enumerable.Range(1, count)
             .Select(row => MetadataTokens.GetToken(MetadataTokens.MemberReferenceHandle(row)))
             .Select(token => s_examples.ManifestModule.ResolveMember(token, genericArguments, genericArguments))
-            .OfType<MethodInfo>()
+            .OfType<MethodBase>()
             .Select(FullName)
             .ToList();
     }
 
-    private static string FullName(MethodInfo method)
+    private static string FullName(MethodBase method)
     {
         var type = method.DeclaringType!;
 

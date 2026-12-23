@@ -1,0 +1,40 @@
+<Project>
+
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <!-- Common properties of the packed libraries; a library adds its title, description, tags and dependencies. -->
+
+  <Import Project="$(RepoRoot)product.props" />
+  <Import Project="$(RepoRoot)product_version.props" />
+  <Import Project="$(RepoRoot)participants.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <LangVersion>13</LangVersion>
+    <NoWarn>CS1591</NoWarn>
+    <SignAssembly>True</SignAssembly>
+
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+
+    <PackageProjectUrl>https://jirikostiha.github.io/godot-sharp-some/</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>readme.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="$(MSBuildProjectName)__Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)GodotSharpSome.Drawing2D\icon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+      <Visible>False</Visible>
+    </None>
+  </ItemGroup>
+
+</Project>
