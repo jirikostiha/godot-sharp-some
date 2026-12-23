@@ -1,3 +1,5 @@
+using Godot;
+
 namespace GodotSharpSome.TechnicalDrawing2D;
 
 /// <summary> Proportions of dimensions. </summary>

@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using System.Globalization;
+using Godot;
+using GodotSharpSome.Drawing2D;
 
 namespace GodotSharpSome.TechnicalDrawing2D;
 

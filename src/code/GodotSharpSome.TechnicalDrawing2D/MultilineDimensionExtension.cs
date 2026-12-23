@@ -1,3 +1,7 @@
+using System;
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.TechnicalDrawing2D;
 
 /// <summary> Lines of dimensions (ISO 129), appended by the current pen; each method returns the place of the text. </summary>

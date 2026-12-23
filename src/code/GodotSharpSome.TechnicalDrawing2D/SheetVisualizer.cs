@@ -1,3 +1,7 @@
+using Godot;
+using GodotSharpSome.Drawing2D;
+using GodotSharpSome.Tables;
+
 namespace GodotSharpSome.TechnicalDrawing2D;
 
 /// <summary> Draws a drawing sheet on a canvas item: the frame with named zones, and the title block in its corner. </summary>
