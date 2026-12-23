@@ -29,6 +29,16 @@ public static class AxisTicks
     /// <summary> Fill the list by the multiples of the step from the minimum to the maximum, both included. </summary>
     public static void Fill(List<double> ticks, double min, double max, double step)
     {
+        if (!(step > 0) || !double.IsFinite(step))
+        {
+            throw new ArgumentOutOfRangeException(nameof(step), step, "The step must be positive and finite.");
+        }
+
+        if (!double.IsFinite(max - min))
+        {
+            throw new ArgumentOutOfRangeException(nameof(max), max, "The range must be finite.");
+        }
+
         ticks.Clear();
         var last = FloorIndex(max, step);
         for (var i = CeilingIndex(min, step); i <= last; i++)

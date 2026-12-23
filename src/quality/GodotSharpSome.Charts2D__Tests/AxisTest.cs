@@ -66,6 +66,15 @@ public class AxisTest
     }
 
     [Theory]
+    [InlineData(1, 10, 0)]
+    [InlineData(1, 10, -1)]
+    [InlineData(1, 10, double.NaN)]
+    [InlineData(1, 10, double.PositiveInfinity)]
+    [InlineData(1, double.PositiveInfinity, 1)]
+    public void Fill_InvalidArgument_Throws(double min, double max, double step) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => AxisTicks.Fill([], min, max, step));
+
+    [Theory]
     [InlineData(5, 1, "5")]
     [InlineData(0.30000000000000004, 0.1, "0.3")]
     [InlineData(1, 0.05, "1.00")]
