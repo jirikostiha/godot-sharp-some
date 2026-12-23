@@ -12,6 +12,11 @@ public partial class Rectangles : ExampleNodeBase
     private float _width, _nextWidth;
     private float _angle, _nextAngle;
 
+    private readonly StackedBondOptions _bricks = new() { XCount = 4, YCount = 2, OddColor = Colors.IndianRed };
+    private readonly StackedBondOptions _checkers = new() { XCount = 8, YCount = 8, OddColor = Colors.SandyBrown, EvenColor = Colors.SaddleBrown };
+
+    private readonly Multiline _multiline = new();
+
     private Queue<(float Length, float Width, float Angle)> _tracking = new();
 
     public Rectangles()
@@ -52,6 +57,16 @@ public partial class Rectangles : ExampleNodeBase
 
         // III
         this.DrawRectangle(Middle(3), _length, _width, _angle, LineColor, AreaColor, antialiased: true);
+
+        // IV, V
+        var side = new Vector2(_length, 0).Rotated(_angle);
+        this.DrawTiledRectangle(Middle(4) - side / 2, Middle(4) + side / 2, _width, LineColor, _bricks);
+        this.DrawTiledRectangle(LeftBottom(5), RightBottom(5), -CellWidth, LineColor, _checkers);
+
+        // VI
+        this.DrawMultiline(
+            _multiline.Clear().AppendTiledRectangle(Middle(6) - side / 2, Middle(6) + side / 2, _width, xCount: 5, yCount: 3),
+            LineColor);
 
         // I, II, III
         _DrawTracks(Middle(1), Middle(2), Middle(3));
