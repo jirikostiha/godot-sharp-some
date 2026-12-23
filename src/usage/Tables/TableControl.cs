@@ -28,7 +28,7 @@ public partial class TableControl : ExampleNodeBase
     {
         _table.VOptions.HeaderText.Color = _table.VOptions.BodyText.Color = TextColor;
         _table.VOptions.Grid.XLine.Color = LineColor;
-        _table.Refresh();
+        _table.QueueRedraw();
     }
 
     protected override void NextState(double delta)

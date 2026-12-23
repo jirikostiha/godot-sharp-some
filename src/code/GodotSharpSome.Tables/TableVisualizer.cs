@@ -17,7 +17,7 @@ public class TableVisualizer
     {
         Canvas = canvas;
         VOptions = voptions ?? new TableVOptions();
-        _gridVisualizer = new GridVisualizer(canvas, VOptions.Grid);
+        _gridVisualizer = new GridVisualizer(canvas);
     }
 
     protected CanvasItem Canvas { get; }
@@ -62,23 +62,14 @@ public class TableVisualizer
     public void Measure()
     {
         var margin = VOptions.TextMargin;
-        _content.MeasureColumns(_widths, WidthBy(VOptions.HeaderText), WidthBy(VOptions.BodyText), margin, VOptions.Columns);
+        _content.MeasureColumns(_widths, VOptions.HeaderText.WidthOf, VOptions.BodyText.WidthOf, margin, VOptions.Columns);
 
-        var bodyHeight = HeightOf(VOptions.BodyText);
+        var (headerHeight, bodyHeight) = (VOptions.HeaderText.LineHeight + 2 * margin, VOptions.BodyText.LineHeight + 2 * margin);
         _heights.Clear();
         for (int row = 0; row < _content.Rows; row++)
-            _heights.Add(row == 0 && _content.HasHeader ? HeightOf(VOptions.HeaderText) : bodyHeight);
+            _heights.Add(_content.IsHeader(row) ? headerHeight : bodyHeight);
 
         Place();
-
-        static Func<string, float> WidthBy(TextVOptions text)
-        {
-            var (font, size) = (text.FontOrFallback, text.FontSize);
-
-            return value => font.GetStringSize(value, fontSize: size).X;
-        }
-
-        float HeightOf(TextVOptions text) => text.FontOrFallback.GetHeight(text.FontSize) + 2 * margin;
     }
 
     /// <summary> Draw the table. </summary>
@@ -89,22 +80,23 @@ public class TableVisualizer
             return;
         }
 
+        var header = _layout.Cells(0, 0, _layout.Columns, 1);
+
         _gridVisualizer.VOptions = VOptions.Grid;
         _gridVisualizer.DrawCells(_layout);
         if (_content.HasHeader && VOptions.HeaderColor.A > 0)
         {
-            Canvas.DrawRect(_layout.Cells(0, 0, _layout.Columns, 1), VOptions.HeaderColor);
+            Canvas.DrawRect(header, VOptions.HeaderColor);
         }
 
         _gridVisualizer.DrawLines(_layout);
         if (_content.HasHeader && VOptions.HeaderLine is { } line)
         {
-            var area = _layout.Cells(0, 0, _layout.Columns, 1);
-            _gridVisualizer.DrawLine(area.Position with { Y = area.End.Y }, area.End, line);
+            _gridVisualizer.DrawLine(header.Position with { Y = header.End.Y }, header.End, line);
         }
 
         for (int row = 0; row < _content.Rows; row++)
-            DrawTexts(row, row == 0 && _content.HasHeader ? VOptions.HeaderText : VOptions.BodyText);
+            DrawTexts(row, _content.IsHeader(row) ? VOptions.HeaderText : VOptions.BodyText);
     }
 
     private void DrawTexts(int row, TextVOptions voptions)

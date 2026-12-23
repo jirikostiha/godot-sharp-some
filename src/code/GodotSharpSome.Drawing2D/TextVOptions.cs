@@ -14,4 +14,10 @@ public record TextVOptions
 
     /// <summary>The font to draw with.</summary>
     public Font FontOrFallback => Font ?? ThemeDB.FallbackFont;
+
+    /// <summary> Height of a line of the text. </summary>
+    public float LineHeight => FontOrFallback.GetHeight(FontSize);
+
+    /// <summary> Width of the text on one line. </summary>
+    public float WidthOf(string text) => FontOrFallback.GetStringSize(text, fontSize: FontSize).X;
 }

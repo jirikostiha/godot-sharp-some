@@ -13,6 +13,8 @@ internal sealed class TableContent
 
     public bool HasHeader { get; private set; }
 
+    public bool IsHeader(int row) => HasHeader && row == 0;
+
     public string this[int column, int row] => _texts[row * Columns + column];
 
     /// <summary> Shift of the text from the left of its column, margins left out, so that the text is aligned. </summary>
@@ -77,7 +79,7 @@ internal sealed class TableContent
             for (int row = 0; row < Rows; row++)
             {
                 var text = this[column, row];
-                var textWidth = text.Length == 0 ? 0 : row == 0 && HasHeader ? headerWidth(text) : bodyWidth(text);
+                var textWidth = text.Length == 0 ? 0 : IsHeader(row) ? headerWidth(text) : bodyWidth(text);
                 _textWidths[row * Columns + column] = textWidth;
                 width = Math.Max(width, textWidth);
             }
