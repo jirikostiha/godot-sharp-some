@@ -1,3 +1,5 @@
+using Godot;
+
 namespace GodotSharpSome.Drawing2D;
 
 /// <summary>Text visualization options.</summary>

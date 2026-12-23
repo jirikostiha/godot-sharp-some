@@ -1,3 +1,5 @@
+using System;
+
 namespace GodotSharpSome.Tables;
 
 /// <summary> Column of a table of items. </summary>

@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
 namespace GodotSharpSome.Tables;
 
 /// <summary> Texts of a table, read from the data once, so that a draw neither formats nor measures them. </summary>

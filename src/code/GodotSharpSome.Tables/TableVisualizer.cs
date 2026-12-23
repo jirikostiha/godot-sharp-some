@@ -1,4 +1,8 @@
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using Godot;
+using GodotSharpSome.Drawing2D;
+using GodotSharpSome.Grids2D;
 
 namespace GodotSharpSome.Tables;
 

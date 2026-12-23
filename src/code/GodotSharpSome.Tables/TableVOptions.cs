@@ -1,3 +1,8 @@
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+using GodotSharpSome.Grids2D;
+
 namespace GodotSharpSome.Tables;
 
 /// <summary> Table visualization options. </summary>

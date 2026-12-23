@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Grids2D;
+
 namespace GodotSharpSome.Tables;
 
 /// <summary> Control with a table of texts; its minimum size is that of the table. </summary>
