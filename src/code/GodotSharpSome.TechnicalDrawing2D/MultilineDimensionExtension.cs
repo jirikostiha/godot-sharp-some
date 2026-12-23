@@ -18,7 +18,7 @@ public static class MultilineDimensionExtension
         DimensionStyle style, ArrowPlacement arrows = ArrowPlacement.Auto)
     {
         var direction = point1.DirectionTo(point2);
-        var side = new Vector2(direction.Y, -direction.X) * (distance < 0 ? -1 : 1);
+        var side = direction.Orthogonal() * (distance < 0 ? -1 : 1);
         var length = MathF.Abs(distance);
         if (length > style.ExtensionGap)
         {
@@ -98,7 +98,7 @@ public static class MultilineDimensionExtension
         void AppendHead(float angle, int sign)
         {
             var normal = Vector2.FromAngle(angle);
-            multiline.AppendArrowHead(new Vector2(-normal.Y, normal.X) * sign, vertex + normal * radius, style.ArrowLength);
+            multiline.AppendArrowHead(normal.Orthogonal() * -sign, vertex + normal * radius, style.ArrowLength);
         }
     }
 
@@ -138,6 +138,6 @@ public static class MultilineDimensionExtension
             direction = -direction;
         }
 
-        return new TextPlacement(middle + new Vector2(direction.Y, -direction.X) * style.TextGap, direction.Angle());
+        return new TextPlacement(middle + direction.Orthogonal() * style.TextGap, direction.Angle());
     }
 }
