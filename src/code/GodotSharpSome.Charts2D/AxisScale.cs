@@ -1,3 +1,5 @@
+using System;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Maps the values of an axis to canvas coordinates and back. </summary>

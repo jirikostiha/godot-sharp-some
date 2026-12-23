@@ -1,3 +1,6 @@
+using System;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Measures of a text; the layout gets them apart from the font, which needs a running engine. </summary>

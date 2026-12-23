@@ -1,3 +1,5 @@
+using Godot;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Control with a coordinate system. </summary>

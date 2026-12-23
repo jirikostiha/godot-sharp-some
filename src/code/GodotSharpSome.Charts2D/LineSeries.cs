@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Points joined by a line; a point that is not a number makes a gap in it. </summary>

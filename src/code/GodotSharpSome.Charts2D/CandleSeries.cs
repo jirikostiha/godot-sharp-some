@@ -1,3 +1,7 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Candlesticks. </summary>

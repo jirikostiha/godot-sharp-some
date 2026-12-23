@@ -1,3 +1,5 @@
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Options of a coordinate system. </summary>

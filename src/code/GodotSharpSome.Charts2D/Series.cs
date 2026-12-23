@@ -1,3 +1,5 @@
+using Godot;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Data drawn in a chart. </summary>

@@ -1,3 +1,9 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+using GodotSharpSome.Tables;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Draws series of data in a coordinate system on a canvas item. </summary>

@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Control with series of data in a coordinate system. </summary>

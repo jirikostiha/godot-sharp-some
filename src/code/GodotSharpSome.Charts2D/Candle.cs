@@ -1,3 +1,5 @@
+using System;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Values in a period of time, such as prices. </summary>

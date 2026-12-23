@@ -1,3 +1,7 @@
+using Godot;
+using GodotSharpSome.Drawing2D;
+using GodotSharpSome.Grids2D;
+
 namespace GodotSharpSome.Charts2D;
 
 /// <summary> Draws a coordinate system on a canvas item: axes with ticks and names, and the lines across the plot. </summary>
