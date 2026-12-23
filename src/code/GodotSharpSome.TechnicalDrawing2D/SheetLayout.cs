@@ -21,10 +21,13 @@ public sealed class SheetLayout
     /// <param name="area"> The whole sheet. </param>
     /// <param name="columns"> Number of the zones along the sheet. </param>
     /// <param name="rows"> Number of the zones across the sheet. </param>
-    /// <param name="border"> Width of the border with the names of the zones. </param>
+    /// <param name="border"> Width of the border with the names of the zones; at most half of the sheet. </param>
     public SheetLayout Arrange(Rect2 area, int columns, int rows, float border)
     {
         ArgumentOutOfRangeException.ThrowIfGreaterThan(rows, MaxRows);
+
+        // a sheet too small for the border has an empty frame in its middle
+        border = Math.Min(border, Math.Max(0, Math.Min(area.Size.X, area.Size.Y)) / 2);
 
         Area = area;
         Zones.SetUniform(area.Grow(-border), columns, rows);

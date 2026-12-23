@@ -28,6 +28,19 @@ public class SheetLayoutTest
     public void Arrange_TooManyRows_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new SheetLayout().Arrange(new Rect2(0, 0, 10, 10), 1, 25, 1));
 
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(100, 15)]
+    public void Arrange_SmallerThanBorders_FrameInside(float width, float height)
+    {
+        var area = new Rect2(5, 5, width, height);
+
+        var frame = new SheetLayout().Arrange(area, 4, 3, border: 10).Zones.Area;
+
+        Assert.True(frame.Size.X >= 0 && frame.Size.Y >= 0);
+        Assert.True(area.Encloses(frame));
+    }
+
     [Fact]
     public void AppendLines_BorderFrameAndMarks()
     {
