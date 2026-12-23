@@ -1,7 +1,7 @@
 <Project Sdk="Godot.NET.Sdk/4.8.0">
 
   <PropertyGroup>
-    <Title>Godot Sharp 2D Drawing Extensions</Title>
+    <Title>Godot Sharp Some - Drawing 2D</Title>
     <Description>Set of drawing extensions for Godot engine.</Description>
     <PackageTags> godot; drawing; csharp; 2D; game-dev</PackageTags>
   </PropertyGroup>
