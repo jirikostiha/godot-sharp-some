@@ -1,3 +1,8 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Graphs2D;
 
 /// <summary> Geometry of a network of layers from top to bottom, each node connected with all the nodes of the next layer. </summary>

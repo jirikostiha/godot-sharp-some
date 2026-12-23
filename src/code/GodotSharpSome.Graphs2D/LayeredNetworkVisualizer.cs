@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Graphs2D;
 
 /// <summary> Draws a layered network, such as a neural one, on a canvas item. </summary>

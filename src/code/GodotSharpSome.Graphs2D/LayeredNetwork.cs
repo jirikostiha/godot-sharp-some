@@ -1,3 +1,7 @@
+using System.Collections.Generic;
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Graphs2D;
 
 /// <summary> Control with a layered network. </summary>

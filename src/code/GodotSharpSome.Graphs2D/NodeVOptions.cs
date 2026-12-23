@@ -1,3 +1,6 @@
+using Godot;
+using GodotSharpSome.Drawing2D;
+
 namespace GodotSharpSome.Graphs2D;
 
 /// <summary> Node visualization options. </summary>
