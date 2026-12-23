@@ -33,9 +33,12 @@ public partial class NetworkControl : ExampleNodeBase
     public override void _Draw()
     {
         var area = new Rect2(LeftBottom(1) + new Vector2(s_size.X + Margin, 0), s_size);
-        _layout.Arrange(area, _connected, maxNodeRadius: 10);
+        if (_layout.Arrange(area, _connected, maxNodeRadius: 10))
+        {
+            _layout.AppendConnections(_multiline.Clear());
+        }
 
-        this.DrawMultiline(_layout.AppendConnections(_multiline.Clear()), LineColor);
+        this.DrawMultiline(_multiline, LineColor);
 
         _network.ConnectionColor = AreaColor;
         foreach (var node in new[] { _network.InputNodeVOptions, _network.NodeVOptions, _network.OutputNodeVOptions })
