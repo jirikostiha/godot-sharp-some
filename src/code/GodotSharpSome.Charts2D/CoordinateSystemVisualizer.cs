@@ -74,8 +74,8 @@ public class CoordinateSystemVisualizer
 
         if (axis.Title.Length > 0)
         {
-            var width = font.GetStringSize(axis.Title, fontSize: fontSize).X;
-            var y = axis.MaxTickParts > 0 ? baseline + font.GetHeight(fontSize) : baseline;
+            var width = axis.Text.WidthOf(axis.Title);
+            var y = axis.MaxTickParts > 0 ? baseline + axis.Text.LineHeight : baseline;
             Canvas.DrawString(font, new Vector2(end.X - width, y), axis.Title, fontSize: fontSize, modulate: color);
         }
     }

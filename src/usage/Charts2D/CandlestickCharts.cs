@@ -68,8 +68,7 @@ public partial class CandlestickCharts : ExampleNodeBase
             return;
         }
 
-        foreach (var axis in new[] { chart.Options.XAxis, chart.Options.YAxis })
-            (axis.Line.Color, axis.Text.Color) = (LineColor, TextColor);
+        chart.Options.SetColors(LineColor, TextColor);
 
         chart.Series[0].Color = LineColor;
         chart.Draw();

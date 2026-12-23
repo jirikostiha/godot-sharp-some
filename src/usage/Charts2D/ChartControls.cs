@@ -37,9 +37,7 @@ public partial class ChartControls : ExampleNodeBase
         // the chart is a coordinate system too
         foreach (var system in new[] { _chart, _system })
         {
-            foreach (var axis in new[] { system.Options.XAxis, system.Options.YAxis })
-                (axis.Line.Color, axis.Text.Color) = (LineColor, TextColor);
-
+            system.Options.SetColors(LineColor, TextColor);
             system.Refresh();
         }
     }

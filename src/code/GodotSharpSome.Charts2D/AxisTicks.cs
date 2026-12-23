@@ -5,6 +5,9 @@ namespace GodotSharpSome.Charts2D;
 /// <summary> Round values to mark on an axis. </summary>
 public static class AxisTicks
 {
+    /// <summary> Part of a step within which a value lies on a tick; it is wider than the rounding of a float range. </summary>
+    private const double Tolerance = 1e-6;
+
     /// <summary> The smallest step of 1, 2 or 5 times a power of ten that divides the range into at most the given number of parts. </summary>
     public static double Step(double range, int maxParts)
     {
@@ -17,8 +20,8 @@ public static class AxisTicks
 
         var raw = range / maxParts;
         var power = Math.Pow(10, Math.Floor(Math.Log10(raw)));
-        // the tolerance, wider than the rounding of a float range, keeps a step that fits exactly
-        var multiple = raw / power * (1 - 1e-6);
+        // the tolerance keeps a step that fits exactly
+        var multiple = raw / power * (1 - Tolerance);
 
         return multiple <= 1 ? power : multiple <= 2 ? 2 * power : multiple <= 5 ? 5 * power : 10 * power;
     }
@@ -27,15 +30,16 @@ public static class AxisTicks
     public static void Fill(List<double> ticks, double min, double max, double step)
     {
         ticks.Clear();
-        var last = Math.Floor(max / step + 1e-6);
-        for (var i = Math.Ceiling(min / step - 1e-6); i <= last; i++)
+        var last = FloorIndex(max, step);
+        for (var i = CeilingIndex(min, step); i <= last; i++)
             ticks.Add(i == 0 ? 0 : i * step);
     }
 
     /// <summary> Text of a tick, with as many decimal places as its step needs. </summary>
     public static string Format(double value, double step)
     {
-        var decimals = Math.Max(0, -(int)Math.Floor(Math.Log10(step) + 1e-9));
+        var stepExponent = Exponent(step);
+        var decimals = Math.Max(0, -(int)stepExponent);
 
         if (decimals <= 6 && Math.Abs(value) < 1e7)
         {
@@ -43,8 +47,16 @@ public static class AxisTicks
         }
 
         // digits from the first one of the value to that of the step; a double has no more than 15
-        var digits = Math.Clamp(Math.Floor(Math.Log10(Math.Abs(value)) + 1e-9) - Math.Floor(Math.Log10(step) + 1e-9), 0, 15);
+        var digits = Math.Clamp(Exponent(Math.Abs(value)) - stepExponent, 0, 15);
 
         return value.ToString($"0.{new string('#', (int)digits)}E+0", CultureInfo.InvariantCulture);
     }
+
+    /// <summary> Number of steps from zero to the last tick that is not over the value. </summary>
+    internal static double FloorIndex(double value, double step) => Math.Floor(value / step + Tolerance);
+
+    /// <summary> Number of steps from zero to the first tick that is not under the value. </summary>
+    internal static double CeilingIndex(double value, double step) => Math.Ceiling(value / step - Tolerance);
+
+    private static double Exponent(double value) => Math.Floor(Math.Log10(value) + 1e-9);
 }

@@ -67,8 +67,7 @@ public partial class LineCharts : ExampleNodeBase
             return;
         }
 
-        foreach (var axis in new[] { chart.Options.XAxis, chart.Options.YAxis })
-            (axis.Line.Color, axis.Text.Color) = (LineColor, TextColor);
+        chart.Options.SetColors(LineColor, TextColor);
 
         chart.LegendText!.Color = TextColor;
         chart.Draw();

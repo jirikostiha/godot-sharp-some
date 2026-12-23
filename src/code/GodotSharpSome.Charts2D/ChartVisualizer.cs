@@ -121,8 +121,8 @@ public class ChartVisualizer : CoordinateSystemVisualizer
         }
 
         var step = AxisTicks.Step((double)max - min, Math.Max(axis.MaxTickParts, 1));
-        axis.Min = (float)(Math.Floor(min / step + 1e-6) * step);
-        axis.Max = (float)(Math.Ceiling(max / step - 1e-6) * step);
+        axis.Min = (float)(AxisTicks.FloorIndex(min, step) * step);
+        axis.Max = (float)(AxisTicks.CeilingIndex(max, step) * step);
     }
 
     private void DrawLine(LineSeriesBase series)

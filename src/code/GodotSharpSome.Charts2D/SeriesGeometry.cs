@@ -65,13 +65,13 @@ internal sealed class SeriesGeometry
     public static void AppendCandles(Multiline multiline, List<(Rect2 Body, bool IsRising)> bodies, CandleSeriesBase series, CoordinateSystemLayout layout)
     {
         var plot = layout.Plot;
+        var halfWidth = series.BodyWidth * layout.X.UnitLength / 2;
         Span<Vector2> corners = stackalloc Vector2[4];
         var count = series.Count;
         for (int i = 0; i < count; i++)
         {
             var (x, candle) = series[i];
             var center = layout.X.Map(x);
-            var halfWidth = series.BodyWidth * layout.X.UnitLength / 2;
             var left = Math.Max(center - halfWidth, plot.Position.X);
             var right = Math.Min(center + halfWidth, plot.End.X);
             var (high, low) = (layout.Y.Map(candle.High), layout.Y.Map(candle.Low));

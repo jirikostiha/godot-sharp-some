@@ -4,8 +4,7 @@ namespace GodotSharpSome.Charts2D;
 public partial class CoordinateSystem : ColorRect
 {
     private readonly CoordinateSystemVisualizer _visualizer;
-    private Vector2 _arrangedSize;
-    private bool _isArranged;
+    private Vector2? _arrangedSize;
 
     public CoordinateSystem()
         : this(null)
@@ -33,10 +32,10 @@ public partial class CoordinateSystem : ColorRect
         get
         {
             var size = Size;
-            if (!_isArranged || _arrangedSize != size)
+            if (_arrangedSize != size)
             {
                 _visualizer.Arrange(new Rect2(Vector2.Zero, size));
-                (_arrangedSize, _isArranged) = (size, true);
+                _arrangedSize = size;
             }
 
             return _visualizer.Layout;
@@ -60,7 +59,7 @@ public partial class CoordinateSystem : ColorRect
     /// <summary> Arrange and draw again. </summary>
     public void Refresh()
     {
-        _isArranged = false;
+        _arrangedSize = null;
         QueueRedraw();
     }
 
