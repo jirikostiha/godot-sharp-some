@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using Godot;
 
 namespace GodotSharpSome.Drawing2D;
 

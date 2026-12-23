@@ -1,4 +1,8 @@
-﻿namespace GodotSharpSome.Drawing2D;
+﻿using System;
+using System.Collections.Generic;
+using Godot;
+
+namespace GodotSharpSome.Drawing2D;
 
 /// <summary>Append line segment.</summary>
 public interface IStraightLineAppender

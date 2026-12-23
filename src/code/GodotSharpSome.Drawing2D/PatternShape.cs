@@ -1,3 +1,5 @@
+using System;
+
 namespace GodotSharpSome.Drawing2D;
 
 /// <summary> Sums of a pattern of dashes, dots and spaces, found once for all lines drawn by it. </summary>

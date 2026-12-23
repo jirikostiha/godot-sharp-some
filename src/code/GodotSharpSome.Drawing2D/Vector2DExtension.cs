@@ -1,4 +1,6 @@
-﻿namespace GodotSharpSome.Drawing2D;
+﻿using Godot;
+
+namespace GodotSharpSome.Drawing2D;
 
 public static class Vector2DExtension
 {

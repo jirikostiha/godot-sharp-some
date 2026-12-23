@@ -1,9 +1,11 @@
 namespace GodotSharpSome.Drawing2D;
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
+using Godot;
 using static Godot.Mathf;
 
 /// <summary>Multiline builder.</summary>

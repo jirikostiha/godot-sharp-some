@@ -1,7 +1,9 @@
 namespace GodotSharpSome.Drawing2D;
 
-using Godot;
+using System;
+using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using Godot;
 using static Godot.Mathf;
 
 public static class CanvasItemExtension
