@@ -5,8 +5,7 @@ public abstract partial class GridControl : ColorRect
 {
     private readonly GridVisualizer _visualizer;
     private readonly GridLayout _layout = new();
-    private bool _isLayoutValid;
-    private float _layoutOverlap;
+    private (Vector2 Size, float Overlap)? _arranged;
 
     protected GridControl()
     {
@@ -29,12 +28,11 @@ public abstract partial class GridControl : ColorRect
     {
         get
         {
-            var size = Size;
-            if (!_isLayoutValid || _layout.Area.Size != size || _layoutOverlap != VOptions.Overlap)
+            var (size, overlap) = (Size, VOptions.Overlap);
+            if (_arranged != (size, overlap))
             {
-                _layoutOverlap = VOptions.Overlap;
-                Arrange(_layout, new Rect2(Vector2.Zero, size), _layoutOverlap);
-                _isLayoutValid = true;
+                Arrange(_layout, new Rect2(Vector2.Zero, size), overlap);
+                _arranged = (size, overlap);
             }
 
             return _layout;
@@ -87,7 +85,7 @@ public abstract partial class GridControl : ColorRect
     /// <summary> Place the lines again before the next draw. </summary>
     protected void InvalidateLayout()
     {
-        _isLayoutValid = false;
+        _arranged = null;
         QueueRedraw();
     }
 }
