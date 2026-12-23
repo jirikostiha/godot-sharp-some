@@ -10,6 +10,8 @@ For Godot 4.8 and .NET 10:
 dotnet add package GodotSharpSome.Grids2D
 ```
 
+It brings [GodotSharpSome.Drawing2D](https://www.nuget.org/packages/GodotSharpSome.Drawing2D) with it.
+
 ## Contents
 
 | Type | Use for |
@@ -22,13 +24,19 @@ dotnet add package GodotSharpSome.Grids2D
 ## Usage
 
 ```csharp
-private readonly GridLayout _layout = new();
-private readonly GridVisualizer _grid;
+using Godot;
+using GodotSharpSome.Grids2D;
 
-public Board() => _grid = new GridVisualizer(this, GridVOptions.CreateCheckPattern(Colors.White, Colors.Black));
+public partial class Board : ColorRect
+{
+    private readonly GridLayout _layout = new();
+    private readonly GridVisualizer _grid;
 
-public override void _Draw() =>
-    _grid.Draw(_layout.SetUniform(new Rect2(Vector2.Zero, Size), columns: 8, rows: 8));
+    public Board() => _grid = new GridVisualizer(this, GridVOptions.CreateCheckPattern(Colors.White, Colors.Black));
+
+    public override void _Draw() =>
+        _grid.Draw(_layout.SetUniform(new Rect2(Vector2.Zero, Size), columns: 8, rows: 8));
+}
 ```
 
 ## Links
