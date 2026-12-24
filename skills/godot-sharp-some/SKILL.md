@@ -26,7 +26,8 @@ license: MIT
 ## Line types
 
 `SolidLine`, `DottedLine`, `DashedLine`, `DashDottedLine` (`.Default`), `new PatternLine(dash, space, …)` (dash `0` = dot,
-`.WithOffset`). Immutable. Constructors take **space first**, then dash. Dashes stretch so whole patterns fit.
+`.WithOffset`). Immutable. `DashedLine` and `DashDottedLine` take **space first**, then dash; `PatternLine` dash first.
+Dashes stretch so whole patterns fit.
 
 ## Multiline
 
