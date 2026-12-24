@@ -152,12 +152,24 @@ public class GridLayoutTest
         Assert.Equal(new Vector2I(1, 2), layout.CellOfNumber(9));
     }
 
-    [Fact]
-    public void CellOfNumber_NoColumns_Throws()
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(12)]
+    public void CellOfNumber_OutsideOfCells_Throws(int number)
     {
-        var layout = new GridLayout().SetLines(s_area, [30], []);
+        var layout = new GridLayout().SetUniform(s_area, 4, 3);
 
-        Assert.Throws<InvalidOperationException>(() => layout.CellOfNumber(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => layout.CellOfNumber(number));
+    }
+
+    [Theory]
+    [InlineData(new float[] { 30 }, new float[] { 20, 80 })]
+    [InlineData(new float[] { 10, 30 }, new float[] { })]
+    public void CellOfNumber_NoCells_Throws(float[] x, float[] y)
+    {
+        var layout = new GridLayout().SetLines(s_area, x, y);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => layout.CellOfNumber(0));
     }
 
     [Fact]

@@ -121,10 +121,14 @@ public sealed class GridLayout
         new((_x[column] + _x[column + 1]) / 2, (_y[row] + _y[row + 1]) / 2);
 
     /// <summary> Column and row of a cell numbered from zero along the rows. </summary>
-    /// <exception cref="InvalidOperationException"> The layout has no columns. </exception>
-    public Vector2I CellOfNumber(int number) => Columns > 0
-        ? new(number % Columns, number / Columns)
-        : throw new InvalidOperationException("A layout without columns has no numbered cells.");
+    /// <exception cref="ArgumentOutOfRangeException"> The layout has no cell of the number. </exception>
+    public Vector2I CellOfNumber(int number)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(number);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(number, (long)Columns * Rows);
+
+        return new(number % Columns, number / Columns);
+    }
 
     /// <summary> Find the cell under the point, such as the mouse position. </summary>
     /// <returns> False when the point is outside of the cells. </returns>
