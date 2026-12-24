@@ -7,6 +7,14 @@ public class GridVisualizerTest
     private static readonly GridLayout s_layout = new GridLayout().SetUniform(new Rect2(0, 0, 40, 30), 4, 3);
 
     [Fact]
+    public void VOptions_Null_Throws()
+    {
+        var visualizer = new GridVisualizer(null!);
+
+        Assert.Throws<ArgumentNullException>(() => visualizer.VOptions = null!);
+    }
+
+    [Fact]
     public void Fills_CheckPattern_FirstCellOdd()
     {
         var fills = Fills(GridVOptions.CreateCheckPattern(s_a, s_b));
