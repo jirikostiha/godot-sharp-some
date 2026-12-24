@@ -12,7 +12,6 @@
     <TargetFramework>net10.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
-    <LangVersion>13</LangVersion>
     <NoWarn>CS1591</NoWarn>
     <SignAssembly>True</SignAssembly>
 
