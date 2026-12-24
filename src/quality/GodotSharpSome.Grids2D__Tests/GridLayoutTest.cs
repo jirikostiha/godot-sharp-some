@@ -125,14 +125,18 @@ public class GridLayoutTest
         Assert.Equal(0, layout.Rows);
     }
 
-    [Fact]
-    public void SetLines_NotAscending_ThrowsAndKeepsLayout()
+    [Theory]
+    [InlineData(new float[] { 10, 30, 20 })]
+    [InlineData(new float[] { 10, float.NaN })]
+    [InlineData(new float[] { float.NaN })]
+    public void SetLines_NotAscending_ThrowsAndKeepsLayout(float[] lines)
     {
         var layout = new GridLayout().SetUniform(s_area, 4, 3);
 
-        Assert.Throws<ArgumentException>(() => layout.SetLines(s_area, [10, 30, 20], [20, 80]));
+        Assert.Throws<ArgumentException>(() => layout.SetLines(new Rect2(0, 0, 1, 1), lines, [20, 80]));
+        Assert.Throws<ArgumentException>(() => layout.SetLines(new Rect2(0, 0, 1, 1), [20, 80], lines));
 
-        Assert.Equal(4, layout.Columns);
+        AssertUnchanged(layout);
     }
 
     [Fact]

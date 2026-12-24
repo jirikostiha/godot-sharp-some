@@ -253,10 +253,13 @@ public sealed class GridLayout
 
     private static void EnsureAscending(ReadOnlySpan<float> values, string name)
     {
-        for (int i = 1; i < values.Length; i++)
+        var previous = float.NegativeInfinity;
+        foreach (var value in values)
         {
-            if (!(values[i] >= values[i - 1]))
-                throw new ArgumentException("The positions of the lines must be ascending.", name);
+            if (!(value >= previous))
+                throw new ArgumentException("The positions of the lines must be ascending numbers.", name);
+
+            previous = value;
         }
     }
 
