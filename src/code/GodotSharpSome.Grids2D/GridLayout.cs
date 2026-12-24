@@ -84,8 +84,12 @@ public sealed class GridLayout
     /// <param name="area"> Area the lines reach across. </param>
     /// <param name="x"> Positions of the vertical lines, ascending. </param>
     /// <param name="y"> Positions of the horizontal lines, ascending. </param>
+    /// <exception cref="ArgumentException"> The positions are not ascending. </exception>
     public GridLayout SetLines(Rect2 area, ReadOnlySpan<float> x, ReadOnlySpan<float> y)
     {
+        // both checked first, so that a wrong position leaves the layout as it was
+        EnsureAscending(x, nameof(x));
+        EnsureAscending(y, nameof(y));
         Area = area;
         Fill(_x, x);
         Fill(_y, y);
@@ -112,7 +116,10 @@ public sealed class GridLayout
         new((_x[column] + _x[column + 1]) / 2, (_y[row] + _y[row + 1]) / 2);
 
     /// <summary> Column and row of a cell numbered from zero along the rows. </summary>
-    public Vector2I CellOfNumber(int number) => new(number % Columns, number / Columns);
+    /// <exception cref="InvalidOperationException"> The layout has no columns. </exception>
+    public Vector2I CellOfNumber(int number) => Columns > 0
+        ? new(number % Columns, number / Columns)
+        : throw new InvalidOperationException("A layout without columns has no numbered cells.");
 
     /// <summary> Find the cell under the point, such as the mouse position. </summary>
     /// <returns> False when the point is outside of the cells. </returns>
@@ -151,8 +158,14 @@ public sealed class GridLayout
         }
 
         var index = lines.BinarySearch(value);
+        if (index < 0)
+            return ~index - 1;
 
-        return index >= 0 ? index : ~index - 1;
+        // a zero weight makes lines coincide; the point belongs to the cell after the last of them, which has a size
+        while (lines[index + 1] == value)
+            index++;
+
+        return index;
     }
 
     /// <summary> Start and size of the cells inside of the overlap; an area too small for it leaves none. </summary>
@@ -221,6 +234,15 @@ public sealed class GridLayout
         lines.Add(start);
         foreach (var size in sizes)
             lines.Add(start += size);
+    }
+
+    private static void EnsureAscending(ReadOnlySpan<float> values, string name)
+    {
+        for (int i = 1; i < values.Length; i++)
+        {
+            if (!(values[i] >= values[i - 1]))
+                throw new ArgumentException("The positions of the lines must be ascending.", name);
+        }
     }
 
     private static void Fill(List<float> lines, ReadOnlySpan<float> values)

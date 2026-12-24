@@ -20,7 +20,15 @@ public class GridVisualizer
     protected CanvasItem Canvas { get; }
 
     /// <summary> Visualization options. </summary>
-    public GridVOptions VOptions { get; set; }
+    public GridVOptions VOptions
+    {
+        get;
+        set
+        {
+            System.ArgumentNullException.ThrowIfNull(value);
+            field = value;
+        }
+    }
 
     /// <summary> Draw the cells and the lines over them. </summary>
     public void Draw(GridLayout layout)

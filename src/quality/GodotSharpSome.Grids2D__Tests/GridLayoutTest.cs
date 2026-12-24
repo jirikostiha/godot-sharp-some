@@ -95,6 +95,16 @@ public class GridLayoutTest
     }
 
     [Fact]
+    public void SetLines_NotAscending_ThrowsAndKeepsLayout()
+    {
+        var layout = new GridLayout().SetUniform(s_area, 4, 3);
+
+        Assert.Throws<ArgumentException>(() => layout.SetLines(s_area, [10, 30, 20], [20, 80]));
+
+        Assert.Equal(4, layout.Columns);
+    }
+
+    [Fact]
     public void Cells_BlockOfCells()
     {
         var layout = new GridLayout().SetUniform(s_area, 4, 3);
@@ -109,6 +119,23 @@ public class GridLayoutTest
         var layout = new GridLayout().SetUniform(s_area, 4, 3);
 
         Assert.Equal(new Vector2I(1, 2), layout.CellOfNumber(9));
+    }
+
+    [Fact]
+    public void CellOfNumber_NoColumns_Throws()
+    {
+        var layout = new GridLayout().SetLines(s_area, [30], []);
+
+        Assert.Throws<InvalidOperationException>(() => layout.CellOfNumber(0));
+    }
+
+    [Fact]
+    public void TryGetCell_OnTheLinesOfAZeroWeight_CellAfterThem()
+    {
+        var layout = new GridLayout().SetWeighted(s_area, [1, 0, 1], [1]);
+
+        Assert.True(layout.TryGetCell(new Vector2(60, 30), out var cell));
+        Assert.Equal(new Vector2I(2, 0), cell);
     }
 
     [Theory]
