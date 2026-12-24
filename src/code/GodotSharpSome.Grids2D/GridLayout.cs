@@ -72,12 +72,12 @@ public sealed class GridLayout
     }
 
     /// <summary> Lay out columns and rows of the given sizes from the origin. </summary>
-    /// <exception cref="ArgumentException"> A size is negative. </exception>
+    /// <exception cref="ArgumentException"> A size is negative or not a number, or the sum is not finite. </exception>
     public GridLayout SetSizes(Vector2 origin, ReadOnlySpan<float> columnWidths, ReadOnlySpan<float> rowHeights)
     {
         // both checked first, so that a wrong size leaves the layout as it was
-        EnsureNotNegative(columnWidths, nameof(columnWidths));
-        EnsureNotNegative(rowHeights, nameof(rowHeights));
+        Sum(columnWidths, nameof(columnWidths));
+        Sum(rowHeights, nameof(rowHeights));
         Accumulate(_x, origin.X, columnWidths);
         Accumulate(_y, origin.Y, rowHeights);
         Area = new Rect2(origin, _x[^1] - origin.X, _y[^1] - origin.Y);
@@ -216,14 +216,11 @@ public sealed class GridLayout
     /// <summary> Sum of the weights; throws when they cannot divide an area. </summary>
     internal static float Total(ReadOnlySpan<float> weights, string name)
     {
-        EnsureNotNegative(weights, name);
-        var total = 0f;
-        foreach (var weight in weights)
-            total += weight;
+        var total = Sum(weights, name);
 
-        return weights.IsEmpty || (total > 0 && float.IsFinite(total))
+        return weights.IsEmpty || total > 0
             ? total
-            : throw new ArgumentException("The sum of the weights must be positive and finite.", name);
+            : throw new ArgumentException("The sum of the weights must be positive.", name);
     }
 
     private static void Accumulate(List<float> lines, float start, ReadOnlySpan<float> sizes)
@@ -235,13 +232,19 @@ public sealed class GridLayout
             lines.Add(start += size);
     }
 
-    private static void EnsureNotNegative(ReadOnlySpan<float> values, string name)
+    /// <summary> Sum of sizes or weights; throws when one is negative or not a number, or the sum is not finite. </summary>
+    private static float Sum(ReadOnlySpan<float> values, string name)
     {
+        var sum = 0f;
         foreach (var value in values)
         {
             if (!(value >= 0))
-                throw new ArgumentException("The sizes and weights must not be negative.", name);
+                throw new ArgumentException("The sizes and weights must be numbers that are not negative.", name);
+
+            sum += value;
         }
+
+        return float.IsFinite(sum) ? sum : throw new ArgumentException("The sum of the sizes or weights must be finite.", name);
     }
 
     private static void EnsureAscending(ReadOnlySpan<float> values, string name)

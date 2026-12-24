@@ -104,13 +104,15 @@ public class GridLayoutTest
     [Theory]
     [InlineData(-5)]
     [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
     public void SetSizes_WrongSize_ThrowsAndKeepsLayout(float size)
     {
         var layout = new GridLayout().SetUniform(s_area, 4, 3);
 
+        Assert.Throws<ArgumentException>(() => layout.SetSizes(Vector2.Zero, [10, size], [10]));
         Assert.Throws<ArgumentException>(() => layout.SetSizes(Vector2.Zero, [10], [10, size]));
 
-        Assert.Equal(4, layout.Columns);
+        AssertUnchanged(layout);
     }
 
     [Fact]
@@ -196,5 +198,12 @@ public class GridLayoutTest
 
         Assert.Equal([new(10, 30), new(110, 30), new(10, 70), new(110, 70)], horizontal);
         Assert.Equal([new(20, 20), new(20, 80), new(100, 20), new(100, 80)], vertical);
+    }
+
+    private static void AssertUnchanged(GridLayout layout)
+    {
+        Assert.Equal(s_area, layout.Area);
+        Assert.Equal([10, 35, 60, 85, 110], layout.X.ToArray());
+        Assert.Equal([20, 40, 60, 80], layout.Y.ToArray());
     }
 }
