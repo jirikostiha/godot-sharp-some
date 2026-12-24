@@ -35,6 +35,23 @@ public class GridLayoutTest
         Assert.Equal([5, 5, 5], layout.X.ToArray());
     }
 
+    [Fact]
+    public void SetUniform_OverlapNotANumber_NoOverlap()
+    {
+        var layout = new GridLayout().SetUniform(s_area, 2, 1, overlap: float.NaN);
+
+        Assert.Equal([10, 60, 110], layout.X.ToArray());
+    }
+
+    [Fact]
+    public void NegativeAreaSize_LinesAscending()
+    {
+        var area = new Rect2(110, 80, -100, -60);
+
+        Assert.Equal([10, 60, 110], new GridLayout().SetUniform(area, 2, 1).X.ToArray());
+        Assert.Equal([10, 60, 110], new GridLayout().SetWeighted(area, [1, 1], [1]).X.ToArray());
+    }
+
     [Theory]
     [InlineData(0, 1)]
     [InlineData(1, 0)]

@@ -176,7 +176,7 @@ public sealed class GridLayout
     /// <summary> Start and size of the cells inside of the overlap; an area too small for it leaves none. </summary>
     private static (float Start, float Size) Inner(float start, float size, float overlap)
     {
-        overlap = Math.Clamp(overlap, 0, Math.Max(size, 0) / 2);
+        overlap = overlap > 0 ? Math.Min(overlap, size / 2) : 0;
 
         return (start + overlap, size - 2 * overlap);
     }
