@@ -309,7 +309,7 @@ public static class CanvasItemExtension
         return canvas;
     }
 
-    /// <summary>Draw a rectangle divided into tiles.</summary>
+    /// <summary> Draw a rectangle divided into tiles. </summary>
     /// <param name="canvas"> Target of the drawing. </param>
     /// <param name="vertex1"> The first vertex of the rectangle. </param>
     /// <param name="vertex2"> The second vertex of the rectangle. </param>

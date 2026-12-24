@@ -663,7 +663,7 @@ public class Multiline
             2 * halfLength,
             vertices);
 
-    /// <summary>Append a rectangle divided into tiles, each line between them once.</summary>
+    /// <summary> Append a rectangle divided into tiles, each line between them once. </summary>
     /// <param name="vertex1"> The first vertex of the rectangle. </param>
     /// <param name="vertex2"> The second vertex of the rectangle. </param>
     /// <param name="height"> Distance of the other side from the side of these vertices; positive is on the left of its direction. </param>
