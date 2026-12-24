@@ -134,6 +134,25 @@ public class MultilineTransformTest
             points);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(0.0005f)]
+    [InlineData(-1)]
+    public void RectangleVertices_ByCenter_AnyWidth_StaysOnCenter(float halfWidth)
+    {
+        const float halfLength = 500, angle = 0.3f;
+        var center = new Vector2(1500, 900);
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        Multiline.RectangleVertices(center, halfLength, halfWidth, angle, vertices);
+
+        var length = new Vector2(halfLength, 0).Rotated(angle);
+        var width = new Vector2(0, halfWidth).Rotated(angle);
+        Assert.True(vertices[0].DistanceTo(center - length - width) < 0.001f);
+        Assert.True(vertices[1].DistanceTo(center - length + width) < 0.001f);
+        Assert.True(vertices[2].DistanceTo(center + length + width) < 0.001f);
+        Assert.True(vertices[3].DistanceTo(center + length - width) < 0.001f);
+    }
+
     [Fact]
     public void RectangleVertices_ByCenter_MatchAppendRectangle()
     {

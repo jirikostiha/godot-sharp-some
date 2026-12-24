@@ -624,12 +624,10 @@ public class Multiline
     /// <param name="rotationAngle"> Orientation in radians. </param>
     public Multiline AppendRectangle(Vector2 center, float halfLength, float halfWidth, float rotationAngle)
     {
-        var vertex1 = center + new Vector2(-halfLength, -halfWidth).Rotated(rotationAngle);
-        var vertex2 = center + new Vector2(-halfLength, halfWidth).Rotated(rotationAngle);
+        Span<Vector2> vertices = stackalloc Vector2[4];
+        RectangleVertices(center, halfLength, halfWidth, rotationAngle, vertices);
 
-        AppendRectangle(vertex1, vertex2, 2 * halfLength);
-
-        return this;
+        return AppendRectangle(vertices);
     }
 
     /// <summary>Append rectangle by two vertices and height.</summary>
@@ -641,6 +639,11 @@ public class Multiline
         Span<Vector2> vertices = stackalloc Vector2[4];
         RectangleVertices(vertex1, vertex2, height, vertices);
 
+        return AppendRectangle(vertices);
+    }
+
+    private Multiline AppendRectangle(ReadOnlySpan<Vector2> vertices)
+    {
         AddLine(vertices[0], vertices[1]);
         AddLine(vertices[1], vertices[2]);
         AddLine(vertices[2], vertices[3]);
@@ -660,12 +663,16 @@ public class Multiline
     }
 
     /// <summary> Write the four vertices of a rectangle given by center, half sizes and orientation. </summary>
-    internal static void RectangleVertices(Vector2 center, float halfLength, float halfWidth, float rotationAngle, Span<Vector2> vertices) =>
-        RectangleVertices(
-            center + new Vector2(-halfLength, -halfWidth).Rotated(rotationAngle),
-            center + new Vector2(-halfLength, halfWidth).Rotated(rotationAngle),
-            2 * halfLength,
-            vertices);
+    internal static void RectangleVertices(Vector2 center, float halfLength, float halfWidth, float rotationAngle, Span<Vector2> vertices)
+    {
+        // not from the side of two vertices, as a side of zero width has no direction
+        var corner1 = new Vector2(-halfLength, -halfWidth).Rotated(rotationAngle);
+        var corner2 = new Vector2(-halfLength, halfWidth).Rotated(rotationAngle);
+        vertices[0] = center + corner1;
+        vertices[1] = center + corner2;
+        vertices[2] = center - corner1;
+        vertices[3] = center - corner2;
+    }
 
     /// <summary> Append a rectangle divided into tiles, each line between them once. </summary>
     /// <param name="vertex1"> The first vertex of the rectangle. </param>
