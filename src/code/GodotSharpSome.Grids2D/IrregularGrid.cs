@@ -10,11 +10,11 @@ public partial class IrregularGrid : GridControl
 
     /// <summary> Weights of the columns; none makes a single column. Set the array again after a change of its items. </summary>
     [Export]
-    public float[] ColumnWeights { get => _columnWeights; set { GridLayout.Total(value, nameof(value)); _columnWeights = value; InvalidateLayout(); } }
+    public float[] ColumnWeights { get => _columnWeights; set { GridLayout.Total(value, nameof(value)); _columnWeights = value ?? []; InvalidateLayout(); } }
 
     /// <summary> Weights of the rows; none makes a single row. Set the array again after a change of its items. </summary>
     [Export]
-    public float[] RowWeights { get => _rowWeights; set { GridLayout.Total(value, nameof(value)); _rowWeights = value; InvalidateLayout(); } }
+    public float[] RowWeights { get => _rowWeights; set { GridLayout.Total(value, nameof(value)); _rowWeights = value ?? []; InvalidateLayout(); } }
 
     protected override void Arrange(GridLayout layout, Rect2 area, float overlap) =>
         layout.SetWeighted(area, _columnWeights, _rowWeights, overlap);
