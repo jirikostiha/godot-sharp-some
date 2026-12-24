@@ -45,7 +45,8 @@ public sealed class GridLayout
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(columns);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rows);
 
-        Area = area;
+        // the lines go up also in an area of a negative size
+        Area = area = area.Abs();
         Divide(_x, area.Position.X, area.Size.X, overlap, columns);
         Divide(_y, area.Position.Y, area.Size.Y, overlap, rows);
 
@@ -63,7 +64,7 @@ public sealed class GridLayout
         var columnTotal = Total(columnWeights, nameof(columnWeights));
         var rowTotal = Total(rowWeights, nameof(rowWeights));
 
-        Area = area;
+        Area = area = area.Abs();
         Divide(_x, area.Position.X, area.Size.X, overlap, columnWeights, columnTotal);
         Divide(_y, area.Position.Y, area.Size.Y, overlap, rowWeights, rowTotal);
 
