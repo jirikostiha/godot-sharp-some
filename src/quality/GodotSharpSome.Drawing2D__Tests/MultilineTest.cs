@@ -204,6 +204,29 @@ public class MultilineTest
         Assert.Equal(0d, points[first].Y, 5);
     }
 
+    public static TheoryData<Func<Multiline, Multiline>, Vector2> Continuations => new()
+    {
+        { x => x.Append(new Multiline()), new(10, 0) },
+        { x => x + new Multiline(), new(10, 0) },
+        { x => new Multiline(new DottedLine(3)).Append(x), new(10, 0) },
+        { x => new Multiline(new DottedLine(3)) + x, new(10, 0) },
+        { x => x.Append(x), new(10, 0) },
+        { x => x.MirrorX(5), new(10, 10) },
+        { x => x.Rotate(Vector2.Zero, Mathf.Pi / 2), new(0, 10) },
+        { x => x.Rotate(Vector2.Zero, Mathf.Pi / 4, 2), new(0, 10) },
+        { x => x.Rotate(Vector2.Zero, [1, Mathf.Pi / 2]), new(0, 10) },
+    };
+
+    [Theory]
+    [MemberData(nameof(Continuations), DisableDiscoveryEnumeration = true)]
+    public void AppendLineByOnePoint_AfterCopying_StartsAtEndOfLastLine(Func<Multiline, Multiline> copy, Vector2 end)
+    {
+        var ml = copy(new Multiline(new DottedLine(3)).AppendLine(Vector2.Zero, Vector2.Right * 10));
+        int count = ml.Points().Length;
+
+        TestAssert.Near(end, ml.AppendLine(new Vector2(50, 50)).Points()[count]);
+    }
+
     [Fact]
     public void AppendLineByOnePoint_NoLine_Throws() =>
         Assert.Throws<InvalidOperationException>(() => new Multiline().AppendLine(Vector2.One));

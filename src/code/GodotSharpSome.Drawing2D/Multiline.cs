@@ -126,13 +126,14 @@ public class Multiline
         _lastLineCount = _points.Count;
     }
 
+    /// <summary> The last line given to the pen; none when the points have changed since then. </summary>
+    private (Vector2 Start, Vector2 End)? KnownLastLine => _lastLineCount == _points.Count ? _lastLine : null;
+
     /// <summary> The last line appended, or the last two points when the lines were not appended here. </summary>
     private (Vector2 Start, Vector2 End) LastLine() =>
-        _lastLine is { } line && _lastLineCount == _points.Count
-            ? line
-            : _points.Count >= 2
+        KnownLastLine ?? (_points.Count >= 2
             ? (_points[_points.Count - 2], _points[_points.Count - 1])
-            : throw new InvalidOperationException("There is no line to continue from.");
+            : throw new InvalidOperationException("There is no line to continue from."));
 
     /// <summary> Count of pens in the palette; a multiline made with a single pen has none. </summary>
     private int PaletteCount => _penPalette?.Count ?? 0;
@@ -201,6 +202,8 @@ public class Multiline
     {
         Debug.Assert(other._points.Count % 2 == 0, "Multiline has odd number of points. It must have even.");
 
+        var lastLine = other._points.Count > 0 ? other.KnownLastLine : KnownLastLine;
+
         if (_points is List<Vector2> list && other._points is List<Vector2> otherList)
         {
             // one copy of the whole block; appending to itself is safe, the source is a span of the old array
@@ -214,7 +217,8 @@ public class Multiline
                 _points.Add(other._points[i]);
         }
 
-        _lastLine = null;
+        _lastLine = lastLine;
+        _lastLineCount = _points.Count;
 
         return this;
     }
@@ -786,18 +790,18 @@ public class Multiline
     /// <summary>Mirror all points to line parallel to x-axis.</summary>
     /// <param name="y"> Y coordinate of a mirror line. </param>
     public Multiline MirrorX(float y) =>
-        AppendTransformed(_points.Count, new Transform2D(1, 0, 0, -1, 0, 2 * y));
+        AppendTransformed(_points.Count, KnownLastLine, new Transform2D(1, 0, 0, -1, 0, 2 * y));
 
     /// <summary>Mirror all points to line parallel to y-axis.</summary>
     /// <param name="x"> X coordinate of a mirror line. </param>
     public Multiline MirrorY(float x) =>
-        AppendTransformed(_points.Count, new Transform2D(-1, 0, 0, 1, 2 * x, 0));
+        AppendTransformed(_points.Count, KnownLastLine, new Transform2D(-1, 0, 0, 1, 2 * x, 0));
 
     /// <summary>Mirror all points to line determined by one point and direction vector.</summary>
     /// <param name="mirrorPoint"> Point of mirror line. </param>
     /// <param name="mirrorLineDir"> Direction vector of mirror line. A zero vector mirrors through the point. </param>
     public Multiline MirrorByDirection(Vector2 mirrorPoint, Vector2 mirrorLineDir) =>
-        AppendTransformed(_points.Count, Reflection(mirrorPoint, mirrorLineDir.Normalized()));
+        AppendTransformed(_points.Count, KnownLastLine, Reflection(mirrorPoint, mirrorLineDir.Normalized()));
 
     /// <summary>Mirror all points to line determined by two points.</summary>
     /// <param name="mirrorPointA"> First point of mirror line. </param>
@@ -809,7 +813,7 @@ public class Multiline
     /// <param name="center"> Rotation center. </param>
     /// <param name="angle"> Rotation angle. </param>
     public Multiline Rotate(Vector2 center, float angle) =>
-        AppendTransformed(_points.Count, Rotation(center, angle));
+        AppendTransformed(_points.Count, KnownLastLine, Rotation(center, angle));
 
     /// <summary>Rotate all points around given center and angles.</summary>
     /// <param name="center"> Rotation center. </param>
@@ -817,14 +821,14 @@ public class Multiline
     /// <param name="repeatCount"> Number of a rotation repetition. </param>
     public Multiline Rotate(Vector2 center, float angle, int repeatCount)
     {
-        var count = _points.Count;
+        var (count, lastLine) = (_points.Count, KnownLastLine);
         EnsureCapacity(count * (1 + Math.Max(0, repeatCount)));
 
         var currentAngle = 0f;
         for (int j = 0; j < repeatCount; j++)
         {
             currentAngle += angle;
-            AppendTransformed(count, Rotation(center, currentAngle));
+            AppendTransformed(count, lastLine, Rotation(center, currentAngle));
         }
 
         return this;
@@ -845,11 +849,11 @@ public class Multiline
 
     private Multiline RotateCore(Vector2 center, ReadOnlySpan<float> angles)
     {
-        var count = _points.Count;
+        var (count, lastLine) = (_points.Count, KnownLastLine);
         EnsureCapacity(count * (1 + angles.Length));
 
         foreach (var angle in angles)
-            AppendTransformed(count, Rotation(center, angle));
+            AppendTransformed(count, lastLine, Rotation(center, angle));
 
         return this;
     }
@@ -886,8 +890,9 @@ public class Multiline
 
     /// <summary> Append transformed copies of the first points. </summary>
     /// <param name="count"> Number of the first points to copy. </param>
+    /// <param name="lastLine"> The last line of these points, when known. </param>
     /// <param name="transform"> Transformation of the copies. </param>
-    private Multiline AppendTransformed(int count, Transform2D transform)
+    private Multiline AppendTransformed(int count, (Vector2 Start, Vector2 End)? lastLine, Transform2D transform)
     {
         if (_points is List<Vector2> list)
         {
@@ -906,7 +911,8 @@ public class Multiline
         }
 
         // the copies come last now
-        _lastLine = null;
+        _lastLine = lastLine is { } line ? (transform * line.Start, transform * line.End) : null;
+        _lastLineCount = _points.Count;
 
         return this;
     }
@@ -961,7 +967,13 @@ public class Multiline
         ArgumentNullException.ThrowIfNull(b);
 
         // a sum is a new multiline; neither operand changes
-        var sum = new Multiline(new List<Vector2>(a._points), a._pen, a._penKey) { _penPalette = a._penPalette };
+        var sum = new Multiline(new List<Vector2>(a._points), a._pen, a._penKey)
+        {
+            _penPalette = a._penPalette,
+            _lastLine = a._lastLine,
+            _lastLineCount = a._lastLineCount,
+        };
+
         return sum.Append(b);
     }
 }
