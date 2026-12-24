@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 using GodotSharpSome.Drawing2D;
@@ -23,11 +24,7 @@ public class GridVisualizer
     public GridVOptions VOptions
     {
         get;
-        set
-        {
-            System.ArgumentNullException.ThrowIfNull(value);
-            field = value;
-        }
+        set => field = value ?? throw new ArgumentNullException(nameof(value));
     }
 
     /// <summary> Draw the cells and the lines over them. </summary>
