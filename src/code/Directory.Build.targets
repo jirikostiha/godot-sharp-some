@@ -6,7 +6,7 @@
     <Error Condition="'$(SourceRevisionId)' == ''" Text="The commit of the packed sources is unknown; the readme links cannot be pinned to it." />
     <PropertyGroup>
       <_PinnedReadme>$(IntermediateOutputPath)readme.md</_PinnedReadme>
-      <_ReadmeText>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\readme.md'))</_ReadmeText>
+      <_ReadmeText>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/readme.md'))</_ReadmeText>
       <_RepositoryPath>$(RepositoryUrl.Replace('https://github.com/', ''))</_RepositoryPath>
       <_ReadmeText>$(_ReadmeText.Replace('https://raw.githubusercontent.com/$(_RepositoryPath)/main/', 'https://raw.githubusercontent.com/$(_RepositoryPath)/$(SourceRevisionId)/'))</_ReadmeText>
       <_ReadmeText>$(_ReadmeText.Replace('$(RepositoryUrl)/blob/main/', '$(RepositoryUrl)/blob/$(SourceRevisionId)/'))</_ReadmeText>
