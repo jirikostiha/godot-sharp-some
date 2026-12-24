@@ -84,6 +84,18 @@ public class GridLayoutTest
         Assert.Equal(new Rect2(15, 13, 20, 8), layout.Cell(1, 1));
     }
 
+    [Theory]
+    [InlineData(-5)]
+    [InlineData(float.NaN)]
+    public void SetSizes_WrongSize_ThrowsAndKeepsLayout(float size)
+    {
+        var layout = new GridLayout().SetUniform(s_area, 4, 3);
+
+        Assert.Throws<ArgumentException>(() => layout.SetSizes(Vector2.Zero, [10], [10, size]));
+
+        Assert.Equal(4, layout.Columns);
+    }
+
     [Fact]
     public void SetLines_FewerLinesThanBefore_OldOnesGone()
     {

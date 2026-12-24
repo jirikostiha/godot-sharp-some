@@ -71,8 +71,12 @@ public sealed class GridLayout
     }
 
     /// <summary> Lay out columns and rows of the given sizes from the origin. </summary>
+    /// <exception cref="ArgumentException"> A size is negative. </exception>
     public GridLayout SetSizes(Vector2 origin, ReadOnlySpan<float> columnWidths, ReadOnlySpan<float> rowHeights)
     {
+        // both checked first, so that a wrong size leaves the layout as it was
+        EnsureNotNegative(columnWidths, nameof(columnWidths));
+        EnsureNotNegative(rowHeights, nameof(rowHeights));
         Accumulate(_x, origin.X, columnWidths);
         Accumulate(_y, origin.Y, rowHeights);
         Area = new Rect2(origin, _x[^1] - origin.X, _y[^1] - origin.Y);
@@ -211,16 +215,10 @@ public sealed class GridLayout
     /// <summary> Sum of the weights; throws when they cannot divide an area. </summary>
     internal static float Total(ReadOnlySpan<float> weights, string name)
     {
+        EnsureNotNegative(weights, name);
         var total = 0f;
         foreach (var weight in weights)
-        {
-            if (!(weight >= 0))
-            {
-                throw new ArgumentException("A weight must not be negative.", name);
-            }
-
             total += weight;
-        }
 
         return weights.IsEmpty || (total > 0 && float.IsFinite(total))
             ? total
@@ -234,6 +232,15 @@ public sealed class GridLayout
         lines.Add(start);
         foreach (var size in sizes)
             lines.Add(start += size);
+    }
+
+    private static void EnsureNotNegative(ReadOnlySpan<float> values, string name)
+    {
+        foreach (var value in values)
+        {
+            if (!(value >= 0))
+                throw new ArgumentException("The sizes and weights must not be negative.", name);
+        }
     }
 
     private static void EnsureAscending(ReadOnlySpan<float> values, string name)
