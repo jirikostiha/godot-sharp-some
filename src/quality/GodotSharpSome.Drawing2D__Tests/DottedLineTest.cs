@@ -62,4 +62,14 @@ public class DottedLineTest
         Assert.Equal(2, points.Count);
         Assert.Equal(Vector2.Zero, points.ElementAt(0));
     }
+
+    [Theory]
+    [InlineData(2.5f, new[] { 0, 1.5f })]
+    [InlineData(1.5f, new[] { 0f })]
+    public void Line_ShorterThanSpace_DotAtBothEndsWhenBothFit(float length, float[] dots)
+    {
+        var points = DottedLine.Line(Vector2.Zero, Vector2.Right * length, 8);
+
+        Assert.Equal(dots, points.Where((_, i) => i % 2 == 0).Select(p => p.X));
+    }
 }

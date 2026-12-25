@@ -275,6 +275,11 @@ public sealed class PatternLine : IStraightLineAppender
             tailStretching = first;
             room = first > 0 ? length : length - DotLength;
             count = MathF.Round((room - tailStretching) / shape.Period);
+            if (first == 0)
+            {
+                // a line shorter than a pattern still has its dot at both ends, when both fit there
+                count = Math.Max(count, 1);
+            }
         }
 
         if (count * fixedLength > room)
