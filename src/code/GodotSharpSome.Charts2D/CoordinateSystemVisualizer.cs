@@ -1,3 +1,4 @@
+using System;
 using Godot;
 using GodotSharpSome.Drawing2D;
 using GodotSharpSome.Grids2D;
@@ -27,7 +28,11 @@ public class CoordinateSystemVisualizer
     protected Multiline Lines { get; } = Multiline.FourLineTypes();
 
     /// <summary> Options; call <see cref="Arrange"/> after a change of their values. </summary>
-    public CoordinateSystemOptions Options { get; set; }
+    public CoordinateSystemOptions Options
+    {
+        get;
+        set => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary> Geometry, with the mapping of values to the canvas. </summary>
     public CoordinateSystemLayout Layout { get; } = new();

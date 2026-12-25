@@ -3,6 +3,14 @@ namespace GodotSharpSome.Charts2D.Tests;
 public class ChartVisualizerTest
 {
     [Fact]
+    public void Options_Null_Throws()
+    {
+        var visualizer = new ChartVisualizer(null!);
+
+        Assert.Throws<ArgumentNullException>(() => visualizer.Options = null!);
+    }
+
+    [Fact]
     public void TryGetRange_AllSeries_NotANumberLeftOut()
     {
         Series[] series =
