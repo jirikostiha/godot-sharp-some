@@ -33,8 +33,9 @@ public sealed class SheetLayout
         // a sheet too small for the border has an empty frame in its middle
         border = Math.Min(border, Math.Max(0, Math.Min(area.Size.X, area.Size.Y)) / 2);
 
-        Area = area;
+        // first the zones, so that a wrong number of them leaves the sheet as it was
         Zones.SetUniform(area.Grow(-border), columns, rows);
+        Area = area;
 
         return this;
     }

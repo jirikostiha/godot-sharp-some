@@ -28,6 +28,14 @@ public class SheetLayoutTest
     public void Arrange_TooManyRows_Throws() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => new SheetLayout().Arrange(new Rect2(0, 0, 10, 10), 1, 25, 1));
 
+    [Fact]
+    public void Arrange_NoColumns_ThrowsAndKeepsSheet()
+    {
+        Assert.ThrowsAny<ArgumentException>(() => _layout.Arrange(new Rect2(0, 0, 10, 10), 0, 3, 1));
+
+        Assert.Equal(new Rect2(0, 0, 420, 320), _layout.Area);
+    }
+
     [Theory]
     [InlineData(0, 0)]
     [InlineData(100, 15)]
