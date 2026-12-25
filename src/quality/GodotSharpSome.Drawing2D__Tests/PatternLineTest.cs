@@ -34,6 +34,7 @@ public class PatternLineTest
     [InlineData(new float[] { 10 })]
     [InlineData(new float[] { 10, -1 })]
     [InlineData(new float[] { float.NaN, 1 })]
+    [InlineData(new float[] { 1, float.PositiveInfinity })]
     public void Invalid_Throws(float[] lengths)
     {
         Assert.Throws<ArgumentException>(() => new PatternLine(lengths));
@@ -131,5 +132,16 @@ public class PatternLineTest
         var points = DashDottedLine.AppendLine(new List<Vector2>(), Vector2.Zero, new Vector2(58, 0), spaceLength: 9.5f, dashLength: 1);
 
         Assert.All(points, p => Assert.InRange(p.X, 0, 58));
+    }
+
+    [Theory]
+    [InlineData(-12, 12)]
+    [InlineData(8, -1)]
+    [InlineData(float.NaN, 12)]
+    public void PredefinedLines_InvalidLength_Throws(float spaceLength, float dashLength)
+    {
+        Assert.Throws<ArgumentException>(() => new DashedLine(spaceLength, dashLength));
+        Assert.Throws<ArgumentException>(() => new DashDottedLine(spaceLength, dashLength));
+        Assert.Throws<ArgumentException>(() => new DottedLine(Math.Min(spaceLength, dashLength)));
     }
 }

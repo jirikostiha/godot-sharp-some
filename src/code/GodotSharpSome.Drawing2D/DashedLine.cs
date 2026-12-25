@@ -19,11 +19,12 @@ public sealed class DashedLine : IStraightLineAppender
 
     private readonly PatternLine _pattern;
 
+    /// <exception cref="ArgumentException"> A length is negative or not a finite number. </exception>
     public DashedLine(float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
         DashLength = dashLength;
         SpaceLength = spaceLength;
-        _pattern = PatternLine.Unchecked(dashLength, spaceLength);
+        _pattern = new PatternLine(dashLength, spaceLength);
     }
 
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b)

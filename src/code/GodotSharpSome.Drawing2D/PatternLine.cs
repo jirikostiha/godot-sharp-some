@@ -22,7 +22,7 @@ public sealed class PatternLine : IStraightLineAppender
     private readonly PatternShape _shape;
 
     /// <param name="lengths"> Lengths of a dash and a space in turn, starting with a dash; a dash of zero length is a dot. </param>
-    /// <exception cref="ArgumentException"> There is not a space after each dash, or a length is negative or not a number. </exception>
+    /// <exception cref="ArgumentException"> There is not a space after each dash, or a length is negative or not a finite number. </exception>
     public PatternLine(params float[] lengths)
     {
         ArgumentNullException.ThrowIfNull(lengths);
@@ -31,9 +31,9 @@ public sealed class PatternLine : IStraightLineAppender
             throw new ArgumentException("Pattern needs a space after each dash.", nameof(lengths));
         }
 
-        if (Array.Exists(lengths, length => !(length >= 0)))
+        if (Array.Exists(lengths, length => !(length >= 0 && float.IsFinite(length))))
         {
-            throw new ArgumentException("Pattern lengths must not be negative.", nameof(lengths));
+            throw new ArgumentException("Pattern lengths must be finite and not negative.", nameof(lengths));
         }
 
         _lengths = (float[])lengths.Clone();
@@ -46,9 +46,6 @@ public sealed class PatternLine : IStraightLineAppender
         _shape = shape;
         Offset = offset;
     }
-
-    /// <summary> A pattern of the lengths as they are, neither checked nor copied, for the predefined line types. </summary>
-    internal static PatternLine Unchecked(params float[] lengths) => new(lengths, PatternShape.Of(lengths), 0);
 
     /// <summary> Distance by which the pattern is shifted along the line; a step each frame makes the pattern move. </summary>
     public float Offset { get; }

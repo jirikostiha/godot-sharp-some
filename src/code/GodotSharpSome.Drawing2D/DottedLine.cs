@@ -17,10 +17,11 @@ public sealed class DottedLine : IStraightLineAppender
 
     private readonly PatternLine _pattern;
 
+    /// <exception cref="ArgumentException"> The length is negative or not a finite number. </exception>
     public DottedLine(float spaceLength = Default_SpaceLength)
     {
         SpaceLength = spaceLength;
-        _pattern = PatternLine.Unchecked(0, spaceLength);
+        _pattern = new PatternLine(0, spaceLength);
     }
 
     public int AppendLine(IList<Vector2> points, Vector2 a, Vector2 b)
