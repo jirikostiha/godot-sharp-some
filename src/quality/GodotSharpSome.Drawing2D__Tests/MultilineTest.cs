@@ -248,4 +248,18 @@ public class MultilineTest
     [Fact]
     public void AppendRegularConvexPolygon_ZeroVertices_AppendsNothing() =>
         Assert.Empty(new Multiline().AppendRegularConvexPolygon(Vector2.Zero, 10, 0, 0).Points());
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(-1)]
+    public void AppendArc_MoreThanATurn_IsAWholeCircle(int direction)
+    {
+        const float radius = 100;
+        var points = new Multiline(new SolidLine()).AppendArc(Vector2.Zero, radius, 0, direction * 10 * Mathf.Tau).Points();
+
+        for (int i = 0; i < points.Length; i += 2)
+            Assert.InRange(((points[i] + points[i + 1]) / 2).Length(), radius - 0.26f, radius);
+
+        Assert.Equal(0, points[^1].DistanceTo(points[0]), 0.001f);
+    }
 }

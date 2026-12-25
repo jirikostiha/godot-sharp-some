@@ -785,9 +785,10 @@ public class Multiline
         AppendEllipticArc(center, radius, radius, 0, start, end);
 
     /// <summary> Append an arc of an ellipse rotated by the angle, from the start to the end parameter. </summary>
-    /// <remarks> The parameter is the eccentric anomaly, measured from the axis A. </remarks>
+    /// <remarks> The parameter is the eccentric anomaly, measured from the axis A. An arc of more than a full turn ends after it. </remarks>
     public Multiline AppendEllipticArc(Vector2 center, float radiusA, float radiusB, float angle, float start, float end)
     {
+        end = start + Math.Clamp(end - start, -Tau, Tau);
         Span<Vector2> vertices = stackalloc Vector2[CanvasItemExtension.ArcPointCount(Max(Abs(radiusA), Abs(radiusB)), end - start)];
         CanvasItemExtension.EllipticArcVertices(center, radiusA, radiusB, angle, start, end, vertices);
 
