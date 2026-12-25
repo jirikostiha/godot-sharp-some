@@ -47,7 +47,7 @@ public partial class Mirroring : ExampleNodeBase
                 center + Vector2.Left * size * 0.35f + Vector2.Up * size * 0.4f,
                 center + Vector2.Up * size * 0.1f,
                 center + Vector2.Right * size * 0.35f + Vector2.Up * size * 0.4f)
-            .MirrorX(center.X)
+            .MirrorX(center.Y)
             .SetPen(3)
             .AppendLine(center + Vector2.Left * size / 2, center + Vector2.Right * size / 2)
             .AsSpan();
