@@ -88,10 +88,12 @@ public class CoordinateSystemLayoutTest
         Assert.True(layout.Plot.Size.X >= 0 && layout.Plot.Size.Y >= 0);
     }
 
-    [Fact]
-    public void Arrange_NoRange_NoTicks()
+    [Theory]
+    [InlineData(0, float.NaN)]
+    [InlineData(1e-37f, 1e-37f)] // too narrow for a float scale
+    public void Arrange_NoRange_NoTicks(float xMax, float yMax)
     {
-        var layout = Arrange(new Rect2(0, 0, 300, 200), Options(0, float.NaN));
+        var layout = Arrange(new Rect2(0, 0, 300, 200), Options(xMax, yMax));
 
         Assert.Empty(layout.XTicks);
         Assert.Empty(layout.YTicks);

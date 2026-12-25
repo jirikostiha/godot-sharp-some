@@ -21,6 +21,7 @@ public class AxisTest
     [InlineData(2, 1)]
     [InlineData(float.NaN, 1)]
     [InlineData(0, float.PositiveInfinity)]
+    [InlineData(0, 1e-39f)]
     public void Scale_NoRange_MapsToStart(float min, float max)
     {
         var scale = new AxisScale(min, max, 10, 20);

@@ -14,7 +14,9 @@ public readonly record struct AxisScale
     public AxisScale(float min, float max, float start, float end)
     {
         (Min, Max, Start, End) = (min, max, start, end);
-        _factor = IsValid(min, max) ? (end - start) / (max - min) : 0;
+        // a range too narrow for the length overflows the factor, and the axis then has no scale
+        var factor = (end - start) / (max - min);
+        _factor = IsValid(min, max) && float.IsFinite(factor) ? factor : 0;
     }
 
     /// <summary> Value at the start of the axis. </summary>
@@ -29,7 +31,7 @@ public readonly record struct AxisScale
     /// <summary> Canvas coordinate of the end. </summary>
     public float End { get; }
 
-    /// <summary> Canvas length of one unit of the axis; zero when the range is empty. </summary>
+    /// <summary> Canvas length of one unit of the axis; zero when the range is empty or too narrow. </summary>
     public float UnitLength => MathF.Abs(_factor);
 
     /// <summary> Canvas coordinate of the value. </summary>
