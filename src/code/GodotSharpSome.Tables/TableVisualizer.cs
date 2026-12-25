@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Godot;
@@ -27,7 +28,11 @@ public class TableVisualizer
     protected CanvasItem Canvas { get; }
 
     /// <summary> Visualization options; call <see cref="Measure"/> after a change of a font, margin or column. </summary>
-    public TableVOptions VOptions { get; set; }
+    public TableVOptions VOptions
+    {
+        get;
+        set => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary> Corner of the table with the lowest x and y. </summary>
     public Vector2 Position
