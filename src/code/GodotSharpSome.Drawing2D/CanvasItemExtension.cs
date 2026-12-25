@@ -112,7 +112,7 @@ public static class CanvasItemExtension
             return canvas.DrawEllipseOutline(center, radius, radius, 0, lineColor, lineWidth, lineType, antialiased);
         }
 
-        canvas.DrawArc(center, radius, 0, Pi * 2, ArcPointCount(radius), lineColor, lineWidth, antialiased);
+        canvas.DrawArc(center, radius, 0, Tau, ArcPointCount(radius, Tau), lineColor, lineWidth, antialiased);
 
         return canvas;
     }
