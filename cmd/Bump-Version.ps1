@@ -1,4 +1,5 @@
 #Requires -Version 7
+# Why: dot-sources Common.ps1, which needs 7 (GetRelativePath).
 
 <#
 .SYNOPSIS
@@ -44,7 +45,7 @@ name: Bump-Version
 kind: cmd
 description: Increments the product version and sets or clears the stage suffix. Use when preparing a release.
 profiles: [dotnet]
-version: 2.0.2
+version: 2.0.4
 ---#>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -71,7 +72,9 @@ elseif ($Minor) {
     [version] ("{0}.{1}.0" -f $old.Major, ($old.Minor + 1))
 }
 else {
-    [version] ("{0}.{1}.{2}" -f $old.Major, $old.Minor, ($old.Build + 1))
+    # A two-part version has the build part -1, which would only become zero.
+    $full = ConvertTo-ThreePartVersion -Version $old
+    [version] ("{0}.{1}.{2}" -f $full.Major, $full.Minor, ($full.Build + 1))
 }
 
 $newSuffix = if ($ClearSuffix) {
