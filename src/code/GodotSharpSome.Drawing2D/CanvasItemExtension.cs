@@ -67,9 +67,8 @@ public static class CanvasItemExtension
     {
         var points = ScratchPoints(2 * positions.Count);
         SolidLine.AppendDots(points, positions);
-        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), color, -1);
 
-        return canvas;
+        return canvas.DrawSegments(CollectionsMarshal.AsSpan(points), color, -1, false);
     }
 
     /// <summary>Draw series of dots.</summary>
@@ -82,7 +81,17 @@ public static class CanvasItemExtension
     {
         var points = ScratchPoints(2 * positions.Length);
         SolidLine.AppendDotsCore(points, positions);
-        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), color, -1);
+
+        return canvas.DrawSegments(CollectionsMarshal.AsSpan(points), color, -1, false);
+    }
+
+    /// <summary> Draw separate segments; none draws nothing, as the engine reports an error for it. </summary>
+    private static CanvasItem DrawSegments(this CanvasItem canvas, ReadOnlySpan<Vector2> points, Color color, float width, bool antialiased)
+    {
+        if (points.Length > 0)
+        {
+            canvas.DrawMultiline(points, color, width, antialiased);
+        }
 
         return canvas;
     }
@@ -91,12 +100,8 @@ public static class CanvasItemExtension
     /// <remarks> Call it as <c>this.DrawMultiline(multiline, color)</c>, as an extension method. Prefer it to <c>DrawMultiline(multiline.Points(), …)</c>,
     /// which copies all the points on every call. </remarks>
     public static CanvasItem DrawMultiline(this CanvasItem canvas, Multiline multiline, Color color,
-        float width = -1, bool antialiased = false)
-    {
-        canvas.DrawMultiline(multiline.AsSpan(), color, width, antialiased);
-
-        return canvas;
-    }
+        float width = -1, bool antialiased = false) =>
+        canvas.DrawSegments(multiline.AsSpan(), color, width, antialiased);
 
     /// <summary>Draw a circumference of a circle.</summary>
     public static CanvasItem DrawCircleOutline(this CanvasItem canvas, Vector2 center, float radius, Color lineColor,
@@ -418,7 +423,11 @@ public static class CanvasItemExtension
             return canvas.DrawClosedPolyline(vertices, lineColor, lineWidth, antialiased);
         }
 
-        canvas.DrawPolyline(vertices, lineColor, lineWidth, antialiased);
+        // the engine reports an error for a line of fewer points
+        if (vertices.Length > 1)
+        {
+            canvas.DrawPolyline(vertices, lineColor, lineWidth, antialiased);
+        }
 
         return canvas;
     }
@@ -429,9 +438,8 @@ public static class CanvasItemExtension
     {
         var points = ScratchPoints(2 * vertices.Length);
         lineType.AppendPolyline(points, vertices, closed);
-        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), lineColor, lineWidth, antialiased);
 
-        return canvas;
+        return canvas.DrawSegments(CollectionsMarshal.AsSpan(points), lineColor, lineWidth, antialiased);
     }
 
     /// <summary> Draw one solid polyline, the last vertex joined to the first, so that its corners are joined, not gapped. </summary>
@@ -466,9 +474,7 @@ public static class CanvasItemExtension
         var points = ScratchPoints(2 * vertices.Length);
         IStraightLineAppender.AppendSides(lineType, points, vertices, closed: true);
 
-        canvas.DrawMultiline(CollectionsMarshal.AsSpan(points), lineColor, lineWidth, antialiased);
-
-        return canvas;
+        return canvas.DrawSegments(CollectionsMarshal.AsSpan(points), lineColor, lineWidth, antialiased);
     }
 
     /// <summary>Draw a perimeter and plane region of a regular convex polygon.</summary>
