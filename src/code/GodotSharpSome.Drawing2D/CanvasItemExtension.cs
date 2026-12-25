@@ -509,7 +509,7 @@ public static class CanvasItemExtension
         TextServer.JustificationFlag justificationFlags = TextServer.JustificationFlag.Kashida | TextServer.JustificationFlag.WordBound,
         TextServer.Direction direction = TextServer.Direction.Auto, TextServer.Orientation orientation = TextServer.Orientation.Horizontal)
     {
-        var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment);
+        var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment, orientation);
 
         // a level text needs no transform, so the transform of the caller stays
         if (angle == 0)
@@ -551,7 +551,7 @@ public static class CanvasItemExtension
         TextServer.JustificationFlag justificationFlags = TextServer.JustificationFlag.Kashida | TextServer.JustificationFlag.WordBound,
         TextServer.Direction direction = TextServer.Direction.Auto, TextServer.Orientation orientation = TextServer.Orientation.Horizontal)
     {
-        var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment);
+        var origin = TextBoxOrigin(font, text, fontSize, textBoxHorizontalAlignment, verticalAlignment, orientation);
 
         // a level text needs no transform, so the transform of the caller stays
         if (angle == 0)
@@ -573,29 +573,38 @@ public static class CanvasItemExtension
     /// <summary> Origin of the text in the rotated frame, so that its box is aligned to the position. </summary>
     /// <remarks> The text is shaped to measure it only when the alignment needs its size. </remarks>
     private static Vector2 TextBoxOrigin(Font font, string text, int fontSize,
-        HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment)
+        HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment, TextServer.Orientation orientation)
     {
-        var horizontalShift = horizontalAlignment switch
-        {
-            HorizontalAlignment.Center => 0.5f,
-            HorizontalAlignment.Right => 1f,
-            _ => 0f,
-        };
-        var verticalShift = verticalAlignment switch
-        {
-            VerticalAlignment.Center => 0.5f,
-            VerticalAlignment.Top => 1f,
-            _ => 0f,
-        };
+        var shift = TextBoxShift(horizontalAlignment, verticalAlignment, orientation);
 
-        if (horizontalShift == 0 && verticalShift == 0)
+        return shift == Vector2.Zero ? shift : shift * font.GetStringSize(text, fontSize: fontSize, orientation: orientation);
+    }
+
+    /// <summary> Shift of the origin of the text by its alignment, in multiples of the size of the text. </summary>
+    internal static Vector2 TextBoxShift(HorizontalAlignment horizontalAlignment, VerticalAlignment verticalAlignment,
+        TextServer.Orientation orientation)
+    {
+        // a vertical text hangs down from its origin, which is in the middle of its width
+        if (orientation == TextServer.Orientation.Vertical)
         {
-            return Vector2.Zero;
+            return new Vector2(
+                horizontalAlignment == HorizontalAlignment.Right ? -0.5f : 0,
+                verticalAlignment == VerticalAlignment.Center ? -0.5f : 0);
         }
 
-        var textSize = font.GetStringSize(text, fontSize: fontSize);
-
-        // the vertical offset is halved, as it always was
-        return new Vector2(-horizontalShift * textSize.X, verticalShift * textSize.Y / 2f);
+        // the vertical shift is halved, as it always was
+        return new Vector2(
+            horizontalAlignment switch
+            {
+                HorizontalAlignment.Center => -0.5f,
+                HorizontalAlignment.Right => -1f,
+                _ => 0f,
+            },
+            verticalAlignment switch
+            {
+                VerticalAlignment.Center => 0.25f,
+                VerticalAlignment.Top => 0.5f,
+                _ => 0f,
+            });
     }
 }
