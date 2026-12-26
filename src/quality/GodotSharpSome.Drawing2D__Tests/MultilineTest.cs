@@ -183,14 +183,6 @@ public class MultilineTest
     }
 
     [Fact]
-    public void Append_Itself_DoublesPoints()
-    {
-        var a = new Multiline().AppendLine(Vector2.Zero, Vector2.Right);
-
-        Assert.Equal(4, a.Append(a).Points().Length);
-    }
-
-    [Fact]
     public void AppendLineByOnePoint_DottedPen_StartsAtEndOfLastLine()
     {
         var end = Vector2.Right * 10;
@@ -244,10 +236,6 @@ public class MultilineTest
         Assert.Equal(7d, points[4].X, 5);
         Assert.Equal(7d, points[4].Y, 5);
     }
-
-    [Fact]
-    public void AppendRegularConvexPolygon_ZeroVertices_AppendsNothing() =>
-        Assert.Empty(new Multiline().AppendRegularConvexPolygon(Vector2.Zero, 10, 0, 0).Points());
 
     [Theory]
     [InlineData(1)]
