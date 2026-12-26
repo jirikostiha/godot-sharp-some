@@ -5,7 +5,7 @@ using Godot;
 namespace GodotSharpSome.Drawing2D;
 
 /// <summary> Points of a polyline found by the distance along it, so that a pattern of a line type runs on across its vertices. </summary>
-/// <remarks> The distances asked for must not decrease; the walk only goes forward. A distance past the end extends the last side. </remarks>
+/// <remarks> The distances asked for must not decrease; the walk only goes forward. A distance past the end gives the end. </remarks>
 internal ref struct PolylineWalk
 {
     private readonly ReadOnlySpan<Vector2> _vertices;
