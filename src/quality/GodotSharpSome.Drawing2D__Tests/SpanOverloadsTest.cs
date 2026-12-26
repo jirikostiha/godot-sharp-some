@@ -45,7 +45,7 @@ public class SpanOverloadsTest
     }
 
     [Fact]
-    public void AppendParallelLines_SpanArrayList_SameResult()
+    public void AppendParallelLines_SpanArrayListCollection_SameResult()
     {
         float[] distances = { 1, 2, 3 };
         Vector2 a = Vector2.Zero, b = Vector2.Right * 10;
@@ -53,14 +53,16 @@ public class SpanOverloadsTest
         var fromSpan = new Multiline().AppendParallelLines(a, b, new ReadOnlySpan<float>(distances)).Points();
         var fromArray = new Multiline().AppendParallelLines(a, b, (IList<float>)distances).Points();
         var fromList = new Multiline().AppendParallelLines(a, b, new List<float>(distances)).Points();
+        var fromCollection = new Multiline().AppendParallelLines(a, b, new List<float>(distances).AsReadOnly()).Points();
 
         Assert.Equal(6, fromSpan.Length);
         Assert.Equal(fromSpan, fromArray);
         Assert.Equal(fromSpan, fromList);
+        Assert.Equal(fromSpan, fromCollection);
     }
 
     [Fact]
-    public void AppendParallelLinesAlong_SpanArrayList_SameResult()
+    public void AppendParallelLinesAlong_SpanArrayListCollection_SameResult()
     {
         float[] distances = { 1, 2, 3 };
         Vector2 a = Vector2.Zero, b = Vector2.Right * 10, dir = Vector2.Down;
@@ -68,9 +70,11 @@ public class SpanOverloadsTest
         var fromSpan = new Multiline().AppendParallelLinesAlong(a, b, dir, new ReadOnlySpan<float>(distances)).Points();
         var fromArray = new Multiline().AppendParallelLinesAlong(a, b, dir, (IList<float>)distances).Points();
         var fromList = new Multiline().AppendParallelLinesAlong(a, b, dir, new List<float>(distances)).Points();
+        var fromCollection = new Multiline().AppendParallelLinesAlong(a, b, dir, new List<float>(distances).AsReadOnly()).Points();
 
         Assert.Equal(fromSpan, fromArray);
         Assert.Equal(fromSpan, fromList);
+        Assert.Equal(fromSpan, fromCollection);
     }
 
     [Fact]
