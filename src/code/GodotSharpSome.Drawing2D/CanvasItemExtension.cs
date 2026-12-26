@@ -161,13 +161,7 @@ public static class CanvasItemExtension
         Span<Vector2> vertices = stackalloc Vector2[count];
         EllipseVertices(center, radiusA, radiusB, angle, vertices);
 
-        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
-        if (antialiased)
-        {
-            canvas.DrawRegionRim(vertices, regionColor);
-        }
-
-        return canvas;
+        return canvas.DrawRegion(vertices, regionColor, antialiased);
     }
 
     /// <summary> Write points of an ellipse rotated by the angle, evenly spread by the parameter, as many as the span holds. </summary>
@@ -225,13 +219,8 @@ public static class CanvasItemExtension
         vertices[0] = a;
         vertices[1] = b;
         vertices[2] = c;
-        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
-        if (antialiased)
-        {
-            canvas.DrawRegionRim(vertices, regionColor);
-        }
 
-        return canvas;
+        return canvas.DrawRegion(vertices, regionColor, antialiased);
     }
 
     /// <summary>Draw a perimeter and plane region of a triangle.</summary>
@@ -270,13 +259,8 @@ public static class CanvasItemExtension
     {
         Span<Vector2> vertices = stackalloc Vector2[4];
         Multiline.RectangleVertices(center, length / 2, width / 2, rotationAngle, vertices);
-        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
-        if (antialiased)
-        {
-            canvas.DrawRegionRim(vertices, regionColor);
-        }
 
-        return canvas;
+        return canvas.DrawRegion(vertices, regionColor, antialiased);
     }
 
     /// <summary>Draw a plane region of a rectangle.</summary>
@@ -285,13 +269,8 @@ public static class CanvasItemExtension
     {
         Span<Vector2> vertices = stackalloc Vector2[4];
         Multiline.RectangleVertices(vertex1, vertex2, height, vertices);
-        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
-        if (antialiased)
-        {
-            canvas.DrawRegionRim(vertices, regionColor);
-        }
 
-        return canvas;
+        return canvas.DrawRegion(vertices, regionColor, antialiased);
     }
 
     /// <summary>Draw a perimeter and plane region of a rectangle.</summary>
@@ -383,29 +362,17 @@ public static class CanvasItemExtension
             ? stackalloc Vector2[verticesCount]
             : new Vector2[verticesCount];
         Multiline.RegularConvexPolygonVertices(center, radius, rotationAngle, vertices);
-        canvas.DrawColoredPolygon(vertices, regionColor, ReadOnlySpan<Vector2>.Empty, null);
-        if (antialiased)
-        {
-            canvas.DrawRegionRim(vertices, regionColor);
-        }
 
-        return canvas;
+        return canvas.DrawRegion(vertices, regionColor, antialiased);
     }
 
-    /// <summary> Smooth the edge of a drawn region by a thin antialiased rim of its own color, as a polygon has no antialiasing. </summary>
-    private static void DrawRegionRim(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color color)
+    /// <summary> Draw a filled polygon of three vertices at least. </summary>
+    /// <remarks> A polygon has no antialiasing, so a thin antialiased rim of its own color smooths its edge. </remarks>
+    private static CanvasItem DrawRegion(this CanvasItem canvas, ReadOnlySpan<Vector2> vertices, Color color, bool antialiased)
     {
-        if (vertices.Length < 3)
-        {
-            return;
-        }
+        canvas.DrawColoredPolygon(vertices, color, ReadOnlySpan<Vector2>.Empty, null);
 
-        var rim = ScratchPoints(vertices.Length + 1);
-        for (int i = 0; i < vertices.Length; i++)
-            rim.Add(vertices[i]);
-
-        rim.Add(vertices[0]);
-        canvas.DrawPolyline(CollectionsMarshal.AsSpan(rim), color, 1, true);
+        return antialiased ? canvas.DrawClosedPolyline(vertices, color, 1, true) : canvas;
     }
 
     /// <summary> Draw a line through the vertices, the last one joined to the first when closed, by the line type in one call. </summary>
@@ -452,9 +419,7 @@ public static class CanvasItemExtension
         }
 
         var closed = ScratchPoints(vertices.Length + 1);
-        for (int i = 0; i < vertices.Length; i++)
-            closed.Add(vertices[i]);
-
+        closed.AddRange(vertices);
         closed.Add(vertices[0]);
         canvas.DrawPolyline(CollectionsMarshal.AsSpan(closed), lineColor, lineWidth, antialiased);
 
