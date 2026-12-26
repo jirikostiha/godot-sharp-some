@@ -22,14 +22,14 @@ public class DashedLineBenchmark
     }
 
     [Benchmark]
-    public void CreateDefaultWithListAndPalette()
+    public void AppendLine_Instance()
     {
         _points.Clear();
         _dashedLine.AppendLine(_points, Vector2.Zero, new(0, 100));
     }
 
     [Benchmark]
-    public void CreateDefaultFourLineTypes()
+    public void AppendLine_Static()
     {
         _points.Clear();
         DashedLine.AppendLine(_points, Vector2.Zero, new(0, 100), 8, 12);
