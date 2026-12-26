@@ -93,18 +93,21 @@ public sealed class PatternLine : IStraightLineAppender
 
         var count = Adapt(length, pattern[0], in shape, closed, out var dashScale, out var spaceScale);
 
+        // only the dashes or the spaces are stretched, so that one of the scales is 1
+        var period = shape.Stretching * dashScale * spaceScale + shape.Fixed;
+
         // two points for each dash or dot of a pattern; a shifted line has a pattern more at each end, and a part may break at each vertex
         var sink = new PointSink(points, 2 * ((count + 2) * shape.Marks + 1 + vertices.Length));
         if (offset != 0 && count > 0)
         {
             var shifted = new PolylineWalk(vertices, closed);
-            AppendShifted(ref sink, ref shifted, closed, pattern, offset, count, dashScale, spaceScale);
+            AppendShifted(ref sink, ref shifted, pattern, offset, count, period, dashScale, spaceScale);
         }
         else
         {
             var distance = pattern.Length == 2
                 ? AppendRepeatedMark(ref sink, ref path, ref side, count, pattern[0], pattern[1] * spaceScale, dashScale)
-                : AppendRepeated(ref sink, ref path, ref side, count, pattern, dashScale, spaceScale);
+                : AppendRepeated(ref sink, ref path, ref side, count, pattern, period, dashScale, spaceScale);
 
             // an open line ends as it starts, the tail dash runs to the end; a closed one too short for one pattern is that dash all round, or one dot
             if (!closed || count == 0)
@@ -157,11 +160,12 @@ public sealed class PatternLine : IStraightLineAppender
     /// <summary> Append the patterns of any dashes, dots and spaces. </summary>
     /// <returns> Distance of the end of the last pattern. </returns>
     private static float AppendRepeated(ref PointSink sink, ref PolylineWalk path, ref PolylineSide side, int count,
-        ReadOnlySpan<float> pattern, float dashScale, float spaceScale)
+        ReadOnlySpan<float> pattern, float period, float dashScale, float spaceScale)
     {
-        var distance = 0f;
         for (int i = 0; i < count; i++)
         {
+            // each pattern from the start, not from the one before, so that the rounding does not add up
+            var distance = i * period;
             for (int j = 0; j < pattern.Length; j += 2)
             {
                 if (pattern[j] > 0)
@@ -180,7 +184,7 @@ public sealed class PatternLine : IStraightLineAppender
             }
         }
 
-        return distance;
+        return count * period;
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -213,18 +217,19 @@ public sealed class PatternLine : IStraightLineAppender
     }
 
     /// <summary> Append the adapted pattern shifted along the line, a part across an end cut there. </summary>
-    private static void AppendShifted(ref PointSink sink, ref PolylineWalk path, bool closed, ReadOnlySpan<float> pattern, float offset,
-        int count, float dashScale, float spaceScale)
+    private static void AppendShifted(ref PointSink sink, ref PolylineWalk path, ReadOnlySpan<float> pattern, float offset,
+        int count, float period, float dashScale, float spaceScale)
     {
         var length = path.Length;
-        var tail = closed ? 0 : pattern[0] > 0 ? pattern[0] * dashScale : DotLength;
-        var period = (length - tail) / count;
 
         // the first pattern starts at or before the start of the line, so that the line is covered from its start
-        var distance = offset % period;
-        distance = distance > 0 ? distance - period : distance;
-        while (distance < length)
+        var start = offset % period;
+        start = start > 0 ? start - period : start;
+
+        // a pattern more at each end; the parts past the end are left out
+        for (int i = 0; i < count + 2; i++)
         {
+            var distance = start + i * period;
             for (int j = 0; j < pattern.Length; j += 2)
             {
                 if (pattern[j] > 0)

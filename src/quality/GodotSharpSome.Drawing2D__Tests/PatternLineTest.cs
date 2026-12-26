@@ -152,6 +152,31 @@ public class PatternLineTest
         }
     }
 
+    [Fact]
+    public void LongLine_TailAsLongAsOtherDashes()
+    {
+        var points = new List<Vector2>();
+
+        new PatternLine(6, 3, 0, 3).AppendLine(points, Vector2.Zero, new Vector2(100_000, 0));
+
+        Assert.Equal(points[1].X - points[0].X, points[^1].X - points[^2].X, 0.05f);
+    }
+
+    [Fact]
+    public void Offset_LongLine_EveryDashShiftedAlike()
+    {
+        var plain = new List<Vector2>();
+        var shifted = new List<Vector2>();
+
+        new PatternLine(5, 5).AppendLine(plain, Vector2.Zero, new Vector2(100_004, 0));
+        new PatternLine(5, 5).WithOffset(2).AppendLine(shifted, Vector2.Zero, new Vector2(100_004, 0));
+
+        // the last dash is cut by the end of the line
+        Assert.Equal(plain.Count, shifted.Count);
+        for (int i = 0; i < plain.Count - 1; i++)
+            Assert.Equal(plain[i].X + 2, shifted[i].X, 0.05f);
+    }
+
     [Theory]
     [InlineData(-12, 12)]
     [InlineData(8, -1)]
