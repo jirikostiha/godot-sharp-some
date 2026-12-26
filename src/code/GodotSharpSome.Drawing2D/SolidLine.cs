@@ -60,10 +60,7 @@ public sealed class SolidLine : IStraightLineAppender
         }
 
         foreach (var position in positions)
-        {
-            points.Add(position);
-            points.Add(position + s_dotOffset);
-        }
+            AppendDot(points, position);
 
         return points;
     }
@@ -80,21 +77,13 @@ public sealed class SolidLine : IStraightLineAppender
         {
             var start = list.Count;
             CollectionsMarshal.SetCount(list, start + 2 * positions.Length);
-            var target = CollectionsMarshal.AsSpan(list).Slice(start);
-            for (int i = 0; i < positions.Length; i++)
-            {
-                target[2 * i] = positions[i];
-                target[2 * i + 1] = positions[i] + s_dotOffset;
-            }
+            WriteDots(positions, CollectionsMarshal.AsSpan(list).Slice(start));
 
             return points;
         }
 
         foreach (var position in positions)
-        {
-            points.Add(position);
-            points.Add(position + s_dotOffset);
-        }
+            AppendDot(points, position);
 
         return points;
     }
@@ -132,12 +121,18 @@ public sealed class SolidLine : IStraightLineAppender
     private static Vector2[] DotsCore(ReadOnlySpan<Vector2> positions)
     {
         var points = new Vector2[2 * positions.Length];
+        WriteDots(positions, points);
+
+        return points;
+    }
+
+    private static void WriteDots(ReadOnlySpan<Vector2> positions, Span<Vector2> target)
+    {
         for (int i = 0; i < positions.Length; i++)
         {
-            points[2 * i] = positions[i];
-            points[2 * i + 1] = positions[i] + s_dotOffset;
+            target[2 * i] = positions[i];
+            target[2 * i + 1] = positions[i] + s_dotOffset;
         }
-        return points;
     }
 
     private static int AppendLinePrivate(IList<Vector2> points, Vector2 a, Vector2 b)
