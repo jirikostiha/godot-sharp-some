@@ -31,13 +31,18 @@ public sealed class PatternLine : IStraightLineAppender
             throw new ArgumentException("Pattern needs a space after each dash.", nameof(lengths));
         }
 
-        if (Array.Exists(lengths, length => !(length >= 0 && float.IsFinite(length))))
-        {
-            throw new ArgumentException("Pattern lengths must be finite and not negative.", nameof(lengths));
-        }
-
+        EnsureValid(lengths);
         _lengths = (float[])lengths.Clone();
         _shape = PatternShape.Of(_lengths);
+    }
+
+    private static void EnsureValid(ReadOnlySpan<float> lengths)
+    {
+        foreach (var length in lengths)
+        {
+            if (!(length >= 0 && float.IsFinite(length)))
+                throw new ArgumentException("Pattern lengths must be finite and not negative.", nameof(lengths));
+        }
     }
 
     private PatternLine(float[] lengths, PatternShape shape, float offset)
@@ -66,8 +71,12 @@ public sealed class PatternLine : IStraightLineAppender
         => Append(points, vertices, closed, _lengths, in _shape, Offset);
 
     /// <summary> Append a straight line of a pattern given by its lengths only. </summary>
+    /// <exception cref="ArgumentException"> A length is negative or not a finite number. </exception>
     internal static void AppendLine(IList<Vector2> points, Vector2 a, Vector2 b, ReadOnlySpan<float> pattern)
-        => Append(points, [a, b], false, pattern, PatternShape.Of(pattern));
+    {
+        EnsureValid(pattern);
+        Append(points, [a, b], false, pattern, PatternShape.Of(pattern));
+    }
 
     /// <summary> Points of a straight line of a pattern given by its lengths only. </summary>
     internal static Vector2[] Line(Vector2 a, Vector2 b, ReadOnlySpan<float> pattern)

@@ -36,6 +36,7 @@ public sealed class DashedLine : IStraightLineAppender
         => _pattern.AppendPolyline(points, vertices, closed);
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
+    /// <exception cref="ArgumentException"> A length is negative or not a finite number. </exception>
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
@@ -44,6 +45,7 @@ public sealed class DashedLine : IStraightLineAppender
     }
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
+    /// <exception cref="ArgumentException"> A length is negative or not a finite number. </exception>
     public static Vector2[] Line(Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
         => PatternLine.Line(a, b, [dashLength, spaceLength]);

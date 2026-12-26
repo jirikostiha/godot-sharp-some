@@ -187,4 +187,29 @@ public class PatternLineTest
         Assert.Throws<ArgumentException>(() => new DashDottedLine(spaceLength, dashLength));
         Assert.Throws<ArgumentException>(() => new DottedLine(Math.Min(spaceLength, dashLength)));
     }
+
+    [Theory]
+    [InlineData(-12, 12)]
+    [InlineData(8, -1)]
+    [InlineData(float.NaN, 12)]
+    [InlineData(8, float.PositiveInfinity)]
+    public void StaticLines_InvalidLength_ThrowAndAppendNothing(float spaceLength, float dashLength)
+    {
+        var (points, end) = (new List<Vector2>(), new Vector2(100, 0));
+
+        Assert.Throws<ArgumentException>(() => DashedLine.AppendLine(points, Vector2.Zero, end, spaceLength, dashLength));
+        Assert.Throws<ArgumentException>(() => DashDottedLine.AppendLine(points, Vector2.Zero, end, spaceLength, dashLength));
+        Assert.Throws<ArgumentException>(() => DashedLine.Line(Vector2.Zero, end, spaceLength, dashLength));
+
+        Assert.Empty(points);
+    }
+
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(float.NaN)]
+    public void StaticDottedLine_InvalidLength_Throws(float spaceLength)
+    {
+        Assert.Throws<ArgumentException>(() => DottedLine.AppendLine(new List<Vector2>(), Vector2.Zero, Vector2.One, spaceLength));
+        Assert.Throws<ArgumentException>(() => DottedLine.Line(Vector2.Zero, Vector2.One, spaceLength));
+    }
 }

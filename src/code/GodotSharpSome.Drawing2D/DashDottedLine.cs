@@ -36,6 +36,7 @@ public sealed class DashDottedLine : IStraightLineAppender
         => _pattern.AppendPolyline(points, vertices, closed);
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
+    /// <exception cref="ArgumentException"> A length is negative or not a finite number. </exception>
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {

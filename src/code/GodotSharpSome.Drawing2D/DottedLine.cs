@@ -32,6 +32,7 @@ public sealed class DottedLine : IStraightLineAppender
     public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
         => _pattern.AppendPolyline(points, vertices, closed);
 
+    /// <exception cref="ArgumentException"> The length is negative or not a finite number. </exception>
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
     {
@@ -39,6 +40,7 @@ public sealed class DottedLine : IStraightLineAppender
         return points;
     }
 
+    /// <exception cref="ArgumentException"> The length is negative or not a finite number. </exception>
     public static Vector2[] Line(Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
         => PatternLine.Line(a, b, [0, spaceLength]);
