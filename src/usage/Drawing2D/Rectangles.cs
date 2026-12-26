@@ -79,8 +79,8 @@ public partial class Rectangles : ExampleNodeBase
         foreach (var item in _tracking)
         {
             lineColor = lineColor.Lightened(1 / (float)_tracking.Count);
-            this.DrawRectangleOutline(Middle(1), item.Length, item.Width, item.Angle, lineColor, antialiased: true);
-            this.DrawRectangleRegion(Middle(2), item.Length, item.Width, item.Angle, areaColor, antialiased: true);
+            this.DrawRectangleOutline(center1, item.Length, item.Width, item.Angle, lineColor, antialiased: true);
+            this.DrawRectangleRegion(center2, item.Length, item.Width, item.Angle, areaColor, antialiased: true);
             this.DrawRectangle(center3, item.Length, item.Width, item.Angle, lineColor, areaColor, antialiased: true);
         }
     }

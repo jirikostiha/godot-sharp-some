@@ -17,9 +17,6 @@ public partial class ExampleNodeBase : ColorRect
     protected static int CellWidth => RawCellWidth - 2 * Margin;
 
     protected static Vector2 CellWidthVector => new(CellWidth, 0);
-    protected static Vector2 RowHeightVector => new(0, RowHeight);
-
-    protected static Vector2 RawCellSize => new(RawCellWidth, RawRowHeight);
     protected static Vector2 CellSize => new(CellWidth, RowHeight);
 
     protected static RandomNumberGenerator Rng { get; set; } = new();
@@ -55,22 +52,11 @@ public partial class ExampleNodeBase : ColorRect
 
     public static int NextInt(int min, int max) => min + (int)(NextUin() * (max + 1 - min));
 
-    public static bool NextBool() => NextUin() >= 0.5f;
-
-    public Color NextColor(int inclusiveMin, int exclusiveMax) => new(
-        NextFloat(inclusiveMin, exclusiveMax),
-        NextFloat(inclusiveMin, exclusiveMax),
-        NextFloat(inclusiveMin, exclusiveMax));
-
     public Color NextColorWithAlpha(float inclusiveMin, float exclusiveMax) => new(
         NextFloat(inclusiveMin, exclusiveMax),
         NextFloat(inclusiveMin, exclusiveMax),
         NextFloat(inclusiveMin, exclusiveMax),
         NextFloat(inclusiveMin, exclusiveMax));
-
-    public static Vector2 NextVector(float xMin, float xMax, float yMin, float yMax) => new(
-        NextFloat(xMin, xMax),
-        NextFloat(yMin, yMax));
 
     public static Vector2 NextVectorBetween(Vector2 a, Vector2 b) => new(
         NextFloat(a.X, b.X),
