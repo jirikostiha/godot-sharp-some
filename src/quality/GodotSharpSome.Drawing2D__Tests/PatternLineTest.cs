@@ -135,6 +135,24 @@ public class PatternLineTest
     }
 
     [Theory]
+    [InlineData(float.NaN)]
+    [InlineData(float.PositiveInfinity)]
+    [InlineData(1e20f)]
+    public void LineOfNoFiniteLength_TailOnly(float x)
+    {
+        foreach (var pattern in new PatternLine[] { new(12, 8), new(0, 3), new(16, 6, 0, 6) })
+        {
+            var points = new List<Vector2>();
+
+            Assert.Equal(0, pattern.AppendLine(points, Vector2.Zero, new Vector2(x, 0)));
+            Assert.Equal(2, points.Count);
+            Assert.Equal(0, pattern.WithOffset(2).AppendLine(points, Vector2.Zero, new Vector2(x, 0)));
+            Assert.Equal(4, points.Count);
+            Assert.Equal(0, pattern.AppendPolyline(points, [Vector2.Zero, new(x, 0), Vector2.One], closed: true));
+        }
+    }
+
+    [Theory]
     [InlineData(-12, 12)]
     [InlineData(8, -1)]
     [InlineData(float.NaN, 12)]

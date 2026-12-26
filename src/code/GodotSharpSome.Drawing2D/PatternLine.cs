@@ -113,7 +113,7 @@ public sealed class PatternLine : IStraightLineAppender
                 {
                     Dot(ref sink, ref path, ref side, distance);
                 }
-                else if (!closed && distance < side.End && length <= side.End)
+                else if (!closed && distance < side.End && (vertices.Length == 2 || length <= side.End))
                 {
                     // the tail lies on the last side, which ends at the last vertex
                     sink.Add(side.At(distance));
@@ -287,9 +287,10 @@ public sealed class PatternLine : IStraightLineAppender
             count = MathF.Floor(room / fixedLength);
         }
 
-        count = Math.Max(count, 0);
+        // a line of no finite length, or of more patterns than a list can hold, is its tail alone
+        count = count <= Array.MaxLength / (4f * shape.Marks) ? Math.Max(count, 0) : 0;
         var stretched = count * shape.Stretching + tailStretching;
-        var scale = stretched > 0 ? (room - count * fixedLength) / stretched : 1;
+        var scale = count > 0 && stretched > 0 ? (room - count * fixedLength) / stretched : 1;
 
         dashScale = shape.StretchDashes ? scale : 1;
         spaceScale = shape.StretchDashes ? 1 : scale;
