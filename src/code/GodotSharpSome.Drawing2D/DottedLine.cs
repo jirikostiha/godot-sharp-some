@@ -35,26 +35,11 @@ public sealed class DottedLine : IStraightLineAppender
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
     {
-        _ = AppendLinePrivate(points, [a, b], false, spaceLength);
-
+        PatternLine.AppendLine(points, a, b, [0, spaceLength]);
         return points;
-    }
-
-    private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
-        float spaceLength = Default_SpaceLength)
-    {
-        ReadOnlySpan<float> pattern = [0, spaceLength];
-        return PatternLine.Append(points, vertices, closed, pattern, PatternShape.Of(pattern));
     }
 
     public static Vector2[] Line(Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength)
-    {
-        // the count of dots as drawn, which is rounded, so that the list never grows
-        var count = PatternLine.Adapt((b - a).Length(), [0, spaceLength], false, out _, out _);
-        var points = new List<Vector2>(2 * (count + 1));
-        AppendLinePrivate(points, [a, b], false, spaceLength);
-
-        return points.ToArray();
-    }
+        => PatternLine.Line(a, b, [0, spaceLength]);
 }

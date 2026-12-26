@@ -39,14 +39,7 @@ public sealed class DashDottedLine : IStraightLineAppender
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
-        _ = AppendLinePrivate(points, [a, b], false, spaceLength, dashLength);
+        PatternLine.AppendLine(points, a, b, [dashLength, spaceLength, 0, spaceLength]);
         return points;
-    }
-
-    private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
-        float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
-    {
-        ReadOnlySpan<float> pattern = [dashLength, spaceLength, 0, spaceLength];
-        return PatternLine.Append(points, vertices, closed, pattern, PatternShape.Of(pattern));
     }
 }

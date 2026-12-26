@@ -39,26 +39,12 @@ public sealed class DashedLine : IStraightLineAppender
     public static IList<Vector2> AppendLine(IList<Vector2> points, Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
     {
-        _ = AppendLinePrivate(points, [a, b], false, spaceLength, dashLength);
+        PatternLine.AppendLine(points, a, b, [dashLength, spaceLength]);
         return points;
-    }
-
-    private static int AppendLinePrivate(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed,
-        float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
-    {
-        ReadOnlySpan<float> pattern = [dashLength, spaceLength];
-        return PatternLine.Append(points, vertices, closed, pattern, PatternShape.Of(pattern));
     }
 
     /// <remarks> The order of the lengths is that of the constructor: space, then dash. </remarks>
     public static Vector2[] Line(Vector2 a, Vector2 b,
         float spaceLength = Default_SpaceLength, float dashLength = Default_DashLength)
-    {
-        // the count of dashes as drawn, plus the tail, so that the list never grows
-        var count = PatternLine.Adapt((b - a).Length(), [dashLength, spaceLength], false, out _, out _);
-        var points = new List<Vector2>(2 * (count + 1));
-        AppendLinePrivate(points, [a, b], false, spaceLength, dashLength);
-
-        return points.ToArray();
-    }
+        => PatternLine.Line(a, b, [dashLength, spaceLength]);
 }

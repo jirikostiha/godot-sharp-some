@@ -65,6 +65,19 @@ public sealed class PatternLine : IStraightLineAppender
     public int AppendPolyline(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed)
         => Append(points, vertices, closed, _lengths, in _shape, Offset);
 
+    /// <summary> Append a straight line of a pattern given by its lengths only. </summary>
+    internal static void AppendLine(IList<Vector2> points, Vector2 a, Vector2 b, ReadOnlySpan<float> pattern)
+        => Append(points, [a, b], false, pattern, PatternShape.Of(pattern));
+
+    /// <summary> Points of a straight line of a pattern given by its lengths only. </summary>
+    internal static Vector2[] Line(Vector2 a, Vector2 b, ReadOnlySpan<float> pattern)
+    {
+        var points = new List<Vector2>();
+        AppendLine(points, a, b, pattern);
+
+        return points.ToArray();
+    }
+
     /// <summary> Append a line of the pattern through the vertices. </summary>
     /// <returns> Count of whole patterns, the tail of an open line not counted. </returns>
     internal static int Append(IList<Vector2> points, ReadOnlySpan<Vector2> vertices, bool closed, ReadOnlySpan<float> pattern,
