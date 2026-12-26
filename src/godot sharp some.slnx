@@ -6,11 +6,14 @@
     <BuildType Name="Release" />
   </Configurations>
   <Folder Name="/cicd/">
+    <File Path="../.github/workflows/asset-publish.yml" />
     <File Path="../.github/workflows/auto-approve.yml" />
+    <File Path="../.github/workflows/auto-merge.yml" />
     <File Path="../.github/workflows/benchmark.yml" />
     <File Path="../.github/workflows/build.yml" />
     <File Path="../.github/workflows/clean-history.yml" />
     <File Path="../.github/workflows/code-analysis.yml" />
+    <File Path="../.github/workflows/docs.yml" />
     <File Path="../.github/workflows/github-release.yml" />
     <File Path="../.github/workflows/godot-examples.yml" />
     <File Path="../.github/workflows/lint-code.yml" />
