@@ -340,105 +340,47 @@ public class Multiline
     }
 
     /// <summary>Append parallel lines in given distances from reference line determined by two points.</summary>
-    public Multiline AppendParallelLines(Vector2 refStart, Vector2 refEnd, IList<float> distances)
-    {
-        // arrays and lists are walked as spans, with no enumerator allocated
-        switch (distances)
-        {
-            case float[] array:
-                return AppendParallelLinesCore(refStart, refEnd, array);
-
-            case List<float> list:
-                return AppendParallelLinesCore(refStart, refEnd, CollectionsMarshal.AsSpan(list));
-        }
-
-        var dir = refStart.DirectionTo(refEnd);
-        var normal = -dir.Orthogonal();
-
-        var distSum = 0f;
-        foreach (var distance in distances)
-        {
-            distSum += distance;
-            AddLine(
-                refStart + normal * distSum,
-                refEnd + normal * distSum);
-        }
-
-        return this;
-    }
+    public Multiline AppendParallelLines(Vector2 refStart, Vector2 refEnd, IList<float> distances) =>
+        AppendParallelLines(refStart, refEnd, AsSpan(distances));
 
     public Multiline AppendParallelLines(Vector2 refStart, Vector2 refEnd, float[] distances) =>
-        AppendParallelLinesCore(refStart, refEnd, distances);
+        AppendParallelLines(refStart, refEnd, new ReadOnlySpan<float>(distances));
 
     /// <summary>Append parallel lines in given distances from reference line determined by two points.</summary>
     public Multiline AppendParallelLines(Vector2 refStart, Vector2 refEnd, ReadOnlySpan<float> distances) =>
-        AppendParallelLinesCore(refStart, refEnd, distances);
-
-    private Multiline AppendParallelLinesCore(Vector2 refStart, Vector2 refEnd, ReadOnlySpan<float> distances)
-    {
-        var dir = refStart.DirectionTo(refEnd);
-        var normal = -dir.Orthogonal();
-
-        var distSum = 0f;
-        foreach (var distance in distances)
-        {
-            distSum += distance;
-            AddLine(
-                refStart + normal * distSum,
-                refEnd + normal * distSum);
-        }
-
-        return this;
-    }
+        AppendShiftedLines(refStart, refEnd, -refStart.DirectionTo(refEnd).Orthogonal(), distances);
 
     /// <summary>Append parallel lines alongside normal line determined by two points.</summary>
-    public Multiline AppendParallelLinesAlong(Vector2 refStart, Vector2 refEnd, Vector2 direction, IList<float> distances)
-    {
-        // arrays and lists are walked as spans, with no enumerator allocated
-        switch (distances)
-        {
-            case float[] array:
-                return AppendParallelLinesAlongCore(refStart, refEnd, direction, array);
-
-            case List<float> list:
-                return AppendParallelLinesAlongCore(refStart, refEnd, direction, CollectionsMarshal.AsSpan(list));
-        }
-
-        var dir = direction.Normalized();
-        var distSum = 0f;
-        foreach (var distance in distances)
-        {
-            distSum += distance;
-            AddLine(
-                refStart + dir * distSum,
-                refEnd + dir * distSum);
-        }
-
-        return this;
-    }
+    public Multiline AppendParallelLinesAlong(Vector2 refStart, Vector2 refEnd, Vector2 direction, IList<float> distances) =>
+        AppendParallelLinesAlong(refStart, refEnd, direction, AsSpan(distances));
 
     public Multiline AppendParallelLinesAlong(Vector2 refStart, Vector2 refEnd, Vector2 direction, float[] distances) =>
-        AppendParallelLinesAlongCore(refStart, refEnd, direction, distances);
+        AppendParallelLinesAlong(refStart, refEnd, direction, new ReadOnlySpan<float>(distances));
 
     /// <summary>Append parallel lines alongside normal line determined by two points.</summary>
     public Multiline AppendParallelLinesAlong(Vector2 refStart, Vector2 refEnd, Vector2 direction, ReadOnlySpan<float> distances) =>
-        AppendParallelLinesAlongCore(refStart, refEnd, direction, distances);
+        AppendShiftedLines(refStart, refEnd, direction.Normalized(), distances);
 
-    private Multiline AppendParallelLinesAlongCore(Vector2 refStart, Vector2 refEnd, Vector2 direction, ReadOnlySpan<float> distances)
+    /// <summary> Arrays and lists without a copy; any other collection is copied. </summary>
+    private static ReadOnlySpan<float> AsSpan(IList<float> values) => values switch
     {
-        var dir = direction.Normalized();
+        float[] array => array,
+        List<float> list => CollectionsMarshal.AsSpan(list),
+        _ => values.ToArray(),
+    };
+
+    /// <summary> Append copies of the line shifted by the unit direction, each by its distance further than the one before. </summary>
+    private Multiline AppendShiftedLines(Vector2 start, Vector2 end, Vector2 unitDir, ReadOnlySpan<float> distances)
+    {
         var distSum = 0f;
         foreach (var distance in distances)
         {
             distSum += distance;
-            AddLine(
-                refStart + dir * distSum,
-                refEnd + dir * distSum);
+            AddLine(start + unitDir * distSum, end + unitDir * distSum);
         }
 
         return this;
     }
-
 
     /// <summary>Append cross made by two orthogonal lines.</summary>
     public Multiline AppendCross(Vector2 center, float radius)
